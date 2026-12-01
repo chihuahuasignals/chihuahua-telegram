@@ -927,6 +927,43 @@ def patch_moderation():
     ])
 
 
+MEDIA_AUDIO = "Telegram/SourceFiles/media/audio/media_audio.cpp"
+
+
+def patch_video_volume():
+    """Videos played too softly (Sean, Dec 2026). Two causes in stock tdesktop:
+    ComputeVolume() cubes the slider value, so the default 90% plays at 73% and 50% at 12.5%;
+    and OpenAL Soft clamps every source to AL_MAX_GAIN, which defaults to 1.0, so nothing can go
+    above the file's own level. Videos now use 2 x slider^2: 90% (the default) plays at 1.62x,
+    the top of the slider at 2x (+6 dB), about 70% is the old maximum. Video sources get
+    AL_MAX_GAIN 4 so the boost is not clamped (voice and music stay at or below 1 anyway), and the
+    context turns on OpenAL Soft's output limiter, which it leaves off for float output (the
+    usual case on Windows), so a boosted loud video is limited instead of clipping."""
+    edit(MEDIA_AUDIO, [
+        ('\t\tcase AudioMsgId::Type::Video: return mixer()->getVideoVolume();\n'
+         '\t\t}\n\t\treturn 1.;\n\t}();\n\treturn gain * gain * gain;\n}\n',
+         '\t\tcase AudioMsgId::Type::Video: return mixer()->getVideoVolume();\n'
+         '\t\t}\n\t\treturn 1.;\n\t}();\n'
+         '\tif (type == AudioMsgId::Type::Video) {\n'
+         '\t\t// Chihuahua: louder videos, up to 2x at the top of the slider.\n'
+         '\t\treturn 2. * gain * gain;\n'
+         '\t}\n'
+         '\treturn gain * gain * gain;\n}\n', 1),
+        ('\talSourcef(stream.source, AL_PITCH, 1.f);\n',
+         '\talSourcef(stream.source, AL_PITCH, 1.f);\n'
+         '\t// Chihuahua: OpenAL Soft clamps the gain to AL_MAX_GAIN (default 1).\n'
+         '\talSourcef(stream.source, AL_MAX_GAIN, 4.f);\n', 1),
+        ('\tAudioContext = alcCreateContext(AudioDevice, nullptr);\n',
+         '\t// Chihuahua: limit, rather than clip, a video boosted past full scale.\n'
+         '\tconst ALCint chihuahuaAttributes[] = {\n'
+         '\t\t0x199A, // ALC_OUTPUT_LIMITER_SOFT\n'
+         '\t\tALC_TRUE,\n'
+         '\t\t0,\n'
+         '\t};\n'
+         '\tAudioContext = alcCreateContext(AudioDevice, chihuahuaAttributes);\n', 1),
+    ])
+
+
 def fail(msg):
     errors.append(msg)
     print(f"  !! {msg}")
@@ -992,6 +1029,8 @@ def main():
     patch_phone_copy()
     # --- main menu / Settings account rows: "+65" after the name
     patch_account_codes()
+    # --- louder videos (up to 2x), limited instead of clipped
+    patch_video_volume()
     # --- icons
     art = ROOT / "Telegram" / "Resources" / "art"
     copied = 0
