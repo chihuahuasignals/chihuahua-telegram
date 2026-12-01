@@ -276,7 +276,10 @@ jobs:
           Windows SmartScreen may warn because the file is not signed: More info -> Run anyway.
           EOF
           ZIP="${SAFE_NAME}-${VERSION}-win64.zip"
-          (cd artifact && powershell -NoProfile -Command "Compress-Archive -Path '${SAFE_NAME}.exe','README.txt' -DestinationPath '../$ZIP' -Force")
+          # PowerShell 7 (pwsh), not Windows PowerShell: on the Dec 2026 image the Archive module
+          # breaks under Windows PowerShell (Expand-Archive: no 3-argument ExtractToDirectory).
+          (cd artifact && pwsh -NoProfile -Command "Compress-Archive -Path '${SAFE_NAME}.exe','README.txt' -DestinationPath '../$ZIP' -Force")
+          test -s "$ZIP" || { echo "::error::$ZIP was not created"; exit 1; }
           sha256sum "$ZIP" | tee SHA256SUMS-desktop.txt
           echo "zip=$ZIP" >> $GITHUB_OUTPUT
           echo "version=$VERSION" >> $GITHUB_OUTPUT

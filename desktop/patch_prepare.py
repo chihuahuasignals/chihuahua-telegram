@@ -9,7 +9,8 @@ pinned MSVC toolset, so the stage fails. Crash reports are disabled in this buil
 simply dropped. Telegram's own CI never sees this because it passes skip-release to win.bat.
 
 It also swaps the MSYS2 package "mingw-w64-x86_64-diffutils" (which MSYS2 removed in 2026, so a
-cold-cache library build fails with "target not found") for the still-present base "diffutils".
+cold-cache library build fails with "target not found") for the still-present base "diffutils",
+and unzips jom without Expand-Archive, which breaks under Windows PowerShell on the Dec 2026 image.
 """
 import sys
 from pathlib import Path
@@ -43,6 +44,27 @@ elif "mingw-w64-x86_64-diffutils" not in src and "diffutils" in src:
 else:
     sys.exit(f"prepare.py: diffutils line found {d}x, expected 1x — tdesktop changed, check patch_prepare.py")
 
+# The jom stage unzips jom with Windows PowerShell's Expand-Archive. On the Dec 2026 windows-latest
+# image (Visual Studio 18) that cmdlet fails with 'Cannot find an overload for "ExtractToDirectory"
+# and the argument count: "3"' — the image's Archive module wants a .NET Core overload that Windows
+# PowerShell 5.1 does not have. The stage still "succeeds", jom.exe is missing, and the build dies
+# later at openssl3 ("'jom' is not recognized"). Unzip with the two-argument .NET Framework call
+# instead, which needs no module and lands in the same ThirdParty\jom folder.
+jom_old = '    powershell -Command "Expand-Archive ./jom.zip"\n'
+# No "$" anywhere: prepare.py's winFailOnEach() rewrites $NAME to %NAME% and rejects any other $.
+jom_new = ('    powershell -Command "Add-Type -AssemblyName System.IO.Compression.FileSystem; '
+           "[System.IO.Compression.ZipFile]::ExtractToDirectory("
+           "(Join-Path (Get-Location).Path 'jom.zip'), (Join-Path (Get-Location).Path 'jom'))\"\n")
+j = src.count(jom_old)
+if j == 1:
+    src = src.replace(jom_old, jom_new)
+    jom_msg = "prepare.py: jom unzipped with System.IO.Compression.ZipFile (Expand-Archive breaks on this image)"
+elif "Expand-Archive" not in src:
+    jom_msg = "prepare.py: no Expand-Archive in the jom stage — left as is"
+else:
+    sys.exit(f"prepare.py: jom Expand-Archive line found {j}x, expected 1x — tdesktop changed, check patch_prepare.py")
+
 path.write_text(src, encoding="utf-8")
 print("prepare.py: breakpad dump_syms (needs ATL) removed from the Release stage")
 print(diff_msg)
+print(jom_msg)
