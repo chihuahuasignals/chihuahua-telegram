@@ -1,0 +1,52 @@
+6:* What went wrong:
+37:* Exception is:
+38:org.gradle.api.ProjectConfigurationException: A problem occurred configuring project ':buildSrc'.
+39:	at org.gradle.configuration.project.LifecycleProjectEvaluator.wrapException(LifecycleProjectEvaluator.java:84)
+241:Caused by: org.gradle.api.internal.artifacts.ivyservice.TypedResolveException: Could not resolve all artifacts for configuration 'classpath'.
+242:	at org.gradle.api.internal.artifacts.ResolveExceptionMapper.mapFailures(ResolveExceptionMapper.java:56)
+489:Cause 1: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.0.20.
+492:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.0.20.
+493:Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.0.20/kotlin-stdlib-2.0.20.pom'.
+494:	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
+495:	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
+804:Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.0.20/kotlin-stdlib-2.0.20.pom'. Received status code 429 from server: Too Many Requests
+827:Cause 2: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.20.
+830:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.0.20.
+831:Caused by: org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.MetaDataParseException: Could not parse POM https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.0.20/kotlin-gradle-plugin-2.0.20.pom
+888:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.0.20.
+889:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.0.20.
+890:Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.0.20/kotlin-gradle-plugins-bom-2.0.20.pom'.
+891:	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
+892:	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
+989:Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.0.20/kotlin-gradle-plugins-bom-2.0.20.pom'. Received status code 429 from server: Too Many Requests
+1012:Cause 3: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.0.20.
+1015:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.0.20.
+1016:Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.0.20/kotlin-gradle-plugin-api-2.0.20.pom'.
+1017:	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
+1018:	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
+1346:Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.0.20/kotlin-gradle-plugin-api-2.0.20.pom'. Received status code 429 from server: Too Many Requests
+1369:Cause 4: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-sam-with-receiver:2.0.20.
+1372:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-sam-with-receiver:2.0.20.
+1373:Caused by: org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.MetaDataParseException: Could not parse POM https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-sam-with-receiver/2.0.20/kotlin-sam-with-receiver-2.0.20.pom
+1430:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.0.20.
+1431:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.0.20.
+1432:Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.0.20/kotlin-gradle-plugins-bom-2.0.20.pom'.
+1433:	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
+1434:	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
+1531:Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.0.20/kotlin-gradle-plugins-bom-2.0.20.pom'. Received status code 429 from server: Too Many Requests
+1554:Cause 5: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-assignment:2.0.20.
+1557:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-assignment:2.0.20.
+1558:Caused by: org.gradle.api.internal.artifacts.ivyservice.ivyresolve.parser.MetaDataParseException: Could not parse POM https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-assignment/2.0.20/kotlin-assignment-2.0.20.pom
+1615:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.0.20.
+1616:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.0.20.
+1617:Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.0.20/kotlin-gradle-plugins-bom-2.0.20.pom'.
+1618:	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
+1619:	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
+1716:Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.0.20/kotlin-gradle-plugins-bom-2.0.20.pom'. Received status code 429 from server: Too Many Requests
+1739:Cause 6: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.0.20.
+1742:Caused by: org.gradle.internal.resolve.ModuleVersionResolveException: Could not resolve org.jetbrains.kotlin:kotlin-stdlib:2.0.20.
+1743:Caused by: org.gradle.api.resources.ResourceException: Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.0.20/kotlin-stdlib-2.0.20.pom'.
+1744:	at org.gradle.internal.resource.ResourceExceptions.failure(ResourceExceptions.java:74)
+1745:	at org.gradle.internal.resource.ResourceExceptions.getFailed(ResourceExceptions.java:57)
+2054:Caused by: org.gradle.internal.resource.transport.http.HttpErrorStatusCodeException: Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.0.20/kotlin-stdlib-2.0.20.pom'. Received status code 429 from server: Too Many Requests
+2079:BUILD FAILED in 3m 9s
