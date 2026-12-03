@@ -273,14 +273,20 @@ jobs:
           set -o pipefail
           chmod +x gradlew
           # Maven Central answers "429 Too Many Requests" when ~20 of these jobs fetch the same
-          # libraries at once (build 98 lost two apps that way in their first minute). A failure
-          # to download gets two more tries after a pause; what did download stays in ~/.gradle,
-          # so a retry only fetches the rest. Any other failure (a compile error) stops at once.
-          for i in 1 2 3; do
-            if ./gradlew :TMessagesProj_App:assembleAfatRelease --no-daemon --stacktrace --console=plain 2>&1 | tee ../build.log; then exit 0; fi
-            if [ "$i" = 3 ] || ! grep -qE 'status code 429|Could not GET|Could not resolve all|Could not download|Could not parse POM|Read timed out|Connect timed out|Connection reset' ../build.log; then exit 1; fi
-            echo "::warning::Gradle could not download its libraries (attempt $i), retrying in $((i * 90)) s"
-            sleep $((i * 90))
+          # libraries at once (build 98 lost two apps that way in their first minute; in build 100
+          # the 595 app was still refused after three tries over 5 minutes). A failure to download
+          # gets four more tries, waiting 2, 4, 6 and 8 minutes plus up to a minute of jitter so the
+          # jobs do not come back in step; what did download stays in ~/.gradle, so a retry only
+          # fetches the rest. Gradle's own per-request retries are raised too. Any other failure (a
+          # compile error) stops at once.
+          for i in 1 2 3 4 5; do
+            if ./gradlew :TMessagesProj_App:assembleAfatRelease --no-daemon --stacktrace --console=plain \
+                 -Dorg.gradle.internal.repository.max.tentatives=6 \
+                 -Dorg.gradle.internal.repository.initial.backoff=2000 2>&1 | tee ../build.log; then exit 0; fi
+            if [ "$i" = 5 ] || ! grep -qE 'status code 429|Could not GET|Could not resolve all|Could not download|Could not parse POM|Read timed out|Connect timed out|Connection reset' ../build.log; then exit 1; fi
+            WAIT=$((i * 120 + RANDOM % 60))
+            echo "::warning::Gradle could not download its libraries (attempt $i), retrying in ${WAIT} s"
+            sleep "$WAIT"
           done
 
       - name: Collect APK
