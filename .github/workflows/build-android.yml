@@ -151,6 +151,10 @@ jobs:
           - id: c27
             prefix: APP37_
             status_branch: build-status-c27
+          # Chihuahua 1 without any group or channel in it (no promo row, joins nothing).
+          - id: clean
+            prefix: APP38_
+            status_branch: build-status-clean
 
     name: Build APK (app ${{ matrix.app.id }})
 
@@ -174,7 +178,7 @@ jobs:
           # override to config.env is all it takes to make one app differ.
           PREFIX='${{ matrix.app.prefix }}'
           if [ -n "$PREFIX" ]; then
-            for KEY in NAME PACKAGE ICONS PROMPT_2FA PROMPT_CHANNEL INVITES_NOBODY AUTO_JOIN NOTIFICATIONS; do
+            for KEY in NAME PACKAGE ICONS PROMPT_2FA PROMPT_CHANNEL INVITES_NOBODY AUTO_JOIN NOTIFICATIONS PROMO_GROUP PROMO_TITLE; do
               LINE=$(grep -m1 "^${PREFIX}${KEY}=" config.env || true)
               [ -z "$LINE" ] && continue
               case "$KEY" in

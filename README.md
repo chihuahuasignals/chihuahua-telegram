@@ -74,6 +74,11 @@ application id differs (`com.chihuahua.messenger`, `…2`, `…3`, `…4`, `…5
 each, their own settings. Install any or all; they update independently from the same release. Each has its own animal on the icon — the dogs, two cats, and both dogs
 together on Chihuahua 9 (Chihuahua 6 shares the kitten of 3 for now).
 
+There is also a plain **Chihuahua** (`com.chihuahua.clean`, `Chihuahua-….apk`): Chihuahua 1 with no group or
+channel anywhere in it — no promo row on the Setup tab and no auto-join. It is the `APP38_` block in
+`config.env`; `APP<n>_PROMO_GROUP` / `APP<n>_PROMO_TITLE` override the plain promo settings per app, and left
+empty they remove the row.
+
 Every app keeps its **media cache as small as Telegram allows**: photos, videos and files are kept
 for 1 day (private chats, groups, channels, stories), the cache is capped at 300 MB, and the
 cleanup runs every hour instead of once a day. It is set once per install (existing installs get it
