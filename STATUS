@@ -1,0 +1,9 @@
+result=failure
+run=104
+run_url=https://github.com/chihuahuasignals/chihuahua-telegram/actions/runs/48554173332
+commit=4e326c00917de04b090201385be9b04cd9339a23
+app=two
+apk=
+version=
+finished=2026-12-10T13:54:15Z
+steps=checkout:success config:success secrets:success disk:success java:success sdk:success source:success customize:success key:success gradle:failure collect:skipped artifact:skipped release:skipped
