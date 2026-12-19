@@ -58,6 +58,10 @@ PROMPT_CHANNEL = os.environ.get("PROMPT_CHANNEL", "").strip().lower() in ("1", "
 INVITES_NOBODY = os.environ.get("INVITES_NOBODY", "").strip().lower() in ("1", "true", "yes", "on")
 # Whether the app notifies at all (unset = yes). Off builds an app that never posts a notification.
 NOTIFICATIONS = os.environ.get("NOTIFICATIONS", "true").strip().lower() in ("1", "true", "yes", "on")
+# A country-code app fills in its own dialling code on the login screen ("49"), with the ISO country
+# for codes several countries share ("GB" for 44). Empty = Telegram's own choice.
+DIAL_CODE = os.environ.get("DIAL_CODE", "").strip().lstrip("+")
+DIAL_COUNTRY = os.environ.get("DIAL_COUNTRY", "").strip().upper()
 
 DENSITIES = ["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"]
 
@@ -90,6 +94,10 @@ def check_inputs():
                          + ", ".join(valid_abis) + " (comma-separated)")
     if not ICONS.is_dir():
         sys.exit(f"icons folder missing at {ICONS}")
+    if DIAL_CODE and not re.fullmatch(r"[0-9]{1,4}", DIAL_CODE):
+        sys.exit(f"DIAL_CODE '{DIAL_CODE}' must be 1-4 digits")
+    if DIAL_COUNTRY and not re.fullmatch(r"[A-Z]{2}", DIAL_COUNTRY):
+        sys.exit(f"DIAL_COUNTRY '{DIAL_COUNTRY}' must be a two-letter country code")
 
 
 def edit(relpath, replacements):
@@ -739,6 +747,221 @@ def patch_foreground_connection():
     ])
 
 
+
+CHIHUAHUA_PUSH_FUNCS = """void ConnectionsManager::chihuahuaPushStatus(int64_t *out) {
+    int64_t now = getCurrentTimeMonotonicMillis();
+    out[0] = (pushConnectionEnabled && currentUserId != 0) ? 1 : 0;
+    out[1] = chihuahuaPushUp ? 1 : 0;
+    out[2] = (sendingPushPing && sendingPushPingTime != 0) ? llabs(now - sendingPushPingTime) : -1;
+    out[3] = chihuahuaPushPongTime != 0 ? llabs(now - chihuahuaPushPongTime) : -1;
+    out[4] = chihuahuaPushNewsTime != 0 ? llabs(now - chihuahuaPushNewsTime) : -1;
+    out[5] = chihuahuaPushDrops;
+    out[6] = networkAvailable ? 1 : 0;
+    out[7] = (chihuahuaPushUp && chihuahuaPushUpTime != 0) ? llabs(now - chihuahuaPushUpTime) : -1;
+}
+
+void ConnectionsManager::chihuahuaCheckPush(bool reconnect) {
+    scheduleTask([&, reconnect] {
+        if (!pushConnectionEnabled || currentUserId == 0) {
+            return;
+        }
+        Datacenter *datacenter = getDatacenterWithId(currentDatacenterId);
+        if (datacenter == nullptr) {
+            return;
+        }
+        int64_t now = getCurrentTimeMonotonicMillis();
+        if (reconnect) {
+            if (LOGS_ENABLED) DEBUG_D("chihuahua: account%u starts its push connection again", instanceNum);
+            Connection *connection = datacenter->getPushConnection(false);
+            if (connection != nullptr) {
+                connection->suspendConnection();
+            }
+            sendingPushPing = false;
+            lastPushPingTime = now;
+            sendPing(datacenter, true);
+        } else if (!sendingPushPing && llabs(now - lastPushPingTime) >= 45000) {
+            if (LOGS_ENABLED) DEBUG_D("chihuahua: account%u push ping on wake-up", instanceNum);
+            lastPushPingTime = now;
+            sendPing(datacenter, true);
+        }
+    });
+}
+
+"""
+
+CHIHUAHUA_PUSH_JNI = """
+jlongArray chihuahuaJniPushStatus(JNIEnv *env, jclass c, jint instanceNum) {
+    int64_t values[8];
+    ConnectionsManager::getInstance(instanceNum).chihuahuaPushStatus(values);
+    jlong out[8];
+    for (int i = 0; i < 8; i++) {
+        out[i] = (jlong) values[i];
+    }
+    jlongArray result = env->NewLongArray(8);
+    if (result != nullptr) {
+        env->SetLongArrayRegion(result, 0, 8, out);
+    }
+    return result;
+}
+
+void chihuahuaJniCheckPush(JNIEnv *env, jclass c, jint instanceNum, jboolean reconnect) {
+    ConnectionsManager::getInstance(instanceNum).chihuahuaCheckPush(reconnect);
+}
+
+static const char *ChihuahuaKeepAliveClassPathName = "org/telegram/messenger/ChihuahuaKeepAlive";
+static JNINativeMethod ChihuahuaKeepAliveMethods[] = {
+        {"native_pushStatus", "(I)[J", (void *) chihuahuaJniPushStatus},
+        {"native_checkPush", "(IZ)V", (void *) chihuahuaJniCheckPush},
+};
+"""
+
+
+def patch_reliable_notifications():
+    """Notifications that reach a sleeping phone, and a line in the notification bar that says whether
+    they will. Only the apps with NOTIFICATIONS on (Chihuahua 1 and the plain Chihuahua); the silent
+    apps get none of it.
+
+    Telegram keeps one background "push" connection per account (tgnet) and signals news down it.
+    Its check-ins on that connection (every 3 minutes) run on timers that stop while the processor
+    sleeps, so Telegram drops the connection after 7 quiet minutes and news waits until the phone
+    wakes for something else; and the job meant to keep the phone awake while news is fetched is a
+    JobScheduler job, which Android holds back while dozing. Here:
+      * tgnet reports each push connection's state (up, last answer, last news, reconnects) and
+        can be told to check in or start again (ChihuahuaKeepAlive's two natives, registered by
+        TgNetWrapper); a quiet push connection is kept 15 minutes instead of 7, and tgnet only calls
+        it dead after 14 minutes without a check-in, because Android may space the wake-ups 9
+        minutes apart in deep sleep;
+      * ChihuahuaKeepAlive wakes the phone every 3 minutes with an alarm allowed while dozing,
+        restarts connections when the network changes, keeps the phone awake 20 s when news comes,
+        and keeps the keep-alive service's notification true ("Connected — notifications are
+        working" / "Not connected to Telegram — reconnecting");
+      * the service starts again after an update (MY_PACKAGE_REPLACED) as well as after a restart;
+      * Settings → Chihuahua → Notification check shows every link of the chain."""
+    if not NOTIFICATIONS:
+        print("  --  reliable notifications: not in this app (notifications are off)")
+        return
+    tg = "TMessagesProj/jni/tgnet/"
+    edit(tg + "ConnectionsManager.h", [
+        ("    void setPushConnectionEnabled(bool value);\n",
+         "    void setPushConnectionEnabled(bool value);\n"
+         "    void chihuahuaPushStatus(int64_t *out);\n"
+         "    void chihuahuaCheckPush(bool reconnect);\n", 1),
+        ("    bool sendingPushPing = false;\n",
+         "    bool sendingPushPing = false;\n"
+         "    bool chihuahuaPushUp = false;\n"
+         "    int64_t chihuahuaPushUpTime = 0;\n"
+         "    int64_t chihuahuaPushPongTime = 0;\n"
+         "    int64_t chihuahuaPushNewsTime = 0;\n"
+         "    int32_t chihuahuaPushDrops = 0;\n", 1),
+    ])
+    closed = ('        if (LOGS_ENABLED) DEBUG_D("connection(%p) push connection closed", connection);\n'
+              "        sendingPushPing = false;\n"
+              "        lastPushPingTime = getCurrentTimeMonotonicMillis() - nextPingTimeOffset + 4000;\n")
+    connected = ("        if (connectionType == ConnectionTypePush) {\n"
+                 "            sendingPushPing = false;\n"
+                 "            lastPushPingTime = getCurrentTimeMonotonicMillis();\n"
+                 "            sendPing(datacenter, true);\n")
+    pong = ('received push ping", connection, instanceNum, datacenter->getDatacenterId(), connection->getConnectionType());\n'
+            "            sendingPushPing = false;\n")
+    news = ("    } else if (typeInfo == typeid(TL_updatesTooLong)) {\n"
+            "        if (connection->connectionType == ConnectionTypePush) {\n")
+    stale = ("        if ((sendingPushPing && llabs(now - lastPushPingTime) >= 30000) || "
+             "llabs(now - lastPushPingTime) >= nextPingTimeOffset + 10000) {\n")
+    edit(tg + "ConnectionsManager.cpp", [
+        (closed, closed +
+         "        if (chihuahuaPushUp) {\n"
+         "            chihuahuaPushDrops++;\n"
+         "        }\n"
+         "        chihuahuaPushUp = false;\n", 1),
+        (connected,
+         "        if (connectionType == ConnectionTypePush) {\n"
+         "            sendingPushPing = false;\n"
+         "            lastPushPingTime = getCurrentTimeMonotonicMillis();\n"
+         "            chihuahuaPushUp = true;\n"
+         "            chihuahuaPushUpTime = lastPushPingTime;\n"
+         "            sendPing(datacenter, true);\n", 1),
+        (pong, pong + "            chihuahuaPushPongTime = getCurrentTimeMonotonicMillis();\n", 1),
+        (news, news + "            chihuahuaPushNewsTime = getCurrentTimeMonotonicMillis();\n", 1),
+        ("        request->disconnect_delay = 60 * 7;\n", "        request->disconnect_delay = 60 * 15;\n", 1),
+        (stale, stale.replace("nextPingTimeOffset + 10000", "60000 * 14"), 1),
+        ("void ConnectionsManager::setPushConnectionEnabled(bool value) {\n",
+         CHIHUAHUA_PUSH_FUNCS + "void ConnectionsManager::setPushConnectionEnabled(bool value) {\n", 1),
+    ])
+    set_push = ("void setPushConnectionEnabled(JNIEnv *env, jclass c, jint instanceNum, jboolean value) {\n"
+                "    ConnectionsManager::getInstance(instanceNum).setPushConnectionEnabled(value);\n"
+                "}\n")
+    register = ("    if (!registerNativeMethods(env, ConnectionsManagerClassPathName, ConnectionsManagerMethods, "
+                "sizeof(ConnectionsManagerMethods) / sizeof(ConnectionsManagerMethods[0]))) {\n"
+                "        return JNI_FALSE;\n"
+                "    }\n")
+    edit("TMessagesProj/jni/TgNetWrapper.cpp", [
+        (set_push, set_push + CHIHUAHUA_PUSH_JNI, 1),
+        (register, register +
+         "\n"
+         "    if (!registerNativeMethods(env, ChihuahuaKeepAliveClassPathName, ChihuahuaKeepAliveMethods, "
+         "sizeof(ChihuahuaKeepAliveMethods) / sizeof(ChihuahuaKeepAliveMethods[0]))) {\n"
+         "        // Not fatal: the status line then says it cannot read the connection.\n"
+         "        if (env->ExceptionCheck()) {\n"
+         "            env->ExceptionClear();\n"
+         "        }\n"
+         "    }\n", 1),
+    ])
+    edit("TMessagesProj/src/main/java/org/telegram/tgnet/ConnectionsManager.java", [
+        ("    public static void onInternalPushReceived(final int currentAccount) {\n"
+         "        KeepAliveJob.startJob();\n"
+         "    }\n",
+         "    public static void onInternalPushReceived(final int currentAccount) {\n"
+         "        // Telegram signalled news: keep the phone awake long enough to fetch it (the job below\n"
+         "        // is held back while the phone dozes).\n"
+         "        org.telegram.messenger.ChihuahuaKeepAlive.onNews(currentAccount);\n"
+         "        KeepAliveJob.startJob();\n"
+         "    }\n", 1),
+    ])
+    edit("TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java", [
+        ("                    notificationManager.notify(id, notification.build());\n",
+         "                    notificationManager.notify(id, notification.build());\n"
+         "                    ChihuahuaKeepAlive.notePosted(currentAccount);\n", 1),
+    ])
+    edit("TMessagesProj/src/main/java/org/telegram/messenger/AppStartReceiver.java", [
+        ("    public void onReceive(Context context, Intent intent) {\n",
+         "    public void onReceive(Context context, Intent intent) {\n"
+         "        // An update was installed, or the service asked to be started again.\n"
+         "        if (intent != null && ChihuahuaKeepAlive.handleStartIntent(context, intent)) {\n"
+         "            return;\n"
+         "        }\n", 1),
+    ])
+    edit("TMessagesProj/src/main/java/org/telegram/messenger/ApplicationLoader.java", [
+        ("            } catch (Throwable ignore) {\n"
+         "\n"
+         "            }\n"
+         "        } else {\n"
+         "            applicationContext.stopService(new Intent(applicationContext, NotificationsService.class));\n",
+         "            } catch (Throwable chihuahuaError) {\n"
+         "                ChihuahuaKeepAlive.startFailed(chihuahuaError);\n"
+         "            }\n"
+         "        } else {\n"
+         "            applicationContext.stopService(new Intent(applicationContext, NotificationsService.class));\n", 1),
+    ])
+    edit("TMessagesProj/src/main/AndroidManifest.xml", [
+        ('    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n',
+         '    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n'
+         '    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />\n'
+         '    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n', 1),
+        ('                <action android:name="org.telegram.start" />\n'
+         '                <action android:name="android.intent.action.BOOT_COMPLETED" />\n'
+         '            </intent-filter>\n'
+         '        </receiver>\n',
+         '                <action android:name="org.telegram.start" />\n'
+         '                <action android:name="android.intent.action.BOOT_COMPLETED" />\n'
+         '                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n'
+         '            </intent-filter>\n'
+         '        </receiver>\n'
+         '\n'
+         '        <receiver android:name=".ChihuahuaWakeReceiver" android:exported="false" />\n', 1),
+    ])
+    print("  ok  reliable notifications: 3-minute wake-up, truthful status line, notification check page")
+
+
 def patch_quick_ban():
     """One menu item on a group message that bans the sender, deletes all of their messages and
     reactions in that group and reports them to Telegram for spam. Telegram can do all four, but
@@ -856,7 +1079,9 @@ def patch_settings_and_toggles():
     import hashlib
     activation_hash = hashlib.sha256(("chihuahua:" + ACTIVATION_CODE).encode("utf-8")).hexdigest() if ACTIVATION_CODE else ""
     for name, sub in (("ChihuahuaConfig.java", "messenger"), ("ChihuahuaSettingsActivity.java", "ui"),
-                      ("ChihuahuaSetupActivity.java", "ui"), ("ChihuahuaOnboarding.java", "ui")):
+                      ("ChihuahuaSetupActivity.java", "ui"), ("ChihuahuaOnboarding.java", "ui"),
+                      ("ChihuahuaKeepAlive.java", "messenger"), ("ChihuahuaWakeReceiver.java", "messenger"),
+                      ("ChihuahuaNotifyCheckActivity.java", "ui")):
         p = HERE / "patches" / name
         if not p.exists():
             fail(f"missing {p}")
@@ -869,7 +1094,9 @@ def patch_settings_and_toggles():
                 .replace("%%PROMPT_2FA%%", "true" if PROMPT_2FA else "false")
                 .replace("%%PROMPT_CHANNEL%%", "true" if PROMPT_CHANNEL else "false")
                 .replace("%%INVITES_NOBODY%%", "true" if INVITES_NOBODY else "false")
-                .replace("%%NOTIFICATIONS%%", "true" if NOTIFICATIONS else "false"))
+                .replace("%%NOTIFICATIONS%%", "true" if NOTIFICATIONS else "false")
+                .replace("%%DIAL_CODE%%", DIAL_CODE)
+                .replace("%%DIAL_COUNTRY%%", DIAL_COUNTRY))
         (src / sub / name).write_text(text, encoding="utf-8")
     print("  ok  Chihuahua settings classes copied" + (" (activation lock ON)" if activation_hash else " (no activation code set)"))
     # Activation gate: LaunchActivity asks for the code once per device when a code is compiled in.
@@ -1050,11 +1277,13 @@ def patch_theme98():
     patch_group_age_badge()
     patch_quick_ban()
     patch_foreground_connection()
+    patch_reliable_notifications()
     patch_forward_flow()
     patch_notifications_switch()
     patch_member_mute()
     patch_media_cache()
     patch_no_number_autofill()
+    patch_dial_code()
     patch_no_fullscreen_prompt()
     patch_no_autodownload_silent()
 
@@ -2006,6 +2235,34 @@ def patch_no_number_autofill():
          "        public void fillNumber() {\n"
          "            if (true || numberFilled || activityMode != MODE_LOGIN) { // Chihuahua: never pre-fill the SIM's number\n", 1),
     ])
+
+
+
+def patch_dial_code():
+    """A country-code app ("49", "44 #2", ...) starts every login, the first and every "Add account",
+    with its own dialling code in the code box, so only the number has to be typed. Set before
+    Telegram's own guess (the country of the connection), which then leaves a filled box alone;
+    where several countries share the code, DIAL_COUNTRY picks the one shown (GB for 44, US for 1)."""
+    if not DIAL_CODE:
+        return
+    sort = ("            Collections.sort(countriesArray, Comparator.comparing(o -> o.name));\n"
+            "\n"
+            "            String country = null;\n")
+    edit("TMessagesProj/src/main/java/org/telegram/ui/LoginActivity.java", [
+        (sort,
+         "            Collections.sort(countriesArray, Comparator.comparing(o -> o.name));\n"
+         "\n"
+         "            if (activityMode == MODE_LOGIN && !TextUtils.isEmpty(org.telegram.messenger.ChihuahuaConfig.DIAL_CODE)) {\n"
+         "                // Chihuahua: this app is named after a dialling code; every login starts with it.\n"
+         "                if (!TextUtils.isEmpty(org.telegram.messenger.ChihuahuaConfig.DIAL_COUNTRY)) {\n"
+         "                    MessagesController.getGlobalMainSettings().edit().putString(\"phone_code_last_matched_\" + org.telegram.messenger.ChihuahuaConfig.DIAL_CODE, org.telegram.messenger.ChihuahuaConfig.DIAL_COUNTRY).apply();\n"
+         "                }\n"
+         "                codeField.setText(org.telegram.messenger.ChihuahuaConfig.DIAL_CODE);\n"
+         "            }\n"
+         "\n"
+         "            String country = null;\n", 1),
+    ])
+    print(f"  ok  login screen starts with +{DIAL_CODE}" + (f" ({DIAL_COUNTRY})" if DIAL_COUNTRY else ""))
 
 
 def patch_no_fullscreen_prompt():

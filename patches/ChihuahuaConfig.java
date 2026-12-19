@@ -356,7 +356,9 @@ public class ChihuahuaConfig {
 
     public static void applyKeepConnected() {
         load();
-        if (!keepConnected || ApplicationLoader.applicationContext == null) {
+        // The apps that notify always keep their notifying accounts connected (there is no switch
+        // for it there: without it they cannot notify); the silent apps follow the switch.
+        if (ApplicationLoader.applicationContext == null || !NOTIFICATIONS && !keepConnected) {
             return;
         }
         try {
@@ -365,13 +367,19 @@ public class ChihuahuaConfig {
                 if (!UserConfig.getInstance(a).isClientActivated()) {
                     continue;
                 }
+                // An app that notifies keeps only the accounts that notify connected; the silent
+                // apps keep every account connected, so new logins finish joining in the background.
+                final boolean on = !NOTIFICATIONS || notificationsEnabled(a);
                 MessagesController.getNotificationsSettings(a).edit()
-                        .putBoolean("pushConnection", true)
+                        .putBoolean("pushConnection", on)
                         .putBoolean("pushService", true)
                         .apply();
-                org.telegram.tgnet.ConnectionsManager.getInstance(a).setPushConnectionEnabled(true);
+                org.telegram.tgnet.ConnectionsManager.getInstance(a).setPushConnectionEnabled(on);
             }
             ApplicationLoader.startPushService();
+            if (NOTIFICATIONS) {
+                ChihuahuaKeepAlive.refreshSoon();
+            }
         } catch (Throwable e) {
             FileLog.e(e);
         }
@@ -762,6 +770,10 @@ public class ChihuahuaConfig {
      * every notification the app could post, foreground-service and download ones included).
      */
     public static final boolean NOTIFICATIONS = %%NOTIFICATIONS%%;
+    /** The dialling code a country-code app starts every login with ("49"); empty in the other apps. */
+    public static final String DIAL_CODE = "%%DIAL_CODE%%";
+    /** ISO country for that code where several countries share it ("US" for 1, "GB" for 44). */
+    public static final String DIAL_COUNTRY = "%%DIAL_COUNTRY%%";
 
     private static final long JOIN_GAP_MS = 6000;
     private static final long JOIN_ERROR_GAP_MS = 20000;

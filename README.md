@@ -74,6 +74,13 @@ application id differs (`com.chihuahua.messenger`, `…2`, `…3`, `…4`, `…5
 each, their own settings. Install any or all; they update independently from the same release. Each has its own animal on the icon — the dogs, two cats, and both dogs
 together on Chihuahua 9 (Chihuahua 6 shares the kitten of 3 for now).
 
+The **country-code apps** are named after an international dialling code and carry that country's
+flag (`flags/<code>/`, made by `flags/make_flag_icons.py` from the flag-icons 7.5.0 SVGs): 1, 595,
+54, 44, 62, 65, 57, 46, 237, 972, 968, 856, 852, 387, 386, 370, 358, 351, 357, 84, 66, 60, 55, 56, 31,
+34, 33, 27, 49 (Germany), 420 (Czech Republic) and **44 #2**, a second UK app with its own id
+(`com.chihuahua.c44n2`). Each one starts every login, the first and every Add Account, with its own
+code in the code box (`APP<n>_DIAL_CODE`, plus `APP<n>_DIAL_COUNTRY` for codes several countries share).
+
 There is also a plain **Chihuahua** (`com.chihuahua.clean`, `Chihuahua-….apk`): Chihuahua 1 with no group or
 channel anywhere in it — no promo row on the Setup tab and no auto-join. It is the `APP38_` block in
 `config.env`; `APP<n>_PROMO_GROUP` / `APP<n>_PROMO_TITLE` override the plain promo settings per app, and left
@@ -132,8 +139,11 @@ of accounts can run it) use it for two things Chihuahua 1 does not do:
 ## Get the APK
 
 1. Open the **Actions** tab. A yellow dot = building (1–3 hours), green tick = done, red cross = failed.
-2. When it is green, open the **Releases** page on your phone and tap the `.apk` to install.
-3. Android will ask to allow installs from your browser — allow it once.
+2. Since 19 Dec 2026 the **Releases** page only holds locked copies (`.apk.locked`): each APK is
+   encrypted with a fresh AES-256 key, and that key with the public key in `.github/apk-lock.pub.pem`
+   (RSA-OAEP, the first 512 bytes of the file). The private half is not on GitHub; the APKs are
+   delivered directly. Builds before that date are plain `.apk` files.
+3. Android will ask to allow installs from wherever the APK was opened — allow it once.
 
 Updates install over the old version and keep all your logins, because every build is signed with the same key.
 
@@ -183,16 +193,27 @@ You can also press **Actions → Build Android APK → Run workflow** to rebuild
 
 ## After installing
 
-- **Notifications (Chihuahua 1; the other apps never notify, see above).** This app cannot use Google push (Telegram's push servers only deliver to tokens
-  from Telegram's own Firebase project), so notifications come from Telegram's background connection.
-  Settings → Chihuahua → Notifications → **Keep every account connected** turns on the keep-alive
-  service and the background connection for every logged-in account on each start, which Telegram's
-  own switches do not do (it stores Keep-Alive against the first account only, and Background
-  Connection one account at a time). The same screen shows what the app is currently relying on.
-  Telegram's keep-alive service is a plain background service that Android 8+ stops a minute after
-  the app leaves the screen (harmless for the official app, which Firebase wakes); here it is a real
-  foreground service with a quiet ongoing notification, declared `specialUse` so Android 15's
-  six-hour daily cap on `dataSync` services does not apply.
+- **Notifications (Chihuahua 1 and the plain Chihuahua; the other apps never notify, see above).**
+  These apps cannot use Google push (Telegram's push servers only deliver to tokens from Telegram's
+  own Firebase project), so notifications come from Telegram's own background ("push") connection,
+  one per account. Only the accounts switched on under Settings → Chihuahua → Notifications are
+  kept connected. Telegram's keep-alive service is a plain background service that Android 8+ stops
+  a minute after the app leaves the screen; here it is a real foreground service, declared
+  `specialUse` so Android 15's six-hour daily cap on `dataSync` services does not apply.
+  A sleeping phone breaks Telegram's chain in two places: tgnet's 3-minute check-ins stop with the
+  processor, so Telegram drops the connection, and the job meant to keep the phone awake while news
+  is fetched is held back while it dozes. So `ChihuahuaKeepAlive` wakes the phone every 3 minutes
+  with an exact alarm allowed while dozing (`USE_EXACT_ALARM`), has every notifying account check
+  in and waits for Telegram's answer (starting a connection again when there is none), restarts
+  the connections at once when the network changes, keeps the phone awake 20 s when Telegram
+  signals news, and starts again after a restart or an update. tgnet asks Telegram to keep a quiet
+  push connection 15 minutes instead of 7 (Android may space the wake-ups 9 minutes apart in deep
+  sleep). The service's ongoing notification is a status line read from tgnet itself —
+  "Connected — notifications are working" or "Not connected to Telegram — reconnecting" — and
+  Settings → Chihuahua → **Notification check** shows every link: service, permission, battery,
+  exact wake-ups, last and next check, network, and per account the connection, Telegram's last
+  answer, the last news, the last notification shown and the reconnects. It has a test
+  notification button. When a notification is late, a screenshot of that page says which link broke.
 - Android must also be told not to sleep the app. Settings → Chihuahua → Notifications offers
   **Stop Android sleeping the app** (the battery-optimisation exemption). On Samsung also check
   Settings → Battery → **Background usage limits** and remove the app from Sleeping/Deep sleeping

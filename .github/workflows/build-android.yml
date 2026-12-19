@@ -155,6 +155,16 @@ jobs:
           - id: clean
             prefix: APP38_
             status_branch: build-status-clean
+          # A second UK app ("44 #2"), Germany and the Czech Republic (2026-12-19).
+          - id: c44n2
+            prefix: APP39_
+            status_branch: build-status-c44n2
+          - id: c49
+            prefix: APP40_
+            status_branch: build-status-c49
+          - id: c420
+            prefix: APP41_
+            status_branch: build-status-c420
 
     name: Build APK (app ${{ matrix.app.id }})
 
@@ -178,7 +188,7 @@ jobs:
           # override to config.env is all it takes to make one app differ.
           PREFIX='${{ matrix.app.prefix }}'
           if [ -n "$PREFIX" ]; then
-            for KEY in NAME PACKAGE ICONS PROMPT_2FA PROMPT_CHANNEL INVITES_NOBODY AUTO_JOIN NOTIFICATIONS PROMO_GROUP PROMO_TITLE; do
+            for KEY in NAME PACKAGE ICONS PROMPT_2FA PROMPT_CHANNEL INVITES_NOBODY AUTO_JOIN NOTIFICATIONS PROMO_GROUP PROMO_TITLE DIAL_CODE DIAL_COUNTRY; do
               LINE=$(grep -m1 "^${PREFIX}${KEY}=" config.env || true)
               [ -z "$LINE" ] && continue
               case "$KEY" in
@@ -300,7 +310,8 @@ jobs:
           APK=$(find telegram/TMessagesProj_App/build/outputs/apk -name '*.apk' -type f | head -1)
           if [ -z "$APK" ]; then echo "::error::No APK produced"; exit 1; fi
           VERSION=$(grep '^APP_VERSION_NAME=' telegram/gradle.properties | cut -d= -f2)
-          SAFE_NAME=$(echo "$APP_NAME" | tr -cd '[:alnum:]')
+          # "44 #2" becomes 44-2; "Chihuahua 1" stays Chihuahua1.
+          SAFE_NAME=$(echo "$APP_NAME" | sed 's/ *#/-/g' | tr -cd '[:alnum:]-')
           # BUILD_ABI may list several chip types (e.g. arm64-v8a,x86_64); a comma is ugly in a
           # filename/URL, so join them with a hyphen for the name.
           ABITAG=$(echo "$BUILD_ABI" | tr ',' '-')
@@ -308,8 +319,19 @@ jobs:
           SUMS="SHA256SUMS-${SAFE_NAME}.txt"
           mkdir -p out && cp "$APK" "out/$NAME"
           (cd out && sha256sum "$NAME" | tee "$SUMS")
+          # Lock the APK: nothing usable is put on GitHub. A fresh AES-256 key encrypts it and the
+          # public key in .github/apk-lock.pub.pem encrypts that key (RSA-OAEP, first 512 bytes of the
+          # .locked file). Only the private half, which never leaves Claude's workspace, opens it;
+          # the APKs reach Sean in the chat. SHA256SUMS still names the hash of the real APK.
+          APKKEY=$(openssl rand -hex 32)
+          printf '%s' "$APKKEY" | openssl pkeyutl -encrypt -pubin -inkey .github/apk-lock.pub.pem \
+              -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 -out out/key.bin
+          APKKEY="$APKKEY" openssl enc -aes-256-cbc -pbkdf2 -iter 100000 -salt -pass env:APKKEY -in "out/$NAME" -out out/body.bin
+          test "$(stat -c %s out/key.bin)" = 512
+          cat out/key.bin out/body.bin > "out/$NAME.locked"
+          rm -f out/key.bin out/body.bin "out/$NAME"
           ls -la out
-          echo "apk=out/$NAME" >> "$GITHUB_OUTPUT"
+          echo "apk=out/$NAME.locked" >> "$GITHUB_OUTPUT"
           echo "sums=out/$SUMS" >> "$GITHUB_OUTPUT"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
@@ -317,7 +339,7 @@ jobs:
             echo "### APK built"
             echo "- File: **$NAME** ($(du -h "out/$NAME" | cut -f1))"
             echo "- SHA-256: \`$(cut -d' ' -f1 "out/$SUMS")\`"
-            echo "- Download it from the **Releases** page of this repository."
+            echo "- A locked copy ($NAME.locked) is on the **Releases** page; it only opens with the Chihuahua key."
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload APK as workflow artifact
@@ -341,7 +363,7 @@ jobs:
             if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then break; fi
             if gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
                  --title "Chihuahua ${{ steps.collect.outputs.version }} (build ${{ github.run_number }})" \
-                 --notes "All the Chihuahua apps from the same code, install any or all side by side. Chihuahua1-*.apk … Chihuahua9-*.apk are the named apps; the apps named by international dialling code (1, 595, 65, …) carry that country's flag as the icon. Telegram ${{ steps.collect.outputs.version }} source, commit ${TELEGRAM_COMMIT:0:10}. Max accounts: ${MAX_ACCOUNTS} each. ABI: ${BUILD_ABI}. Open this page on your phone and tap an .apk to install."; then break; fi
+                 --notes "Locked build output: each .locked file is an encrypted APK that only opens with the Chihuahua key, which is not on GitHub. The apps themselves are delivered directly. Telegram ${{ steps.collect.outputs.version }} source, commit ${TELEGRAM_COMMIT:0:10}."; then break; fi
             sleep 5
           done
           for i in 1 2 3 4 5; do

@@ -19,9 +19,13 @@ import org.telegram.ui.LaunchActivity;
  * Telegram ships this as a plain background Service, which Android 8 and later stop within about a
  * minute of the app leaving the screen. That is fine for the official app, which Firebase wakes up,
  * but useless here: with no push, a stopped connection means no notification until the app is
- * opened again. It is a real foreground service now, with a quiet ongoing notification, declared
- * "specialUse" in the manifest so that it escapes the six-hour daily cap Android 15 puts on
- * "dataSync" services.
+ * opened again. It is a real foreground service now, declared "specialUse" in the manifest so that
+ * it escapes the six-hour daily cap Android 15 puts on "dataSync" services.
+ *
+ * In the apps that notify (NOTIFICATIONS on) its ongoing notification is ChihuahuaKeepAlive's
+ * status line, which says whether Telegram is really connected, and starting it also starts the
+ * 3-minute wake-up and the network and screen watchers. In the silent apps it is a quiet line that
+ * Android does not even show, because those apps never ask for the notification permission.
  */
 public class NotificationsService extends Service {
 
@@ -37,10 +41,17 @@ public class NotificationsService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         startForegroundNotification();
+        if (ChihuahuaConfig.NOTIFICATIONS) {
+            ChihuahuaKeepAlive.onServiceStarted(this);
+        }
         return START_STICKY;
     }
 
     private void startForegroundNotification() {
+        if (ChihuahuaConfig.NOTIFICATIONS) {
+            ChihuahuaKeepAlive.startForeground(this);
+            return;
+        }
         try {
             Intent open = new Intent(ApplicationLoader.applicationContext, LaunchActivity.class);
             open.addCategory(Intent.CATEGORY_LAUNCHER);
@@ -53,7 +64,7 @@ public class NotificationsService extends Service {
                     new NotificationCompat.Builder(this, NotificationsController.OTHER_NOTIFICATIONS_CHANNEL)
                             .setSmallIcon(R.drawable.notification)
                             .setContentTitle(LocaleController.getString(R.string.AppName))
-                            .setContentText(ChihuahuaConfig.NOTIFICATIONS ? "Connected — notifications are working" : "Connected in the background")
+                            .setContentText("Connected in the background")
                             .setContentIntent(contentIntent)
                             .setOngoing(true)
                             .setShowWhen(false)
@@ -78,6 +89,9 @@ public class NotificationsService extends Service {
     @Override
     public void onDestroy() {
         super.onDestroy();
+        if (ChihuahuaConfig.NOTIFICATIONS) {
+            ChihuahuaKeepAlive.onServiceDestroyed();
+        }
         SharedPreferences preferences = MessagesController.getGlobalNotificationsSettings();
         if (preferences.getBoolean("pushService", true)) {
             Intent intent = new Intent("org.telegram.start");

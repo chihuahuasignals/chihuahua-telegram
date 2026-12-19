@@ -12,6 +12,7 @@ import android.widget.FrameLayout;
 
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.ChihuahuaConfig;
+import org.telegram.messenger.ChihuahuaKeepAlive;
 import org.telegram.messenger.NotificationsController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserObject;
@@ -50,6 +51,7 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
     private static final int ID_LONG_TTL = 26;
     private static final int ID_TTL_ALL = 27;
     private static final int ID_JOIN_STATUS = 28;
+    private static final int ID_NOTIF_CHECK = 29;
     /** Threshold rows use ID_MONTHS_BASE + months. */
     private static final int ID_MONTHS_BASE = 200;
     private static final int[] MONTH_CHOICES = {1, 3, 6, 12};
@@ -129,18 +131,23 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
         if (!ChihuahuaConfig.NOTIFICATIONS) {
             items.add(UItem.asHeader("Notifications"));
             items.add(UItem.asShadow("Off in this app, for every account: no alerts, no sounds, no badge, and Android is never asked for the notification permission. Messages still arrive; you see them when you open the app."));
-        }
-        if (activated > 1) {
-            items.add(UItem.asHeader(ChihuahuaConfig.NOTIFICATIONS ? "Notifications" : "Background connection"));
-            items.add(UItem.asCheck(ID_KEEP_CONNECTED, "Keep every account connected").setChecked(ChihuahuaConfig.keepConnected()));
-            items.add(UItem.asButton(ID_NOTIF_STATUS, "Re-apply and refresh"));
-            if (!chihuahuaBatteryUnrestricted()) {
-                items.add(UItem.asButton(ID_BATTERY, "Stop Android sleeping the app"));
-            }
-            if (!ChihuahuaConfig.NOTIFICATIONS) {
+            if (activated > 1) {
+                items.add(UItem.asHeader("Background connection"));
+                items.add(UItem.asCheck(ID_KEEP_CONNECTED, "Keep every account connected").setChecked(ChihuahuaConfig.keepConnected()));
+                items.add(UItem.asButton(ID_NOTIF_STATUS, "Re-apply and refresh"));
+                if (!chihuahuaBatteryUnrestricted()) {
+                    items.add(UItem.asButton(ID_BATTERY, "Stop Android sleeping the app"));
+                }
                 items.add(UItem.asShadow(ChihuahuaConfig.notificationStatus() + "\n\nKeeps Telegram's own connection open for every account while the app is in the background, so new logins finish joining their groups and chats are already up to date when you open the app. Android also has to be told not to sleep the app: hold the icon \u2192 App info \u2192 Battery \u2192 no restrictions, and on Xiaomi/Redmi also turn on Autostart."));
-            } else {
-                items.add(UItem.asShadow(ChihuahuaConfig.notificationStatus() + "\n\nThis build cannot use Google push (that needs a Firebase project of Telegram's), so notifications come from Telegram's own background connection. Telegram only applies its Keep-Alive switch to the first account and its Background Connection switch to one account at a time \u2014 this turns both on for every account, every start. Android also has to be told not to sleep the app: hold the icon \u2192 App info \u2192 Battery \u2192 no restrictions, and on Xiaomi/Redmi also turn on Autostart."));
+            }
+        } else {
+            items.add(UItem.asHeader("Notifications"));
+            items.add(UItem.asButton(ID_NOTIF_CHECK, "Notification check", ChihuahuaKeepAlive.shortState()));
+            if (!chihuahuaBatteryUnrestricted()) {
+                items.add(UItem.asButton(ID_BATTERY, "Stop Android sleeping the app").red());
+            }
+            items.add(UItem.asShadow("This app gets no Google push, so it keeps its own connection to Telegram open and wakes the phone every 3 minutes to check that Telegram still answers. The line in the notification bar says whether it does. Android must not sleep the app: battery set to Unrestricted. When a notification is late, open Notification check and take a screenshot before you open any chat."));
+            if (activated > 1) {
                 for (int a : ChihuahuaConfig.accountsInOrder()) {
                     UserConfig config = UserConfig.getInstance(a);
                     TLRPC.User user = config.getCurrentUser();
@@ -154,7 +161,7 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
                     }
                     items.add(UItem.asButtonCheck(ID_NOTIFY_BASE + a, name, subtext).setChecked(ChihuahuaConfig.notificationsEnabled(a)));
                 }
-                items.add(UItem.asShadow("Only the first account you log in starts switched on; every account added after it starts off. Switch an account off and it posts no notifications, makes no sound and is left out of the badge count \u2014 the other accounts keep notifying. Messages still arrive; you just see them when you open that account."));
+                items.add(UItem.asShadow("Only the first account you log in starts switched on; every account added after it starts off. Switch an account off and it posts no notifications, makes no sound and is left out of the badge count \u2014 the other accounts keep notifying. Only the accounts switched on stay connected in the background; the others catch up when you open the app."));
             }
         }
 
@@ -197,7 +204,19 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
         }
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (listView != null && listView.adapter != null) {
+            listView.adapter.update(false);
+        }
+    }
+
     private void onClick(UItem item, View view, int position, float x, float y) {
+        if (item.id == ID_NOTIF_CHECK) {
+            presentFragment(new ChihuahuaNotifyCheckActivity());
+            return;
+        }
         if (item.id == ID_BATTERY) {
             try {
                 Intent intent = new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS);
@@ -242,6 +261,8 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
             final int account = item.id - ID_NOTIFY_BASE;
             final boolean enabled = !ChihuahuaConfig.notificationsEnabled(account);
             ChihuahuaConfig.setNotificationsEnabled(account, enabled);
+            // Only the accounts that notify are kept connected in the background.
+            ChihuahuaConfig.applyKeepConnected();
             // Drops the notification that is already on screen for a freshly silenced account.
             NotificationsController.getInstance(account).showNotifications();
             if (listView != null && listView.adapter != null) {
