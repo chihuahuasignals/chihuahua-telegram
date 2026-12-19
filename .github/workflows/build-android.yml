@@ -311,6 +311,22 @@ jobs:
           echo "$KEYSTORE_BASE64" | tr -d ' \n\r' | base64 -d > telegram/TMessagesProj/config/release.keystore
           ls -la telegram/TMessagesProj/config/release.keystore
 
+      # Gradle's downloaded libraries, shared between runs: with ~40 jobs fetching the same
+      # libraries at once Maven Central answers "429 Too Many Requests" (build 105 lost Chihuahua 1
+      # that way through all five tries). The first job of a run that succeeds saves them; later
+      # runs start from that copy and hardly touch Maven Central.
+      - name: Restore Gradle's downloaded libraries
+        id: gradlecache
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+          key: gradle-libs-${{ env.TELEGRAM_COMMIT }}-v1
+          restore-keys: |
+            gradle-libs-
+
       - name: Build APK (this takes 1–3 hours)
         id: gradle
         if: steps.gate.outputs.run == 'true'
