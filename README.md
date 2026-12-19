@@ -77,7 +77,7 @@ together on Chihuahua 9 (Chihuahua 6 shares the kitten of 3 for now).
 The **country-code apps** are named after an international dialling code and carry that country's
 flag (`flags/<code>/`, made by `flags/make_flag_icons.py` from the flag-icons 7.5.0 SVGs): 1, 595,
 54, 44, 62, 65, 57, 46, 237, 972, 968, 856, 852, 387, 386, 370, 358, 351, 357, 84, 66, 60, 55, 56, 31,
-34, 33, 27, 49 (Germany), 420 (Czech Republic) and **44 #2**, a second UK app with its own id
+34, 33, 27, 49 (Germany), 420 (Czech Republic), 371 (Latvia), 372 (Estonia) and **44 #2**, a second UK app with its own id
 (`com.chihuahua.c44n2`). Each one starts every login, the first and every Add Account, with its own
 code in the code box (`APP<n>_DIAL_CODE`, plus `APP<n>_DIAL_COUNTRY` for codes several countries share).
 
