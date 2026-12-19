@@ -146,7 +146,7 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
             if (!chihuahuaBatteryUnrestricted()) {
                 items.add(UItem.asButton(ID_BATTERY, "Stop Android sleeping the app").red());
             }
-            items.add(UItem.asShadow("This app gets no Google push, so it keeps its own connection to Telegram open and wakes the phone every 3 minutes to check that Telegram still answers. The line in the notification bar says whether it does. Android must not sleep the app: battery set to Unrestricted. When a notification is late, open Notification check and take a screenshot before you open any chat."));
+            items.add(UItem.asShadow("This app gets no Google push, so it keeps its own connection to Telegram open and wakes the phone every 3 minutes to check that Telegram still answers. The line in the notification bar says whether it does (you can switch that line off under Notification check; the app keeps working). Android must not sleep the app: battery set to Unrestricted. When a notification is late, open Notification check and take a screenshot before you open any chat."));
             if (activated > 1) {
                 for (int a : ChihuahuaConfig.accountsInOrder()) {
                     UserConfig config = UserConfig.getInstance(a);

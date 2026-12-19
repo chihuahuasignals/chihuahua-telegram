@@ -133,9 +133,10 @@ public class ChihuahuaNotifyCheckActivity extends BaseFragment {
         }
         items.add(permission);
 
-        if (!ChihuahuaKeepAlive.statusChannelOn(ctx)) {
-            items.add(UItem.asButton(ID_CHANNEL, "Connection line in the notification bar", "OFF — tap to fix").red());
-        }
+        // Android insists the app keeps a notification while it stays connected, but the user may
+        // switch that one category off: the app keeps working, only the line is gone.
+        items.add(UItem.asButton(ID_CHANNEL, "Line in the notification bar",
+                ChihuahuaKeepAlive.statusChannelOn(ctx) ? "shown" : "hidden"));
 
         final boolean battery = ChihuahuaKeepAlive.batteryUnrestricted(ctx);
         final UItem batteryItem = UItem.asButton(ID_BATTERY, "Battery unrestricted", yes(battery));
@@ -208,7 +209,7 @@ public class ChihuahuaNotifyCheckActivity extends BaseFragment {
         items.add(UItem.asHeader("Test"));
         items.add(UItem.asButton(ID_TEST, "Send a test notification"));
         items.add(UItem.asButton(ID_CHECK, "Check the connection now"));
-        items.add(UItem.asShadow("When a notification is late, take a screenshot of this page before you open any chat, and note when the message was sent and when the phone showed it. To test the whole way through, lock the phone and send this account a message from another account."));
+        items.add(UItem.asShadow("When a notification is late, take a screenshot of this page before you open any chat, and note when the message was sent and when the phone showed it. To test the whole way through, lock the phone and send this account a message from another account.\n\nDon't want the line in the notification bar? Tap \"Line in the notification bar\" and switch it off. The app keeps working and message notifications still come; this page still shows the connection."));
     }
 
     private void onClick(UItem item, View view, int position, float x, float y) {
