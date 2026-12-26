@@ -99,12 +99,18 @@ messages, reaction animations); the apps that notify still fetch the pictures th
 and keep the small profile pictures for the same reason.
 
 The apps without notifications also **clear the saved posts of groups and channels** once an account has
-more than 1,500 of them (`MessagesStorage.chihuahuaTrimGroups`: all but the newest post of each chat; the
+more than 500 of them (`MessagesStorage.chihuahuaTrimGroups`: all but the newest post of each chat; the
 gap is recorded the way Telegram's own "Clear local database" does it, so history loads from Telegram when
 the chat is opened). With many accounts in busy groups those databases were far larger than the media.
+These apps do not start with the phone, not even for Android's contact sync.
 Chihuahua 1 and the plain Chihuahua do not do this by themselves, because a post that was deleted on
 Telegram cannot be loaded again. Settings → Chihuahua → Storage → **Clean up now** does all of it at once in
 any app, after asking.
+
+All of this is checked on a real Android after every change of the code: `smoke/cache_test.py` fills an app
+of each kind, in an emulator without internet, with made-up accounts, downloads and thousands of posts, and
+looks what is left after leaving it, after an update, while groups are being joined and after a restart
+(results on the branches `smoke-status` and `smoke-status-two`).
 
 Every APK is **universal** (`arm64-v8a` + `x86_64`): the one file installs on a phone and on a PC
 Android emulator (BlueStacks-style), and updates over either. `BUILD_ABI` in `config.env` controls

@@ -694,7 +694,11 @@ def main():
     memory = re.search(r"TOTAL PSS:\s*(\d+)", sh(f"dumpsys meminfo {PKG}"))
     note("INFO", "memory in the background", f"{int(memory.group(1)) // 1024} MB" if memory else "not running")
     if SILENT:
-        took = wait_until(lambda: asleep() != "0", 60)
+        for other in ("android.intent.action.DIAL", "android.settings.SETTINGS", "android.settings.WIFI_SETTINGS"):
+            sh(f"am start -a {other}")                  # the last app before the one in front is not frozen
+            time.sleep(4)
+        home()
+        wait_until(lambda: asleep() != "0", 60)
         rest = busy()
         check(rest is None or rest < 1, "asleep in the background", "not running" if rest is None else f"{rest}% of one core; "
               + {"1": "frozen by Android", "0": "not frozen"}.get(asleep(), "frozen or not: unknown"))

@@ -1262,6 +1262,7 @@ def patch_theme98():
     patch_id_row()
     patch_profile_action_buttons()
     patch_adaptive_header_text()
+    patch_settings_header_ink()
     patch_hint_contrast()
     patch_phone_copy()
     patch_admin_bio()
@@ -1659,6 +1660,38 @@ def patch_adaptive_header_text():
          "            setItemsColor(ColorUtils.blendARGB(barIcon, topIsLight ? topInk : barIcon, factor), false);\n"
          "        }\n"
          "        setShadowAlpha((int) ((1.0f - onTopAnimated) * 0xFF));\n", 1),
+    ])
+
+
+def patch_settings_header_ink():
+    """The Settings tab fades a bar in behind its title as you scroll, in the action bar's colour, and
+    keeps the text black: right for Telegram's white bar, black on navy in ours (seen in the
+    emulator test's screenshot; with a few accounts the page is always scrolled). The title and the
+    icons now fade along to the bar's own text colour. Themes with a light bar look as before."""
+    edit("TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java", [
+        ("    public void updateColors() {\n"
+         "        actionBar.setTitleColor(getThemedColor(Theme.key_windowBackgroundWhiteBlackText));\n"
+         "        actionBar.setItemsColor(getThemedColor(Theme.key_windowBackgroundWhiteBlackText), false);\n",
+         "    /** Chihuahua: t is how far the bar behind the title has faded in. */\n"
+         "    private void chihuahuaHeaderInk(float t) {\n"
+         "        final int ink = getThemedColor(Theme.key_windowBackgroundWhiteBlackText);\n"
+         "        final boolean light = AndroidUtilities.computePerceivedBrightness(getThemedColor(Theme.key_actionBarDefault)) > 0.72f;\n"
+         "        actionBar.setTitleColor(light ? ink : androidx.core.graphics.ColorUtils.blendARGB(ink, getThemedColor(Theme.key_actionBarDefaultTitle), t));\n"
+         "        actionBar.setItemsColor(light ? ink : androidx.core.graphics.ColorUtils.blendARGB(ink, getThemedColor(Theme.key_actionBarDefaultIcon), t), false);\n"
+         "    }\n"
+         "\n"
+         "    public void updateColors() {\n"
+         "        chihuahuaHeaderInk(actionBarVisible ? 1.0f : 0.0f);\n", 1),
+        ("            actionBar.getTitlesContainer().setAlpha(visible ? 1.0f : 0.0f);\n"
+         "            actionBarBackground.setAlpha(visible ? 1.0f : 0.0f);\n",
+         "            actionBar.getTitlesContainer().setAlpha(visible ? 1.0f : 0.0f);\n"
+         "            actionBarBackground.setAlpha(visible ? 1.0f : 0.0f);\n"
+         "            chihuahuaHeaderInk(visible ? 1.0f : 0.0f);\n", 1),
+        ("                actionBar.getTitlesContainer().setAlpha(t);\n"
+         "                actionBarBackground.setAlpha(t);\n",
+         "                actionBar.getTitlesContainer().setAlpha(t);\n"
+         "                actionBarBackground.setAlpha(t);\n"
+         "                chihuahuaHeaderInk(t);\n", 1),
     ])
 
 
@@ -2224,8 +2257,8 @@ def patch_media_cache():
     print("  ok  media cache: cleanup hourly, 300 MB option in Storage Usage")
 
 
-TRIM_GROUPS = """    /** Fewer saved group posts than this in an account are not worth the work. */
-    private static final int CHIHUAHUA_TRIM_FROM = 1500;
+TRIM_GROUPS = """    /** Fewer saved group posts than this in an account are not worth the work (some 15 in each group). */
+    private static final int CHIHUAHUA_TRIM_FROM = 500;
 
     /**
      * Chihuahua: deletes the saved posts of groups and channels, except the newest of each (with its
@@ -2323,9 +2356,12 @@ TRIM_GROUPS = """    /** Fewer saved group posts than this in an account are not
                 }
 
                 if (trimmed && !ChihuahuaCleaner.interrupted(byHand)) {
-                    // Freed pages are used again for new posts; give them back to the phone when there are many.
-                    final long free = (long) chihuahuaCount("PRAGMA freelist_count") * chihuahuaCount("PRAGMA page_size");
-                    if (free > (byHand ? 1 : 8) * 1024L * 1024L) {
+                    // Give the freed space back to the phone. That writes what is left of the database
+                    // once more, so not for a small part of a large one: new posts use those pages again.
+                    final long page = chihuahuaCount("PRAGMA page_size");
+                    final long free = chihuahuaCount("PRAGMA freelist_count") * page;
+                    final long left = chihuahuaCount("PRAGMA page_count") * page - free;
+                    if (free > 8 * 1024 * 1024 || free > 1024 * 1024 && (byHand || free > left / 4)) {
                         database.executeFast("VACUUM").stepThis().dispose();
                     }
                 }
@@ -2482,6 +2518,14 @@ def patch_no_cache():
         # Does not start with the phone; the switch in Settings → Chihuahua turns this on at run time.
         manifest.append(('        <receiver android:name=".AppStartReceiver" android:enabled="true" android:exported="false">\n',
                          '        <receiver android:name=".AppStartReceiver" android:enabled="false" android:exported="false">\n', 1))
+        # Android also starts an app for its contact sync, after a restart of the phone among others
+        # (seen in the emulator test). These apps leave contact sync off, and Telegram's sync service
+        # does nothing but write a line in the log.
+        manifest.append(('            android:name=".ContactsSyncAdapterService"\n'
+                         '            android:exported="true"\n',
+                         '            android:name=".ContactsSyncAdapterService"\n'
+                         '            android:enabled="false"\n'
+                         '            android:exported="true"\n', 1))
     edit("TMessagesProj/src/main/AndroidManifest.xml", manifest)
     print("  ok  no cache: downloads deleted after leaving the app"
           + ("" if NOTIFICATIONS else ", group posts trimmed, connected only while open"))

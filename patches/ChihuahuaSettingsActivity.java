@@ -66,8 +66,9 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
     private static final int ID_SOURCE = 12;
 
     private UniversalRecyclerView listView;
-    /** "Media 12 MB \u00b7 messages 340 MB", once counted. */
+    /** What the app uses, once counted: all of it for the row, both parts for the text below. */
     private String storageUsed = "";
+    private String storageDetail = "";
 
     @Override
     public View createView(Context context) {
@@ -101,6 +102,7 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
                 ? "Small profile pictures stay, because notifications show them, and so do saved messages; \"Clean up now\" also clears the saved posts of your groups and channels."
                 : "Old posts of groups and channels are cleared too.")
                 + " Logins, private chats, unsent messages and anything you saved to the gallery are never touched."
+                + (storageDetail.isEmpty() ? "" : "\n\n" + storageDetail)
                 + (lastClean.isEmpty() ? "" : "\n\n" + lastClean)));
 
         items.add(UItem.asHeader("Profiles"));
@@ -234,7 +236,10 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
 
     private void measureStorage() {
         ChihuahuaCleaner.measure(sizes -> {
-            storageUsed = "Media " + AndroidUtilities.formatFileSize(sizes[0]) + " \u00b7 messages " + AndroidUtilities.formatFileSize(sizes[1]);
+            // The row only has room for one number; the text below it gives both.
+            storageUsed = AndroidUtilities.formatFileSize(sizes[0] + sizes[1]);
+            storageDetail = "Downloaded media: " + AndroidUtilities.formatFileSize(sizes[0])
+                    + "\nSaved messages, all accounts: " + AndroidUtilities.formatFileSize(sizes[1]);
             if (listView != null && listView.adapter != null) {
                 listView.adapter.update(true);
             }
