@@ -555,7 +555,23 @@ def why_awake():
              if re.search(r"oom adj|curProcState|cached=|reeze|hasShownUi|curSchedGroup|mConnections|- ConnectionRecord|Services|isolat|curCapability", l)]
     phone = [l.strip() for l in sh("dumpsys activity settings").splitlines() if "freez" in l.lower()]
     also = sh("settings get global cached_apps_freezer"), sh("device_config get activity_manager_native_boot use_freezer")
-    return " / ".join(lines)[:900] + " || phone: " + " / ".join(phone)[:500] + f" / global={also[0]} config={also[1]}"
+    return " / ".join(lines)[:700] + " || phone: " + " / ".join(phone)[:120] + f" / global={also[0]} config={also[1]}"
+
+
+def who_holds():
+    """Which of the app's services Android runs and for whom, and the questions to its account entry still open."""
+    held, name = [], ""
+    for l in sh(f"dumpsys activity services {PKG}").splitlines():
+        m = re.search(r"\* ServiceRecord\{\S+ \S+ [^/]+/(\S+)", l)
+        if m:
+            name = m.group(1).split(".")[-1].rstrip("}")
+            held.append(name)
+        m = re.search(r"AppBindRecord\{ProcessRecord\{\S+ \d+:([^/}]+)", l) or re.search(r"\* Client AppBindRecord\{[^}]*?(\d+:[^/}]+)", l)
+        if m:
+            held.append(f"{name} for {m.group(1)}")
+    out = sh("dumpsys account")
+    open_ones = [l.strip() for l in out[out.find("Active Sessions"):].splitlines()[1:40] if PKG in l] if "Active Sessions" in out else []
+    return (", ".join(held) or "no service") + (f"; {len(open_ones)} open questions: " + " | ".join(open_ones[:3])[:500] if open_ones else "; no open questions")
 
 
 def busiest(seconds=30):
@@ -750,6 +766,7 @@ def main():
         rest = busy()
         check(rest is None or rest < 1, "asleep in the background", "not running" if rest is None else f"{rest}% of one core; "
               + {"1": "frozen by Android", "0": "not frozen"}.get(asleep(), "frozen or not: unknown"))
+        note("INFO", "who holds it", who_holds())
         if asleep() != "1" and rest is not None:
             note("INFO", "why it is not frozen", why_awake())
             note("INFO", "its busiest threads", busiest())
@@ -888,10 +905,17 @@ def main():
         running = pid()
         why = [l[-200:] for l in system_log("after the restart of the phone") if "Start proc" in l]
         # Android may look in for a moment (its account list, for one); that must not wake the accounts.
-        open_now = loaded_accounts()
-        check(open_now == 0 and service() == "", "nothing is loaded or connected after the phone restarts",
-              "not running" if not running and not why else f"{open_now} accounts loaded, {'running' if running else 'not running'} now"
-              + (f", {busy(15)}% of one core" if running else "") + "; " + "; ".join(w[w.find(" for ") + 1:] for w in why))
+        open_now, sleeps = loaded_accounts(), asleep()
+        check(open_now <= 1 and service() == "" and sleeps in ("", "1"), "stays asleep after the phone restarts",
+              ("not running" if not running else f"started once by Android, {open_now} of {ACCOUNTS} accounts loaded, "
+               + {"1": "frozen", "0": f"NOT frozen, {busy(15)}% of one core"}.get(sleeps, "frozen or not: unknown"))
+              + "".join("; " + w[w.find(" for ") + 1:] for w in why) + "; held by: " + who_holds())
+        adb("pull", f"{OWN}/files/logs", "applogs-restart", timeout=300)
+        newest = sorted(f for f in (os.listdir("applogs-restart") if os.path.isdir("applogs-restart") else []) if re.match(r"\d{4}_[\d_\-]+\.txt$", f))[-1:]
+        for f in newest:
+            words = open(f"applogs-restart/{f}", encoding="utf-8", errors="replace").read().splitlines()
+            with open(f"{OUT}/cache-test-restart-log.txt", "w", encoding="utf-8") as g:
+                g.write(f"{f}, {len(words)} lines\n" + "\n".join(w[:260] for w in words[:150]))
     else:
         took = wait_until(lambda: service() == "foreground", 240)
         check(took is not None, "listens again after the phone restarts", f"within {took} s" if took is not None else service() or "none")

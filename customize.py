@@ -1286,6 +1286,7 @@ def patch_theme98():
     patch_member_mute()
     patch_media_cache()
     patch_no_cache()
+    patch_account_answer()
     patch_no_number_autofill()
     patch_dial_code()
     patch_no_fullscreen_prompt()
@@ -2529,6 +2530,32 @@ def patch_no_cache():
     edit("TMessagesProj/src/main/AndroidManifest.xml", manifest)
     print("  ok  no cache: downloads deleted after leaving the app"
           + ("" if NOTIFICATIONS else ", group posts trimmed, connected only while open"))
+
+
+def patch_account_answer():
+    """Answers a question Android asks about the app's entries in the phone's account list.
+
+    After each start of the phone and each new login, Android 14 and later go through all accounts
+    on the phone and ask the app behind each one whether the account has a certain feature (it wants
+    to know whether a work profile could be set up). Telegram answers null, which means "the answer
+    comes later", and never sends it. Android goes on waiting, connected to the app: the app is
+    loaded although nobody opened it, keeps the priority of one that is on the screen, and is
+    never put to sleep. The emulator test showed it; with twenty apps like this it adds up."""
+    edit("TMessagesProj/src/main/java/org/telegram/messenger/AuthenticatorService.java", [
+        ("        public Bundle hasFeatures(AccountAuthenticatorResponse response,\n"
+         "                                  Account account, String[] features)\n"
+         "                throws NetworkErrorException {\n"
+         "            return null;\n"
+         "        }\n",
+         "        public Bundle hasFeatures(AccountAuthenticatorResponse response,\n"
+         "                                  Account account, String[] features)\n"
+         "                throws NetworkErrorException {\n"
+         "            // Chihuahua: an answer at once (no). Until there is one, Android keeps the app loaded.\n"
+         "            final Bundle result = new Bundle();\n"
+         "            result.putBoolean(AccountManager.KEY_BOOLEAN_RESULT, false);\n"
+         "            return result;\n"
+         "        }\n", 1),
+    ])
 
 
 def patch_no_number_autofill():
