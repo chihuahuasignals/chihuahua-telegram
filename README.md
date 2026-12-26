@@ -86,11 +86,25 @@ channel anywhere in it — no promo row on the Setup tab and no auto-join. It is
 `config.env`; `APP<n>_PROMO_GROUP` / `APP<n>_PROMO_TITLE` override the plain promo settings per app, and left
 empty they remove the row.
 
-Every app keeps its **media cache as small as Telegram allows**: photos, videos and files are kept
-for 1 day (private chats, groups, channels, stories), the cache is capped at 300 MB, and the
-cleanup runs every hour instead of once a day. It is set once per install (existing installs get it
-on their next start) and can still be changed under Data and Storage → Storage Usage. Nothing is
-lost: the media stays on Telegram and downloads again when opened.
+**No app keeps a cache.** A minute after an app leaves the screen, everything it downloaded is deleted
+from the phone: photos, videos, files, voice messages, stories, stickers, profile pictures and what the
+built-in browser saved (videos, files and voice messages of the last 15 minutes go in a second round).
+The media stays on Telegram and downloads again when it is looked at. `ChihuahuaCleaner` does it in a
+JobScheduler job, because Android freezes a closed app within seconds; it also runs by itself 2–20
+minutes after an update is installed. While an app is open Telegram's own clean-up holds the cache to
+1 day / 300 MB. Never touched: logins, messages of private and secret chats, drafts, unsent messages,
+voice messages and stories still being made, notification sounds, and anything saved to the gallery or
+Downloads. Nothing is downloaded before it is looked at either (Telegram's download queue for new
+messages, reaction animations); the apps that notify still fetch the pictures their notifications show,
+and keep the small profile pictures for the same reason.
+
+The apps without notifications also **clear the saved posts of groups and channels** once an account has
+more than 1,500 of them (`MessagesStorage.chihuahuaTrimGroups`: all but the newest post of each chat; the
+gap is recorded the way Telegram's own "Clear local database" does it, so history loads from Telegram when
+the chat is opened). With many accounts in busy groups those databases were far larger than the media.
+Chihuahua 1 and the plain Chihuahua do not do this by themselves, because a post that was deleted on
+Telegram cannot be loaded again. Settings → Chihuahua → Storage → **Clean up now** does all of it at once in
+any app, after asking.
 
 Every APK is **universal** (`arm64-v8a` + `x86_64`): the one file installs on a phone and on a PC
 Android emulator (BlueStacks-style), and updates over either. `BUILD_ABI` in `config.env` controls
@@ -112,10 +126,16 @@ means no notification, sound or badge for any account, ever: the app's own notif
 switched off for every account, Telegram's "enable notifications" prompt never appears, and the
 app does not even request Android's notification permission, so from Android 13 the system itself
 drops anything else it could post (download progress, the keep-alive service's ongoing notice,
-incoming-call alerts). Messages still arrive over the background connection and wait to be read.
-Settings → Chihuahua says so in those apps, and its Notifications section becomes a Background
-connection section. To make another app notify, set its `APP<n>_NOTIFICATIONS=true` (the plain
+incoming-call alerts). To make another app notify, set its `APP<n>_NOTIFICATIONS=true` (the plain
 `NOTIFICATIONS=true` is what Chihuahua 1 uses).
+
+An app without notifications **does nothing while it is closed** (`ChihuahuaBackground`). Its accounts are
+connected while it is open and let go a few seconds after it leaves the screen; only new logins that are
+still joining their groups, and messages or files on their way, are finished first. It does not start with
+the phone. If it has not been opened for a month its accounts connect once, so no login expires. Until
+December 2026 these apps stayed connected for every account around the clock, which stored every post of
+every group once per account and was most of the load on a phone with many of them. Settings → Chihuahua →
+**Keep every account connected** (off) brings that back for one app.
 
 **Chihuahua 2** to **Chihuahua 8** (the same app under further names and icons, so more phone-fulls
 of accounts can run it) use it for two things Chihuahua 1 does not do:

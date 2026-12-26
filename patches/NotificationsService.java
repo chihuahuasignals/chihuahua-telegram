@@ -24,12 +24,28 @@ import org.telegram.ui.LaunchActivity;
  *
  * In the apps that notify (NOTIFICATIONS on) its ongoing notification is ChihuahuaKeepAlive's
  * status line, which says whether Telegram is really connected, and starting it also starts the
- * 3-minute wake-up and the network and screen watchers. In the silent apps it is a quiet line that
- * Android does not even show, because those apps never ask for the notification permission.
+ * 3-minute wake-up and the network and screen watchers. The silent apps only run it while something
+ * is still to be finished after the app left the screen (ChihuahuaBackground); its line is not even
+ * shown there, because those apps never ask for the notification permission.
  */
 public class NotificationsService extends Service {
 
     private static final int NOTIFICATION_ID = 38154;
+
+    private static volatile NotificationsService running;
+
+    static boolean isRunning() {
+        return running != null;
+    }
+
+    /** Ends the service if it is running (the silent apps, when nothing is left to finish). */
+    static void finish() {
+        final NotificationsService service = running;
+        if (service != null) {
+            running = null;
+            service.stopSelf();
+        }
+    }
 
     @Override
     public void onCreate() {
@@ -43,8 +59,14 @@ public class NotificationsService extends Service {
         startForegroundNotification();
         if (ChihuahuaConfig.NOTIFICATIONS) {
             ChihuahuaKeepAlive.onServiceStarted(this);
+            return START_STICKY;
         }
-        return START_STICKY;
+        running = this;
+        if (!ChihuahuaBackground.onServiceStarted()) {
+            finish();
+            return START_NOT_STICKY;
+        }
+        return ChihuahuaConfig.keepConnected() ? START_STICKY : START_NOT_STICKY;
     }
 
     private void startForegroundNotification() {
@@ -64,7 +86,7 @@ public class NotificationsService extends Service {
                     new NotificationCompat.Builder(this, NotificationsController.OTHER_NOTIFICATIONS_CHANNEL)
                             .setSmallIcon(R.drawable.notification)
                             .setContentTitle(LocaleController.getString(R.string.AppName))
-                            .setContentText("Connected in the background")
+                            .setContentText(ChihuahuaConfig.keepConnected() ? "Connected in the background" : "Finishing up")
                             .setContentIntent(contentIntent)
                             .setOngoing(true)
                             .setShowWhen(false)
@@ -91,6 +113,12 @@ public class NotificationsService extends Service {
         super.onDestroy();
         if (ChihuahuaConfig.NOTIFICATIONS) {
             ChihuahuaKeepAlive.onServiceDestroyed();
+        } else {
+            if (running == this) {
+                running = null;
+            }
+            ChihuahuaBackground.onServiceStopped();
+            return;
         }
         SharedPreferences preferences = MessagesController.getGlobalNotificationsSettings();
         if (preferences.getBoolean("pushService", true)) {

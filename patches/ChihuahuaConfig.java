@@ -27,7 +27,8 @@ public class ChihuahuaConfig {
     public static final String KEY_ACCOUNT_AGE = "account_age";
     public static final String KEY_FLAG_NEW = "flag_new_in_groups";
     public static final String KEY_QUICK_BAN = "quick_ban";
-    public static final String KEY_KEEP_CONNECTED = "keep_connected";
+    /** Its own key in the apps without notifications, where it used to be on and is off now. */
+    public static final String KEY_KEEP_CONNECTED = ChihuahuaConfig.NOTIFICATIONS ? "keep_connected" : "stay_connected";
     public static final String KEY_AGE_ALWAYS = "age_always_in_groups";
     public static final String KEY_ACCOUNT_DEFAULTS = "account_defaults";
     /** Not a switch: months, stored separately (see flagMonths()). */
@@ -48,7 +49,7 @@ public class ChihuahuaConfig {
     private static boolean accountAge = true;
     private static boolean flagNew = true;
     private static boolean quickBan = true;
-    private static boolean keepConnected = true;
+    private static boolean keepConnected = ChihuahuaConfig.NOTIFICATIONS;
     private static boolean ageAlways = false;
     private static boolean accountDefaults = true;
     private static int flagMonths = 3;
@@ -76,7 +77,7 @@ public class ChihuahuaConfig {
             accountAge = p.getBoolean(KEY_ACCOUNT_AGE, true);
             flagNew = p.getBoolean(KEY_FLAG_NEW, true);
             quickBan = p.getBoolean(KEY_QUICK_BAN, true);
-            keepConnected = p.getBoolean(KEY_KEEP_CONNECTED, true);
+            keepConnected = p.getBoolean(KEY_KEEP_CONNECTED, NOTIFICATIONS);
             ageAlways = p.getBoolean(KEY_AGE_ALWAYS, false);
             accountDefaults = p.getBoolean(KEY_ACCOUNT_DEFAULTS, true);
             flagMonths = p.getInt(KEY_FLAG_MONTHS, 3);
@@ -348,7 +349,10 @@ public class ChihuahuaConfig {
     //   * "Background Connection" is per account, so with many accounts logged in most of them have
     //     no persistent connection and only deliver when the app is opened.
     // applyKeepConnected() sets both, for every logged-in account, and is called on every start.
+    // The apps without notifications have nothing to stay connected for: ChihuahuaBackground
+    // connects their accounts while the app is open and lets go when it is left.
 
+    /** In the apps without notifications: stay connected after leaving the app (a switch, off). */
     public static boolean keepConnected() {
         load();
         return keepConnected;
@@ -356,20 +360,23 @@ public class ChihuahuaConfig {
 
     public static void applyKeepConnected() {
         load();
-        // The apps that notify always keep their notifying accounts connected (there is no switch
-        // for it there: without it they cannot notify); the silent apps follow the switch.
-        if (ApplicationLoader.applicationContext == null || !NOTIFICATIONS && !keepConnected) {
+        if (ApplicationLoader.applicationContext == null) {
             return;
         }
+        if (!NOTIFICATIONS) {
+            ChihuahuaBackground.apply();
+            return;
+        }
+        // The apps that notify always keep their notifying accounts connected (there is no switch
+        // for it there: without it they cannot notify).
         try {
             MessagesController.getGlobalNotificationsSettings().edit().putBoolean("pushService", true).apply();
             for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
                 if (!UserConfig.getInstance(a).isClientActivated()) {
                     continue;
                 }
-                // An app that notifies keeps only the accounts that notify connected; the silent
-                // apps keep every account connected, so new logins finish joining in the background.
-                final boolean on = !NOTIFICATIONS || notificationsEnabled(a);
+                // Only the accounts that notify; the others catch up when the app is opened.
+                final boolean on = notificationsEnabled(a);
                 MessagesController.getNotificationsSettings(a).edit()
                         .putBoolean("pushConnection", on)
                         .putBoolean("pushService", true)
@@ -377,9 +384,7 @@ public class ChihuahuaConfig {
                 org.telegram.tgnet.ConnectionsManager.getInstance(a).setPushConnectionEnabled(on);
             }
             ApplicationLoader.startPushService();
-            if (NOTIFICATIONS) {
-                ChihuahuaKeepAlive.refreshSoon();
-            }
+            ChihuahuaKeepAlive.refreshSoon();
         } catch (Throwable e) {
             FileLog.e(e);
         }
@@ -472,6 +477,7 @@ public class ChihuahuaConfig {
     /** Called the moment an account finishes logging in on this build. */
     public static void onAccountLoggedIn(int account) {
         load();
+        ChihuahuaBackground.onLogin(account);
         if (!accountDefaults || ApplicationLoader.applicationContext == null) {
             return;
         }
@@ -778,6 +784,11 @@ public class ChihuahuaConfig {
     private static final long JOIN_GAP_MS = 6000;
     private static final long JOIN_ERROR_GAP_MS = 20000;
     private static volatile boolean joinRunning;
+    /** Counts the chains: a reply that belongs to an earlier one no longer continues anything. */
+    private static int joinChain;
+    /** When the chain last moved, in time awake; one that has not for this long is not coming back. */
+    private static volatile long joinMovedAt;
+    private static final long JOIN_STUCK_MS = 3 * 60 * 1000L;
     /** Accounts that hit a flood wait; left alone until the app is started again. */
     private static final java.util.Set<Integer> joinParked = new java.util.HashSet<>();
     private static String[] joinNames;
@@ -858,27 +869,49 @@ public class ChihuahuaConfig {
                 + (accounts == 1 ? " account" : " accounts") + (joinParked.isEmpty() ? "" : ", paused by a Telegram rate limit");
     }
 
-    /**
-     * The Settings row: forget the rate-limit parking and any half-finished chain, and go again.
-     * A chain whose reply never came back would otherwise sit there until the app is restarted.
-     */
+    /** Groups are being joined right now, and it is getting somewhere (ChihuahuaBackground waits for it). */
+    static boolean autoJoinBusy() {
+        if (!joinRunning || joinStuck()) {
+            return false;
+        }
+        for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
+            if (UserConfig.getInstance(a).isClientActivated() && !joinParked.contains(a) && !autoJoinDone(a)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean joinStuck() {
+        return android.os.SystemClock.uptimeMillis() - joinMovedAt > JOIN_STUCK_MS;
+    }
+
+    /** The Settings row: forget the rate-limit parking and any half-finished chain, and go again. */
     public static void resumeAutoJoin() {
         joinParked.clear();
         joinRunning = false;
         startAutoJoin();
     }
 
-    /** Starts the crawl if it is not already running. Safe to call as often as you like. */
+    /**
+     * Starts the crawl if it is not already running (or if its last reply never came back, which
+     * used to stop it until the app was restarted). Safe to call as often as you like.
+     */
     public static void startAutoJoin() {
-        if (joinRunning || autoJoinGroups().length == 0 || ApplicationLoader.applicationContext == null) {
+        if (joinRunning && !joinStuck() || autoJoinGroups().length == 0 || ApplicationLoader.applicationContext == null) {
             return;
         }
         joinRunning = true;
-        AndroidUtilities.runOnUIThread(ChihuahuaConfig::pumpAutoJoin, 3000);
+        later(++joinChain, 3000);
+        ChihuahuaBackground.onJoining();
     }
 
     /** Does one group for one account, then schedules itself again until there is nothing left. */
-    private static void pumpAutoJoin() {
+    private static void pumpAutoJoin(final int chain) {
+        if (chain != joinChain) {
+            return;
+        }
+        joinMovedAt = android.os.SystemClock.uptimeMillis();
         try {
             final SharedPreferences p = prefs();
             for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
@@ -892,7 +925,7 @@ public class ChihuahuaConfig {
                 }
                 for (String name : autoJoinGroups()) {
                     if (!p.getBoolean(joinKey(userId, name), false)) {
-                        joinOne(a, userId, name);
+                        joinOne(chain, a, userId, name);
                         return;
                     }
                 }
@@ -901,10 +934,12 @@ public class ChihuahuaConfig {
             FileLog.e(e);
         }
         joinRunning = false;
+        ChihuahuaBackground.onJoining();
     }
 
-    private static void later(long delay) {
-        AndroidUtilities.runOnUIThread(ChihuahuaConfig::pumpAutoJoin, delay);
+    private static void later(final int chain, long delay) {
+        joinMovedAt = android.os.SystemClock.uptimeMillis();
+        AndroidUtilities.runOnUIThread(() -> pumpAutoJoin(chain), delay);
     }
 
     /** Marks this group done for this account, so it is never attempted again. */
@@ -912,7 +947,7 @@ public class ChihuahuaConfig {
         prefs().edit().putBoolean(joinKey(userId, username), true).apply();
     }
 
-    private static void joinOne(int account, long userId, String username) {
+    private static void joinOne(final int chain, int account, long userId, String username) {
         final TLRPC.TL_contacts_resolveUsername resolve = new TLRPC.TL_contacts_resolveUsername();
         resolve.username = username;
         org.telegram.tgnet.ConnectionsManager.getInstance(account).sendRequest(resolve, (response, error) -> {
@@ -922,17 +957,17 @@ public class ChihuahuaConfig {
                 if (error.text != null && error.text.startsWith("FLOOD_WAIT_")) {
                     AndroidUtilities.runOnUIThread(() -> {
                         joinParked.add(account);
-                        later(JOIN_ERROR_GAP_MS);
+                        later(chain, JOIN_ERROR_GAP_MS);
                     });
                 } else {
                     markJoined(userId, username);
-                    AndroidUtilities.runOnUIThread(() -> later(JOIN_GAP_MS));
+                    AndroidUtilities.runOnUIThread(() -> later(chain, JOIN_GAP_MS));
                 }
                 return;
             }
             if (!(response instanceof TLRPC.TL_contacts_resolvedPeer)) {
                 markJoined(userId, username);
-                AndroidUtilities.runOnUIThread(() -> later(JOIN_GAP_MS));
+                AndroidUtilities.runOnUIThread(() -> later(chain, JOIN_GAP_MS));
                 return;
             }
             final TLRPC.TL_contacts_resolvedPeer resolved = (TLRPC.TL_contacts_resolvedPeer) response;
@@ -942,20 +977,20 @@ public class ChihuahuaConfig {
                 if (resolved.chats.isEmpty()) {
                     // a user, not a group: nothing to join
                     markJoined(userId, username);
-                    later(JOIN_GAP_MS);
+                    later(chain, JOIN_GAP_MS);
                     return;
                 }
                 final TLRPC.Chat chat = resolved.chats.get(0);
                 if (!ChatObject.isChannel(chat)) {
                     markJoined(userId, username);
-                    later(JOIN_GAP_MS);
+                    later(chain, JOIN_GAP_MS);
                     return;
                 }
                 if (!chat.left && !chat.kicked) {
                     // already in it — just make sure it is muted
                     muteChat(account, chat);
                     markJoined(userId, username);
-                    later(JOIN_GAP_MS);
+                    later(chain, JOIN_GAP_MS);
                     return;
                 }
                 final TLRPC.TL_channels_joinChannel join = new TLRPC.TL_channels_joinChannel();
@@ -963,7 +998,7 @@ public class ChihuahuaConfig {
                 org.telegram.tgnet.ConnectionsManager.getInstance(account).sendRequest(join, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
                     if (err != null && err.text != null && err.text.startsWith("FLOOD_WAIT_")) {
                         joinParked.add(account);
-                        later(JOIN_ERROR_GAP_MS);
+                        later(chain, JOIN_ERROR_GAP_MS);
                         return;
                     }
                     if (res instanceof TLRPC.Updates) {
@@ -973,7 +1008,7 @@ public class ChihuahuaConfig {
                     // change on a retry — this group is done for this account.
                     markJoined(userId, username);
                     muteChat(account, chat);
-                    later(err == null ? JOIN_GAP_MS : JOIN_ERROR_GAP_MS);
+                    later(chain, err == null ? JOIN_GAP_MS : JOIN_ERROR_GAP_MS);
                 }));
             });
         });

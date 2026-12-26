@@ -10,7 +10,9 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
 
+import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.ChihuahuaCleaner;
 import org.telegram.messenger.ChihuahuaConfig;
 import org.telegram.messenger.ChihuahuaKeepAlive;
 import org.telegram.messenger.NotificationsController;
@@ -20,6 +22,7 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BackDrawable;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
@@ -52,6 +55,7 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
     private static final int ID_TTL_ALL = 27;
     private static final int ID_JOIN_STATUS = 28;
     private static final int ID_NOTIF_CHECK = 29;
+    private static final int ID_CLEAN = 30;
     /** Threshold rows use ID_MONTHS_BASE + months. */
     private static final int ID_MONTHS_BASE = 200;
     private static final int[] MONTH_CHOICES = {1, 3, 6, 12};
@@ -62,6 +66,8 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
     private static final int ID_SOURCE = 12;
 
     private UniversalRecyclerView listView;
+    /** "Media 12 MB \u00b7 messages 340 MB", once counted. */
+    private String storageUsed = "";
 
     @Override
     public View createView(Context context) {
@@ -87,6 +93,16 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
     }
 
     private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
+        items.add(UItem.asHeader("Storage"));
+        items.add(UItem.asButton(ID_CLEAN, "Clean up now", storageUsed));
+        final String lastClean = ChihuahuaCleaner.lastClean();
+        items.add(UItem.asShadow("No cache is kept: about a minute after you leave the app, everything it downloaded is deleted from the phone (videos and files you just opened stay 15 minutes). It loads again when you look at it. "
+                + (ChihuahuaConfig.NOTIFICATIONS
+                ? "Small profile pictures stay, because notifications show them, and so do saved messages; \"Clean up now\" also clears the saved posts of your groups and channels."
+                : "Old posts of groups and channels are cleared too.")
+                + " Logins, private chats, unsent messages and anything you saved to the gallery are never touched."
+                + (lastClean.isEmpty() ? "" : "\n\n" + lastClean)));
+
         items.add(UItem.asHeader("Profiles"));
         items.add(UItem.asCheck(ID_SHOW_ID, "Show user ID under the name").setChecked(ChihuahuaConfig.showIdInProfile()));
         items.add(UItem.asCheck(ID_ACCOUNT_AGE, "Show estimated account age").setChecked(ChihuahuaConfig.showAccountAge()));
@@ -130,15 +146,18 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
         }
         if (!ChihuahuaConfig.NOTIFICATIONS) {
             items.add(UItem.asHeader("Notifications"));
-            items.add(UItem.asShadow("Off in this app, for every account: no alerts, no sounds, no badge, and Android is never asked for the notification permission. Messages still arrive; you see them when you open the app."));
-            if (activated > 1) {
+            items.add(UItem.asShadow("Off in this app, for every account: no alerts, no sounds, no badge, and Android is never asked for the notification permission. New messages load when you open the app."));
+            if (activated > 0) {
                 items.add(UItem.asHeader("Background connection"));
                 items.add(UItem.asCheck(ID_KEEP_CONNECTED, "Keep every account connected").setChecked(ChihuahuaConfig.keepConnected()));
-                items.add(UItem.asButton(ID_NOTIF_STATUS, "Re-apply and refresh"));
-                if (!chihuahuaBatteryUnrestricted()) {
-                    items.add(UItem.asButton(ID_BATTERY, "Stop Android sleeping the app"));
+                if (ChihuahuaConfig.keepConnected()) {
+                    items.add(UItem.asButton(ID_NOTIF_STATUS, "Re-apply and refresh"));
+                    if (!chihuahuaBatteryUnrestricted()) {
+                        items.add(UItem.asButton(ID_BATTERY, "Stop Android sleeping the app"));
+                    }
                 }
-                items.add(UItem.asShadow(ChihuahuaConfig.notificationStatus() + "\n\nKeeps Telegram's own connection open for every account while the app is in the background, so new logins finish joining their groups and chats are already up to date when you open the app. Android also has to be told not to sleep the app: hold the icon \u2192 App info \u2192 Battery \u2192 no restrictions, and on Xiaomi/Redmi also turn on Autostart."));
+                items.add(UItem.asShadow((ChihuahuaConfig.keepConnected() ? ChihuahuaConfig.notificationStatus() + "\n\n" : "")
+                        + "Off: the accounts are connected while this app is open and let go when you leave it, so a closed app uses no battery, no data and no space. New logins still finish joining their groups first. On: every account stays connected all day and saves every post of every group, which slows the phone down when there are many accounts."));
             }
         } else {
             items.add(UItem.asHeader("Notifications"));
@@ -210,9 +229,56 @@ public class ChihuahuaSettingsActivity extends BaseFragment {
         if (listView != null && listView.adapter != null) {
             listView.adapter.update(false);
         }
+        measureStorage();
+    }
+
+    private void measureStorage() {
+        ChihuahuaCleaner.measure(sizes -> {
+            storageUsed = "Media " + AndroidUtilities.formatFileSize(sizes[0]) + " \u00b7 messages " + AndroidUtilities.formatFileSize(sizes[1]);
+            if (listView != null && listView.adapter != null) {
+                listView.adapter.update(true);
+            }
+        });
+    }
+
+    private void askCleanUp() {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        new AlertDialog.Builder(context, resourceProvider)
+                .setTitle("Clean up now")
+                .setMessage("Deletes everything this app downloaded and the saved posts of groups and channels, for every account in it.\n\nLogins, private chats, unsent messages and anything you saved to the gallery stay. A group loads again from Telegram when you open it, so posts that were deleted on Telegram are gone here too.")
+                .setPositiveButton("Clean up", (dialog, which) -> cleanUp())
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void cleanUp() {
+        final Context context = getContext();
+        if (context == null) {
+            return;
+        }
+        final AlertDialog progress = new AlertDialog(context, AlertDialog.ALERT_TYPE_SPINNER, resourceProvider);
+        progress.setCanCancel(false);
+        progress.showDelayed(300);
+        ChihuahuaCleaner.cleanNow(result -> {
+            try {
+                progress.dismiss();
+            } catch (Throwable ignore) {
+            }
+            if (fragmentView != null && getContext() != null) {
+                BulletinFactory.of(this).createSimpleBulletin(R.raw.ic_delete, AndroidUtilities.formatFileSize(result.freed) + " deleted").show();
+            }
+            measureStorage();
+        });
     }
 
     private void onClick(UItem item, View view, int position, float x, float y) {
+        if (item.id == ID_CLEAN) {
+            askCleanUp();
+            return;
+        }
         if (item.id == ID_NOTIF_CHECK) {
             presentFragment(new ChihuahuaNotifyCheckActivity());
             return;

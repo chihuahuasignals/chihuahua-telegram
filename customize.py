@@ -1081,6 +1081,8 @@ def patch_settings_and_toggles():
     for name, sub in (("ChihuahuaConfig.java", "messenger"), ("ChihuahuaSettingsActivity.java", "ui"),
                       ("ChihuahuaSetupActivity.java", "ui"), ("ChihuahuaOnboarding.java", "ui"),
                       ("ChihuahuaKeepAlive.java", "messenger"), ("ChihuahuaWakeReceiver.java", "messenger"),
+                      ("ChihuahuaBackground.java", "messenger"), ("ChihuahuaCleaner.java", "messenger"),
+                      ("ChihuahuaCleanJob.java", "messenger"), ("ChihuahuaUpdatedReceiver.java", "messenger"),
                       ("ChihuahuaNotifyCheckActivity.java", "ui")):
         p = HERE / "patches" / name
         if not p.exists():
@@ -1282,6 +1284,7 @@ def patch_theme98():
     patch_notifications_switch()
     patch_member_mute()
     patch_media_cache()
+    patch_no_cache()
     patch_no_number_autofill()
     patch_dial_code()
     patch_no_fullscreen_prompt()
@@ -2219,6 +2222,264 @@ def patch_media_cache():
          "                    if (totalSizeInGb <= 17) {\n", 1),
     ])
     print("  ok  media cache: cleanup hourly, 300 MB option in Storage Usage")
+
+
+TRIM_GROUPS = """    /** Fewer saved group posts than this in an account are not worth the work. */
+    private static final int CHIHUAHUA_TRIM_FROM = 1500;
+
+    /**
+     * Chihuahua: deletes the saved posts of groups and channels, except the newest of each (with its
+     * album: the chat list shows it) and anything that is not sent yet. Private chats and secret
+     * chats are left alone. The gap is recorded the way Telegram's own "Clear local database"
+     * records it, so a chat that is opened loads its history from Telegram again. The gap goes in
+     * before the posts go out, and each chat is one transaction: stopping half-way does no harm.
+     */
+    public void chihuahuaTrimGroups(final boolean byHand, final Runnable done) {
+        storageQueue.postRunnable(() -> {
+            SQLiteCursor cursor = null;
+            SQLitePreparedStatement holes = null;
+            SQLitePreparedStatement mediaHoles = null;
+            try {
+                if (database == null || !databaseCreated) {
+                    return;
+                }
+                final int least = byHand ? 1 : CHIHUAHUA_TRIM_FROM;
+                boolean trimmed = false;
+                // Overwriting what is deleted would write it all once more; it is set back below.
+                database.executeFast("PRAGMA secure_delete = OFF").stepThis().dispose();
+
+                if (chihuahuaCount("SELECT COUNT(*) FROM messages_v2 WHERE uid < 0 AND mid > 0") >= least) {
+                    final ArrayList<long[]> chats = new ArrayList<>();
+                    cursor = database.queryFinalized("SELECT did, last_mid_i, last_mid, last_mid_group FROM dialogs WHERE did < 0");
+                    while (cursor.next()) {
+                        chats.add(new long[]{cursor.longValue(0), cursor.longValue(1), cursor.longValue(2), cursor.longValue(3)});
+                    }
+                    cursor.dispose();
+                    cursor = null;
+                    for (int i = 0; i < chats.size() && !ChihuahuaCleaner.interrupted(byHand); i++) {
+                        final long did = chats.get(i)[0];
+                        final long lastImportant = chats.get(i)[1];
+                        final long last = chats.get(i)[2];
+                        final long album = chats.get(i)[3];
+                        if (chihuahuaCount("SELECT COUNT(mid) FROM messages_v2 WHERE uid = " + did + " AND mid > 0") <= 12) {
+                            continue;
+                        }
+                        final int newest = chihuahuaCount("SELECT MAX(mid) FROM messages_v2 WHERE uid = " + did + " AND mid > 0 AND mid IN (" + lastImportant + "," + last + ")");
+                        if (newest <= 0) {
+                            continue;
+                        }
+                        database.beginTransaction();
+                        database.executeFast("DELETE FROM messages_holes WHERE uid = " + did).stepThis().dispose();
+                        database.executeFast("DELETE FROM media_holes_v2 WHERE uid = " + did).stepThis().dispose();
+                        holes = database.executeFast("REPLACE INTO messages_holes VALUES(?, ?, ?)");
+                        mediaHoles = database.executeFast("REPLACE INTO media_holes_v2 VALUES(?, ?, ?, ?)");
+                        createFirstHoles(did, holes, mediaHoles, newest, 0);
+                        holes.dispose();
+                        holes = null;
+                        mediaHoles.dispose();
+                        mediaHoles = null;
+                        database.executeFast("DELETE FROM messages_v2 WHERE uid = " + did + " AND mid > 0 AND mid != " + lastImportant + " AND mid != " + last + " AND (group_id IS NULL OR group_id != " + album + ")").stepThis().dispose();
+                        database.executeFast("DELETE FROM media_v4 WHERE uid = " + did).stepThis().dispose();
+                        database.executeFast("DELETE FROM media_counts_v2 WHERE uid = " + did).stepThis().dispose();
+                        database.commitTransaction();
+                        trimmed = true;
+                    }
+                }
+
+                // Groups with topics keep their posts a second time, by topic.
+                if (chihuahuaCount("SELECT COUNT(*) FROM messages_topics WHERE uid < 0 AND mid > 0") >= least) {
+                    final ArrayList<long[]> topics = new ArrayList<>();
+                    cursor = database.queryFinalized("SELECT did, topic_id, top_message FROM topics WHERE did < 0");
+                    while (cursor.next()) {
+                        topics.add(new long[]{cursor.longValue(0), cursor.longValue(1), cursor.longValue(2)});
+                    }
+                    cursor.dispose();
+                    cursor = null;
+                    for (int i = 0; i < topics.size() && !ChihuahuaCleaner.interrupted(byHand); i++) {
+                        final long topicId = topics.get(i)[1];
+                        final int newest = (int) topics.get(i)[2];
+                        final String topic = " WHERE uid = " + topics.get(i)[0] + " AND topic_id = " + topicId;
+                        if (newest <= 0
+                                || chihuahuaCount("SELECT COUNT(mid) FROM messages_topics" + topic + " AND mid > 0") <= 12
+                                || chihuahuaCount("SELECT COUNT(mid) FROM messages_topics" + topic + " AND mid = " + newest) == 0) {
+                            continue;
+                        }
+                        database.beginTransaction();
+                        database.executeFast("DELETE FROM messages_holes_topics" + topic).stepThis().dispose();
+                        database.executeFast("DELETE FROM media_holes_topics" + topic).stepThis().dispose();
+                        holes = database.executeFast("REPLACE INTO messages_holes_topics VALUES(?, ?, ?, ?)");
+                        mediaHoles = database.executeFast("REPLACE INTO media_holes_topics VALUES(?, ?, ?, ?, ?)");
+                        createFirstHoles(topics.get(i)[0], holes, mediaHoles, newest, topicId);
+                        holes.dispose();
+                        holes = null;
+                        mediaHoles.dispose();
+                        mediaHoles = null;
+                        database.executeFast("DELETE FROM messages_topics" + topic + " AND mid > 0 AND mid != " + newest).stepThis().dispose();
+                        database.executeFast("DELETE FROM media_topics" + topic).stepThis().dispose();
+                        database.executeFast("DELETE FROM media_counts_topics" + topic).stepThis().dispose();
+                        database.commitTransaction();
+                        trimmed = true;
+                    }
+                }
+
+                if (trimmed && !ChihuahuaCleaner.interrupted(byHand)) {
+                    // Freed pages are used again for new posts; give them back to the phone when there are many.
+                    final long free = (long) chihuahuaCount("PRAGMA freelist_count") * chihuahuaCount("PRAGMA page_size");
+                    if (free > (byHand ? 1 : 8) * 1024L * 1024L) {
+                        database.executeFast("VACUUM").stepThis().dispose();
+                    }
+                }
+                // The journal beside the database otherwise stays at its largest, up to 10 MB an account.
+                database.executeFast("PRAGMA wal_checkpoint(TRUNCATE)").stepThis().dispose();
+            } catch (Exception e) {
+                checkSQLException(e);
+            } finally {
+                if (cursor != null) {
+                    cursor.dispose();
+                }
+                if (holes != null) {
+                    holes.dispose();
+                }
+                if (mediaHoles != null) {
+                    mediaHoles.dispose();
+                }
+                try {
+                    if (database != null) {
+                        database.commitTransaction();
+                        database.executeFast("PRAGMA secure_delete = ON").stepThis().dispose();
+                    }
+                } catch (Exception e) {
+                    FileLog.e(e);
+                }
+                done.run();
+            }
+        });
+    }
+
+    private int chihuahuaCount(String query) throws Exception {
+        final Integer value = database.executeInt(query);
+        return value == null ? 0 : value;
+    }
+
+"""
+
+
+def patch_no_cache():
+    """No cache is kept, and an app without notifications does nothing once it is closed.
+
+    What filled the phones was not only the media (already 1 day / 300 MB at most, but per app and
+    with 43 apps). The apps without notifications stayed connected for every account around the
+    clock, so every post of the few dozen groups they all join arrived once per account and was
+    written to that account's message database, and they all started with the phone. So:
+      * ChihuahuaCleaner deletes everything an app downloaded a minute after it leaves the screen
+        (a JobScheduler job, because Android freezes a closed app within seconds), after an update
+        as well, and in the apps without notifications also trims the saved group posts
+        (MessagesStorage.chihuahuaTrimGroups). Settings → Chihuahua → Clean up now does all of it at
+        once in any app;
+      * ChihuahuaBackground connects the accounts of an app without notifications only while it is
+        open (and until new logins have joined their groups). Those apps no longer start with the
+        phone; once a month without being opened they connect once, so no login expires;
+      * nothing is downloaded before it is looked at: Telegram's queue for media of new messages
+        (kept only where a notification shows the picture), reaction animations, the greeting sticker;
+      * tgnet switches an account's background connection on its own thread, now that it happens for
+        dozens of accounts every time an app comes and goes."""
+    java = "TMessagesProj/src/main/java/org/telegram/"
+    edit(java + "messenger/ApplicationLoader.java", [
+        ("        if (BuildConfig.DEBUG_VERSION) {\n            new ANRDetector(FileLog::dumpANR);\n        }\n",
+         "        ChihuahuaCleaner.install();\n"
+         "        if (BuildConfig.DEBUG_VERSION) {\n            new ANRDetector(FileLog::dumpANR);\n        }\n", 1),
+        ("    public static void startPushService() {\n",
+         "    public static void startPushService() {\n"
+         "        if (!ChihuahuaConfig.NOTIFICATIONS && !ChihuahuaConfig.keepConnected()) {\n"
+         "            return; // Chihuahua: nothing to stay connected for; ChihuahuaBackground runs the service when needed\n"
+         "        }\n", 1),
+    ])
+    edit(java + "tgnet/ConnectionsManager.java", [
+        ("    public boolean isPushConnectionEnabled() {\n",
+         "    public boolean isPushConnectionEnabled() {\n"
+         "        if (!org.telegram.messenger.ChihuahuaConfig.NOTIFICATIONS) {\n"
+         "            return org.telegram.messenger.ChihuahuaBackground.wantsConnection();\n"
+         "        }\n", 1),
+    ])
+    edit(java + "messenger/SendMessagesHelper.java", [
+        ("    protected void putToSendingMessages(TLRPC.Message message, boolean scheduled) {\n",
+         "    /** Chihuahua: something of this account is on its way out. */\n"
+         "    boolean chihuahuaSending() {\n"
+         "        return sendingMessages.size() != 0 || uploadMessages.size() != 0;\n"
+         "    }\n"
+         "\n"
+         "    protected void putToSendingMessages(TLRPC.Message message, boolean scheduled) {\n", 1),
+    ])
+    edit(java + "messenger/MessagesStorage.java", [
+        ("    public void clearLocalDatabase() {\n", TRIM_GROUPS + "    public void clearLocalDatabase() {\n", 1),
+        ("                    if (downloadMask != 0 && (message.peer_id.channel_id == 0 || message.post) && ",
+         "                    if (downloadMask != 0 && ChihuahuaCleaner.mayPrefetch(currentAccount, MessageObject.getDialogId(message)) && (message.peer_id.channel_id == 0 || message.post) && ", 1),
+    ])
+    edit(java + "messenger/MediaDataController.java", [
+        ("        if (reactionsList == null || reactionsCacheGenerated || ",
+         "        if (ChihuahuaCleaner.NO_PREFETCH || reactionsList == null || reactionsCacheGenerated || ", 1),
+        ("        getFileLoader().loadFile(ImageLocation.getForDocument(greetingsSticker), greetingsSticker, null, 0, 1);\n",
+         "        if (!ChihuahuaCleaner.NO_PREFETCH) {\n"
+         "            getFileLoader().loadFile(ImageLocation.getForDocument(greetingsSticker), greetingsSticker, null, 0, 1);\n"
+         "        }\n", 1),
+        ("                    if (currentAccount == UserConfig.selectedAccount) {\n"
+         "                        preloadImage(ImageLocation.getForDocument(stickerSet.documents.get(i)), FileLoader.PRIORITY_LOW);\n",
+         "                    if (!ChihuahuaCleaner.NO_PREFETCH && currentAccount == UserConfig.selectedAccount) {\n"
+         "                        preloadImage(ImageLocation.getForDocument(stickerSet.documents.get(i)), FileLoader.PRIORITY_LOW);\n", 1),
+    ])
+    edit("TMessagesProj/jni/tgnet/ConnectionsManager.cpp", [
+        ("    pushConnectionEnabled = value;\n"
+         "    Datacenter *datacenter = getDatacenterWithId(currentDatacenterId);\n"
+         "    if (datacenter != nullptr) {\n"
+         "        if (!pushConnectionEnabled) {\n"
+         "            Connection *connection = datacenter->getPushConnection(false);\n"
+         "            if (connection != nullptr) {\n"
+         "                connection->suspendConnection();\n"
+         "            }\n"
+         "        } else {\n"
+         "            datacenter->createPushConnection()->setSessionId(pushSessionId);\n"
+         "            sendPing(datacenter, true);\n"
+         "        }\n"
+         "    }\n"
+         "}\n",
+         "    // Chihuahua: on this account's network thread, which owns its connections.\n"
+         "    scheduleTask([&, value] {\n"
+         "        pushConnectionEnabled = value;\n"
+         "        Datacenter *datacenter = getDatacenterWithId(currentDatacenterId);\n"
+         "        if (datacenter != nullptr) {\n"
+         "            if (!pushConnectionEnabled) {\n"
+         "                Connection *connection = datacenter->getPushConnection(false);\n"
+         "                if (connection != nullptr) {\n"
+         "                    connection->suspendConnection();\n"
+         "                }\n"
+         "            } else {\n"
+         "                datacenter->createPushConnection()->setSessionId(pushSessionId);\n"
+         "                sendPing(datacenter, true);\n"
+         "            }\n"
+         "        }\n"
+         "    });\n"
+         "}\n", 1),
+    ])
+    manifest = [
+        ('        <service\n            android:name=".KeepAliveJob"\n',
+         '        <service\n'
+         '            android:name=".ChihuahuaCleanJob"\n'
+         '            android:exported="false"\n'
+         '            android:permission="android.permission.BIND_JOB_SERVICE" />\n'
+         '        <receiver android:name=".ChihuahuaUpdatedReceiver" android:exported="false">\n'
+         '            <intent-filter>\n'
+         '                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />\n'
+         '            </intent-filter>\n'
+         '        </receiver>\n'
+         '        <service\n            android:name=".KeepAliveJob"\n', 1),
+    ]
+    if not NOTIFICATIONS:
+        # Does not start with the phone; the switch in Settings → Chihuahua turns this on at run time.
+        manifest.append(('        <receiver android:name=".AppStartReceiver" android:enabled="true" android:exported="false">\n',
+                         '        <receiver android:name=".AppStartReceiver" android:enabled="false" android:exported="false">\n', 1))
+    edit("TMessagesProj/src/main/AndroidManifest.xml", manifest)
+    print("  ok  no cache: downloads deleted after leaving the app"
+          + ("" if NOTIFICATIONS else ", group posts trimmed, connected only while open"))
 
 
 def patch_no_number_autofill():
