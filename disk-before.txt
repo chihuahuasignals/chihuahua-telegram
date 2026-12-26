@@ -1,0 +1,3 @@
+Filesystem            Size  Used Avail Use% Mounted on
+C:/Program Files/Git  150G  115G   36G  77% /
+D:                    220G  595M  220G   1% /d

@@ -1,0 +1,400 @@
+[45/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\FileFd.cpp.obj
+[46/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\PollFlags.cpp.obj
+[47/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\rlimit.cpp.obj
+[48/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\sleep.cpp.obj
+[49/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\ServerSocketFd.cpp.obj
+[50/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\signals.cpp.obj
+[51/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\SocketFd.cpp.obj
+[52/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\stacktrace.cpp.obj
+[53/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\Stat.cpp.obj
+[54/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\thread_local.cpp.obj
+[55/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\StdStreams.cpp.obj
+[56/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\Epoll.cpp.obj
+[57/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\EventFdBsd.cpp.obj
+[58/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\uname.cpp.obj
+[59/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\EventFdLinux.cpp.obj
+[60/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\user.cpp.obj
+[61/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\UdpSocketFd.cpp.obj
+[62/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\KQueue.cpp.obj
+[63/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\Poll.cpp.obj
+[64/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\Select.cpp.obj
+[65/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\ThreadPthread.cpp.obj
+[66/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\wstring_convert.cpp.obj
+[67/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\generate\auto\mime_type_to_extension.cpp.obj
+[68/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\Iocp.cpp.obj
+[69/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\EventFdWindows.cpp.obj
+[70/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\generate\auto\extension_to_mime_type.cpp.obj
+[71/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\NativeFd.cpp.obj
+[72/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\ThreadIdGuard.cpp.obj
+[73/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\port\detail\WineventPoll.cpp.obj
+[74/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\buffer.cpp.obj
+[75/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\base64.cpp.obj
+[76/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\BigNum.cpp.obj
+[77/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\AsyncFileLog.cpp.obj
+[78/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\BufferedUdp.cpp.obj
+[79/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\check.cpp.obj
+[80/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\Ed25519.cpp.obj
+[81/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\emoji.cpp.obj
+[82/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\ExitGuard.cpp.obj
+[83/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\crypto.cpp.obj
+[84/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\FileLog.cpp.obj
+[85/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\filesystem.cpp.obj
+[86/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\FlatHashTable.cpp.obj
+[87/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\find_boundary.cpp.obj
+[88/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\FloodControlGlobal.cpp.obj
+[89/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\Gzip.cpp.obj
+[90/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\GzipByteFlow.cpp.obj
+[91/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\HttpDate.cpp.obj
+[92/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\Hints.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(1224): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(1224): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\tdutils\td\utils\Hints.cpp(118): note: see reference to function template instantiation 'void td::append<td::Hints::KeyT>(std::vector<td::Hints::KeyT,std::allocator<td::Hints::KeyT>> &,const std::vector<td::Hints::KeyT,std::allocator<td::Hints::KeyT>> &)' being compiled
+D:\TBuild\Libraries\win64\tde2e\tdutils\td/utils/algorithm.h(224): note: see reference to function template instantiation 'std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>> std::vector<_Ty,std::allocator<_Ty>>::insert<std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,0>(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,_Iter,_Iter)' being compiled
+        with
+        [
+            _Ty=td::Hints::KeyT,
+            _Iter=std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<td::Hints::KeyT>>>
+        ]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(1282): note: see reference to function template instantiation 'void std::vector<td::Hints::KeyT,std::allocator<td::Hints::KeyT>>::_Insert_counted_range<const __int64*>(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,_Iter,const unsigned __int64)' being compiled
+        with
+        [
+            _Ty=td::Hints::KeyT,
+            _Iter=const __int64 *
+        ]
+[93/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\HttpUrl.cpp.obj
+[94/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\logging.cpp.obj
+[95/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\JsonBuilder.cpp.obj
+[96/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\misc.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(551): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(551): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\tdutils\td\utils\misc.cpp(96): note: see reference to class template instantiation 'std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\sstream(851): note: see reference to class template instantiation 'std::basic_iostream<char,std::char_traits<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\istream(747): note: see reference to class template instantiation 'std::basic_ostream<char,std::char_traits<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(543): note: while compiling class template member function 'std::basic_ostream<char,std::char_traits<char>> &std::basic_ostream<char,std::char_traits<char>>::write(const _Elem *,std::streamsize)'
+        with
+        [
+            _Elem=char
+        ]
+D:\TBuild\Libraries\win64\tde2e\tdutils\td\utils\misc.cpp(102): note: see the first reference to 'std::basic_ostream<char,std::char_traits<char>>::write' in 'td::to_double'
+[97/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\MpmcQueue.cpp.obj
+[98/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\PathView.cpp.obj
+[99/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\OptionParser.cpp.obj
+[100/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\SharedSlice.cpp.obj
+[101/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\Random.cpp.obj
+[102/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\Slice.cpp.obj
+[103/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\StackAllocator.cpp.obj
+[104/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\Status.cpp.obj
+[105/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\StringBuilder.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(617): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(617): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\tdutils\td\utils\StringBuilder.cpp(200): note: see reference to class template instantiation 'std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\sstream(851): note: see reference to class template instantiation 'std::basic_iostream<char,std::char_traits<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\istream(747): note: see reference to class template instantiation 'std::basic_ostream<char,std::char_traits<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(613): note: while compiling class template member function 'std::fpos<_Mbstatet> std::basic_ostream<char,std::char_traits<char>>::tellp(void)'
+D:\TBuild\Libraries\win64\tde2e\tdutils\td\utils\StringBuilder.cpp(210): note: see the first reference to 'std::basic_ostream<char,std::char_traits<char>>::tellp' in 'td::StringBuilder::operator <<'
+[106/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\Time.cpp.obj
+[107/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\tests.cpp.obj
+[108/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\Timer.cpp.obj
+[109/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\tl_parsers.cpp.obj
+[110/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\translit.cpp.obj
+[111/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\TsCerr.cpp.obj
+[112/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\TsLog.cpp.obj
+[113/137] cmd.exe /c
+[114/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\TsFileLog.cpp.obj
+[115/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\unicode.cpp.obj
+[116/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\utf8.cpp.obj
+[117/137] Building CXX object td\generate\CMakeFiles\generate_json.dir\Debug\generate_json.cpp.obj
+[118/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Debug\td\utils\MimeType.cpp.obj
+[119/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\bip39.cpp.obj
+[120/137] Linking CXX static library tdutils\Debug\tdutils.lib
+[121/137] Building CXX object td\generate\CMakeFiles\generate_json.dir\Debug\tl_json_converter.cpp.obj
+[122/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\BitString.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(824): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(824): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\tde2e\td\e2e\BitString.cpp(341): note: see reference to function template instantiation 'std::basic_ostream<char,std::char_traits<char>> &std::operator <<<std::char_traits<char>>(std::basic_ostream<char,std::char_traits<char>> &,char)' being compiled
+[123/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\CheckSharedSecret.cpp.obj
+[124/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\Blockchain.cpp.obj
+[125/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\DecryptedKey.cpp.obj
+[126/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\EncryptedKey.cpp.obj
+[127/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\Call.cpp.obj
+[128/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\MessageEncryption.cpp.obj
+[129/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\Keys.cpp.obj
+[130/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\e2e_api.cpp.obj
+[131/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\EncryptedStorage.cpp.obj
+[132/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\Mnemonic.cpp.obj
+[133/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\QRHandshake.cpp.obj
+[134/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\__\td\generate\auto\td\telegram\e2e_api.cpp.obj
+[135/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Debug\td\e2e\Trie.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(781): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(781): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\tde2e\td\e2e\Trie.cpp(279): note: see reference to function template instantiation 'std::basic_ostream<char,std::char_traits<char>> &std::operator <<<std::char_traits<char>>(std::basic_ostream<char,std::char_traits<char>> &,const char *)' being compiled
+[136/137] Linking CXX static library tde2e\Debug\tde2e.lib
+[137/137] Linking CXX executable td\generate\Debug\generate_json.exe
+-- Building for: Ninja Multi-Config
+-- The CXX compiler identification is MSVC 19.44.35230.0
+-- The C compiler identification is MSVC 19.44.35230.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/cl.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.44.35207/bin/HostX64/x64/cl.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found ccache
+-- Found OpenSSL: D:\TBuild\Libraries\win64\openssl3\include 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - not found
+-- Found Threads: TRUE
+-- Git state: 51743dfd01dff6179e2d8f7095729caa4e2222e9
+-- Found ZLIB: D:\TBuild\Libraries\win64\zlib D:\TBuild\Libraries\win64\zlib\Release\libzs.lib
+-- Performing Test ATOMICS_FOUND
+-- Performing Test ATOMICS_FOUND - Success
+-- Configuring done (3.7s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/TBuild/Libraries/win64/tde2e/out/Release
+[1/137] Building CXX object tdtl\CMakeFiles\tdtl.dir\Release\td\tl\tl_outputer.cpp.obj
+[2/137] Building CXX object tdtl\CMakeFiles\tdtl.dir\Release\td\tl\tl_file_outputer.cpp.obj
+[3/137] Building CXX object tdtl\CMakeFiles\tdtl.dir\Release\td\tl\tl_core.cpp.obj
+[4/137] Building CXX object tdtl\CMakeFiles\tdtl.dir\Release\td\tl\tl_file_utils.cpp.obj
+[5/137] Building CXX object tdtl\CMakeFiles\tdtl.dir\Release\td\tl\tl_config.cpp.obj
+[6/137] Building CXX object tdtl\CMakeFiles\tdtl.dir\Release\td\tl\tl_string_outputer.cpp.obj
+[7/137] Building CXX object tdtl\CMakeFiles\tdtl.dir\Release\td\tl\tl_writer.cpp.obj
+[8/137] Building CXX object tdtl\CMakeFiles\tdtl.dir\Release\td\tl\tl_generate.cpp.obj
+[9/137] Building CXX object td\generate\CMakeFiles\tl_writer_cpp.dir\Release\tl_writer_cpp.cpp.obj
+[10/137] Linking CXX static library tdtl\Release\tdtl.lib
+[11/137] Building CXX object tdutils\generate\CMakeFiles\generate_mime_types_gperf.dir\Release\generate_mime_types_gperf.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(781): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(781): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\tdutils\generate\generate_mime_types_gperf.cpp(34): note: see reference to function template instantiation 'std::basic_ostream<char,std::char_traits<char>> &std::operator <<<std::char_traits<char>>(std::basic_ostream<char,std::char_traits<char>> &,const char *)' being compiled
+[12/137] Building CXX object td\generate\CMakeFiles\tl_writer_cpp.dir\Release\tl_writer_h.cpp.obj
+[13/137] Building CXX object td\generate\CMakeFiles\tl_writer_cpp.dir\Release\tl_writer_hpp.cpp.obj
+[14/137] Building CXX object td\generate\CMakeFiles\tl_writer_cpp.dir\Release\tl_writer_jni_h.cpp.obj
+[15/137] Building C object td\generate\tl-parser\CMakeFiles\tl-parser.dir\Release\crc32.c.obj
+[16/137] Building CXX object td\generate\CMakeFiles\tl_writer_cpp.dir\Release\tl_writer_jni_cpp.cpp.obj
+[17/137] Building C object td\generate\tl-parser\CMakeFiles\tl-parser.dir\Release\tlc.c.obj
+[18/137] Building C object td\generate\tl-parser\CMakeFiles\tl-parser.dir\Release\wgetopt.c.obj
+[19/137] Building CXX object td\generate\CMakeFiles\tl_writer_cpp.dir\Release\tl_writer_td.cpp.obj
+[20/137] Linking CXX executable tdutils\generate\Release\generate_mime_types_gperf.exe
+[21/137] Building C object td\generate\tl-parser\CMakeFiles\tl-parser.dir\Release\tl-parser.c.obj
+[22/137] Generating D:/TBuild/Libraries/win64/tde2e/tdutils/generate/auto/mime_type_to_extension.gperf, D:/TBuild/Libraries/win64/tde2e/tdutils/generate/auto/extension_to_mime_type.gperf
+Extension "wmz" matches more than one type
+Extension "sub" matches more than one type
+[23/137] Linking CXX static library td\generate\Release\tl_writer_cpp.lib
+[24/137] Building CXX object td\generate\CMakeFiles\generate_mtproto.dir\Release\generate_mtproto.cpp.obj
+[25/137] Linking C executable td\generate\tl-parser\Release\tl-parser.exe
+[26/137] Building CXX object td\generate\CMakeFiles\generate_common.dir\Release\generate_common.cpp.obj
+[27/137] Generate TLO files
+[28/137] Linking CXX executable td\generate\Release\generate_common.exe
+[29/137] Building CXX object td\generate\CMakeFiles\td_generate_java_api.dir\Release\generate_java.cpp.obj
+[30/137] Building CXX object td\generate\CMakeFiles\generate_c.dir\Release\generate_c.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(781): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(781): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\td\generate\tl_writer_c.h(364): note: see reference to function template instantiation 'std::basic_ostream<char,std::char_traits<char>> &std::operator <<<std::char_traits<char>>(std::basic_ostream<char,std::char_traits<char>> &,const char *)' being compiled
+[31/137] Building CXX object td\generate\CMakeFiles\remove_documentation.dir\Release\remove_documentation.cpp.obj
+[32/137] Generate common TL source files
+[33/137] Building CXX object td\generate\CMakeFiles\td_generate_java_api.dir\Release\tl_writer_java.cpp.obj
+[34/137] Linking CXX executable td\generate\Release\generate_mtproto.exe
+[35/137] Linking CXX executable td\generate\Release\remove_documentation.exe
+[36/137] Linking CXX executable td\generate\Release\generate_c.exe
+[37/137] Linking CXX executable td\generate\Release\td_generate_java_api.exe
+[38/137] Generating D:/TBuild/Libraries/win64/tde2e/tdutils/generate/auto/mime_type_to_extension.cpp
+[39/137] Generating D:/TBuild/Libraries/win64/tde2e/tdutils/generate/auto/extension_to_mime_type.cpp
+[40/137] cmd.exe /c
+[41/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\platform.cpp.obj
+[42/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\Clocks.cpp.obj
+[43/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\MemoryMapping.cpp.obj
+[44/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\PollFlags.cpp.obj
+[45/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\IPAddress.cpp.obj
+[46/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\path.cpp.obj
+[47/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\FileFd.cpp.obj
+[48/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\rlimit.cpp.obj
+[49/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\sleep.cpp.obj
+[50/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\signals.cpp.obj
+[51/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\stacktrace.cpp.obj
+[52/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\ServerSocketFd.cpp.obj
+[53/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\Stat.cpp.obj
+[54/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\SocketFd.cpp.obj
+[55/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\thread_local.cpp.obj
+[56/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\StdStreams.cpp.obj
+[57/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\uname.cpp.obj
+[58/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\Epoll.cpp.obj
+[59/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\user.cpp.obj
+[60/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\EventFdLinux.cpp.obj
+[61/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\EventFdBsd.cpp.obj
+[62/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\UdpSocketFd.cpp.obj
+[63/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\wstring_convert.cpp.obj
+[64/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\KQueue.cpp.obj
+[65/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\Poll.cpp.obj
+[66/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\Select.cpp.obj
+[67/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\ThreadPthread.cpp.obj
+[68/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\generate\auto\mime_type_to_extension.cpp.obj
+[69/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\generate\auto\extension_to_mime_type.cpp.obj
+[70/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\Iocp.cpp.obj
+[71/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\EventFdWindows.cpp.obj
+[72/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\NativeFd.cpp.obj
+[73/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\ThreadIdGuard.cpp.obj
+[74/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\port\detail\WineventPoll.cpp.obj
+[75/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\base64.cpp.obj
+[76/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\BigNum.cpp.obj
+[77/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\AsyncFileLog.cpp.obj
+[78/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\BufferedUdp.cpp.obj
+[79/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\check.cpp.obj
+[80/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\buffer.cpp.obj
+[81/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\ExitGuard.cpp.obj
+[82/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\Ed25519.cpp.obj
+[83/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\emoji.cpp.obj
+[84/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\FileLog.cpp.obj
+[85/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\crypto.cpp.obj
+[86/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\filesystem.cpp.obj
+[87/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\find_boundary.cpp.obj
+[88/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\FlatHashTable.cpp.obj
+[89/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\FloodControlGlobal.cpp.obj
+[90/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\Gzip.cpp.obj
+[91/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\GzipByteFlow.cpp.obj
+[92/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\Hints.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(1224): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(1224): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\tdutils\td\utils\Hints.cpp(118): note: see reference to function template instantiation 'void td::append<td::Hints::KeyT>(std::vector<td::Hints::KeyT,std::allocator<td::Hints::KeyT>> &,const std::vector<td::Hints::KeyT,std::allocator<td::Hints::KeyT>> &)' being compiled
+D:\TBuild\Libraries\win64\tde2e\tdutils\td/utils/algorithm.h(224): note: see reference to function template instantiation 'std::_Vector_iterator<std::_Vector_val<std::_Simple_types<_Ty>>> std::vector<_Ty,std::allocator<_Ty>>::insert<std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,0>(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,_Iter,_Iter)' being compiled
+        with
+        [
+            _Ty=td::Hints::KeyT,
+            _Iter=std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<td::Hints::KeyT>>>
+        ]
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\vector(1282): note: see reference to function template instantiation 'void std::vector<td::Hints::KeyT,std::allocator<td::Hints::KeyT>>::_Insert_counted_range<const __int64*>(std::_Vector_const_iterator<std::_Vector_val<std::_Simple_types<_Ty>>>,_Iter,const unsigned __int64)' being compiled
+        with
+        [
+            _Ty=td::Hints::KeyT,
+            _Iter=const __int64 *
+        ]
+[93/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\HttpDate.cpp.obj
+[94/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\HttpUrl.cpp.obj
+[95/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\logging.cpp.obj
+[96/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\JsonBuilder.cpp.obj
+[97/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\misc.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(551): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(551): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\tdutils\td\utils\misc.cpp(96): note: see reference to class template instantiation 'std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\sstream(851): note: see reference to class template instantiation 'std::basic_iostream<char,std::char_traits<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\istream(747): note: see reference to class template instantiation 'std::basic_ostream<char,std::char_traits<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(543): note: while compiling class template member function 'std::basic_ostream<char,std::char_traits<char>> &std::basic_ostream<char,std::char_traits<char>>::write(const _Elem *,std::streamsize)'
+        with
+        [
+            _Elem=char
+        ]
+D:\TBuild\Libraries\win64\tde2e\tdutils\td\utils\misc.cpp(102): note: see the first reference to 'std::basic_ostream<char,std::char_traits<char>>::write' in 'td::to_double'
+[98/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\MpmcQueue.cpp.obj
+[99/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\PathView.cpp.obj
+[100/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\SharedSlice.cpp.obj
+[101/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\OptionParser.cpp.obj
+[102/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\Random.cpp.obj
+[103/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\Slice.cpp.obj
+[104/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\StackAllocator.cpp.obj
+[105/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\Status.cpp.obj
+[106/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\Time.cpp.obj
+[107/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\Timer.cpp.obj
+[108/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\StringBuilder.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(617): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(617): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\tdutils\td\utils\StringBuilder.cpp(200): note: see reference to class template instantiation 'std::basic_stringstream<char,std::char_traits<char>,std::allocator<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\sstream(851): note: see reference to class template instantiation 'std::basic_iostream<char,std::char_traits<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\istream(747): note: see reference to class template instantiation 'std::basic_ostream<char,std::char_traits<char>>' being compiled
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(613): note: while compiling class template member function 'std::fpos<_Mbstatet> std::basic_ostream<char,std::char_traits<char>>::tellp(void)'
+D:\TBuild\Libraries\win64\tde2e\tdutils\td\utils\StringBuilder.cpp(210): note: see the first reference to 'std::basic_ostream<char,std::char_traits<char>>::tellp' in 'td::StringBuilder::operator <<'
+[109/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\tl_parsers.cpp.obj
+[110/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\tests.cpp.obj
+[111/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\translit.cpp.obj
+[112/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\TsCerr.cpp.obj
+[113/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\TsLog.cpp.obj
+[114/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\unicode.cpp.obj
+[115/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\TsFileLog.cpp.obj
+[116/137] Building CXX object td\generate\CMakeFiles\generate_json.dir\Release\generate_json.cpp.obj
+[117/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\utf8.cpp.obj
+[118/137] Building CXX object tdutils\CMakeFiles\tdutils.dir\Release\td\utils\MimeType.cpp.obj
+[119/137] Linking CXX static library tdutils\Release\tdutils.lib
+[120/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\bip39.cpp.obj
+[121/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\BitString.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(824): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(824): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\tde2e\td\e2e\BitString.cpp(341): note: see reference to function template instantiation 'std::basic_ostream<char,std::char_traits<char>> &std::operator <<<std::char_traits<char>>(std::basic_ostream<char,std::char_traits<char>> &,char)' being compiled
+[122/137] Building CXX object td\generate\CMakeFiles\generate_json.dir\Release\tl_json_converter.cpp.obj
+[123/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\CheckSharedSecret.cpp.obj
+[124/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\DecryptedKey.cpp.obj
+[125/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\Blockchain.cpp.obj
+[126/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\EncryptedKey.cpp.obj
+[127/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\Keys.cpp.obj
+[128/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\Call.cpp.obj
+[129/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\MessageEncryption.cpp.obj
+[130/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\EncryptedStorage.cpp.obj
+[131/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\Mnemonic.cpp.obj
+[132/137] Linking CXX executable td\generate\Release\generate_json.exe
+[133/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\QRHandshake.cpp.obj
+[134/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\Trie.cpp.obj
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(781): warning C4530: C++ exception handler used, but unwind semantics are not enabled. Specify /EHsc
+C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.44.35207\include\__msvc_ostream.hpp(781): note: the template instantiation context (the oldest one first) is
+D:\TBuild\Libraries\win64\tde2e\tde2e\td\e2e\Trie.cpp(279): note: see reference to function template instantiation 'std::basic_ostream<char,std::char_traits<char>> &std::operator <<<std::char_traits<char>>(std::basic_ostream<char,std::char_traits<char>> &,const char *)' being compiled
+[135/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\td\e2e\e2e_api.cpp.obj
+[136/137] Building CXX object tde2e\CMakeFiles\tde2e.dir\Release\__\td\generate\auto\td\telegram\e2e_api.cpp.obj
+[137/137] Linking CXX static library tde2e\Release\tde2e.lib
+NOT FOUND, BUILDING:
+---------------------------------COMMANDS-LIST----------------------------------
+if exist tde2e rmdir /Q /S tde2e
+if exist tde2e exit /b 1
+git clone https://github.com/tdlib/td.git tde2e
+cd tde2e
+git checkout 51743df
+SET OPENSSL_DIR=%LIBS_DIR%\openssl3
+SET OPENSSL_LIBS_DIR=%OPENSSL_DIR%\out
+SET ZLIB_LIBS_DIR=%LIBS_DIR%\zlib
+%THIRDPARTY_DIR%\msys64\usr\bin\sed -i "s/STREQUAL/MATCHES/" td/generate/CMakeLists.txt
+mkdir out
+cd out
+mkdir Debug
+cd Debug
+cmake ^
+-DOPENSSL_FOUND=1 ^
+-DOPENSSL_INCLUDE_DIR=%OPENSSL_DIR%\include ^
+-DOPENSSL_CRYPTO_LIBRARY="%OPENSSL_LIBS_DIR%.dbg\libcrypto.lib" ^
+-DZLIB_FOUND=1 ^
+-DZLIB_INCLUDE_DIR=%ZLIB_LIBS_DIR% ^
+-DZLIB_LIBRARIES="%ZLIB_LIBS_DIR%\Debug\libzsd.lib" ^
+-DCMAKE_CONFIGURATION_TYPES=Debug ^
+-DCMAKE_MSVC_RUNTIME_LIBRARY="MultiThreaded$<$<CONFIG:Debug>:Debug>" ^
+-DCMAKE_POLICY_DEFAULT_CMP0091=NEW ^
+-DCMAKE_C_FLAGS="/DZLIB_WINAPI" ^
+-DCMAKE_CXX_FLAGS="/DZLIB_WINAPI" ^
+-DCMAKE_EXE_LINKER_FLAGS="/SAFESEH:NO Ws2_32.lib Gdi32.lib Advapi32.lib Crypt32.lib User32.lib %OPENSSL_LIBS_DIR%.dbg\libssl.lib" ^
+-DCMAKE_SHARED_LINKER_FLAGS="/SAFESEH:NO Ws2_32.lib Gdi32.lib Advapi32.lib Crypt32.lib User32.lib %OPENSSL_LIBS_DIR%.dbg\libssl.lib" ^
+-DTD_ENABLE_MULTI_PROCESSOR_COMPILATION=ON ^
+-DTD_E2E_ONLY=ON ^
+../..
+cmake --build . --config Debug
+cd ..
+mkdir Release
+cd Release
+cmake ^
+-DOPENSSL_FOUND=1 ^
+-DOPENSSL_INCLUDE_DIR=%OPENSSL_DIR%\include ^
+-DOPENSSL_CRYPTO_LIBRARY="%OPENSSL_LIBS_DIR%\libcrypto.lib" ^
+-DZLIB_FOUND=1 ^
+-DZLIB_INCLUDE_DIR=%ZLIB_LIBS_DIR% ^
+-DZLIB_LIBRARIES="%ZLIB_LIBS_DIR%\Release\libzs.lib" ^
+-DCMAKE_CONFIGURATION_TYPES=Release ^
+-DCMAKE_MSVC_RUNTIME_LIBRARY="MultiThreaded$<$<CONFIG:Debug>:Debug>" ^
+-DCMAKE_POLICY_DEFAULT_CMP0091=NEW ^
+-DCMAKE_C_FLAGS="/DZLIB_WINAPI" ^
+-DCMAKE_CXX_FLAGS="/DZLIB_WINAPI" ^
+-DCMAKE_EXE_LINKER_FLAGS="/SAFESEH:NO Ws2_32.lib Gdi32.lib Advapi32.lib Crypt32.lib User32.lib %OPENSSL_LIBS_DIR%\libssl.lib" ^
+-DCMAKE_SHARED_LINKER_FLAGS="/SAFESEH:NO Ws2_32.lib Gdi32.lib Advapi32.lib Crypt32.lib User32.lib %OPENSSL_LIBS_DIR%\libssl.lib" ^
+-DTD_ENABLE_MULTI_PROCESSOR_COMPILATION=ON ^
+-DTD_E2E_ONLY=ON ^
+../..
+cmake --build . --config Release
+--------------------------------------------------------------------------------
