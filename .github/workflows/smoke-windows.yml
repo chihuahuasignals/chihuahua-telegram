@@ -1,0 +1,69 @@
+name: Smoke test Windows app
+
+# Starts the newest Windows build on a real Windows machine, the way it is updated on a PC: first the
+# build before it, then the new one in the same folder. Checks that both stay open and takes a
+# picture. Takes a few minutes; the result goes to the branch smoke-status-windows.
+# Runs when the test itself changes; after a Windows build, run it manually.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/scripts/smoke-windows.ps1
+      - .github/workflows/smoke-windows.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: smoke-windows
+  cancel-in-progress: true
+
+jobs:
+  start:
+    name: Start the app on Windows
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Get the two newest Windows builds
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 200 --json tagName,publishedAt \
+            --jq '[.[] | select(.tagName | startswith("desktop-v"))] | sort_by(.publishedAt) | reverse | .[0:2][].tagName' | tee tags.txt
+          NEW=$(sed -n 1p tags.txt | tr -d '\r'); OLD=$(sed -n 2p tags.txt | tr -d '\r')
+          gh release download "$NEW" --repo "$GITHUB_REPOSITORY" --pattern '*-win64.zip' --dir new
+          gh release download "$OLD" --repo "$GITHUB_REPOSITORY" --pattern '*-win64.zip' --dir old
+          echo "NEW_TAG=$NEW" >> "$GITHUB_ENV"
+          echo "OLD_TAG=$OLD" >> "$GITHUB_ENV"
+
+      - name: Start them
+        shell: pwsh
+        run: ./.github/scripts/smoke-windows.ps1
+
+      - name: Record result (branch smoke-status-windows)
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          mkdir -p status && cd status
+          git init -q && git checkout -q -b smoke-status-windows
+          cp -r ../result/. . 2>/dev/null
+          {
+            echo "job=${{ job.status }}"
+            echo "run=${{ github.run_number }}"
+            echo "commit=${{ github.sha }}"
+            echo "old=$OLD_TAG"
+            echo "new=$NEW_TAG"
+          } > JOB
+          git add -A
+          git -c user.name=build-bot -c user.email=build-bot@users.noreply.github.com commit -q -m "smoke windows ${{ github.run_number }}: ${{ job.status }}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" smoke-status-windows
