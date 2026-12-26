@@ -30,6 +30,10 @@ CRASH_LINES=$(grep -c -E "FATAL EXCEPTION|Fatal signal" "$OUT/logcat-full.txt" |
   if [ -z "$PID" ] || [ "$CRASH_LINES" != "0" ]; then echo "result=crash"; else echo "result=alive"; fi
   echo "finished=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 } > "$OUT/STATUS"
-cat "$OUT/STATUS"
 tail -n 4000 "$OUT/logcat-full.txt" > "$OUT/logcat-tail.txt" || true
 rm -f "$OUT/logcat-full.txt"
+
+# The long test: no cache, with accounts logged in (see cache_test.py).
+if timeout 3600 python3 smoke/cache_test.py; then echo "cache_test=ok" >> "$OUT/STATUS"; else echo "cache_test=failed" >> "$OUT/STATUS"; fi
+cat "$OUT/STATUS"
+exit 0
