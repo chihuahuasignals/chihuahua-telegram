@@ -234,17 +234,33 @@ public class ChihuahuaCleaner {
     // ---- the jobs (main thread, from ChihuahuaCleanJob) -----------------------------------------
 
     static boolean onStartJob(final ChihuahuaCleanJob service, final JobParameters params) {
-        if (params.getJobId() == JOB_CHECK_IN) {
-            return checkIn(service, params);
+        final boolean clean = params.getJobId() == JOB_CLEAN;
+        if (clean ? ChihuahuaBackground.visible() || running : !checkInDue()) {
+            return false; // leaving the screen plans the next clean-up
         }
-        if (params.getJobId() != JOB_CLEAN || ChihuahuaBackground.visible() || running) {
-            return false; // leaving the screen plans the next one
+        // Android gives this call a few seconds and closes the app if it takes longer; getting a
+        // few dozen accounts ready in an app that was not running can. So that comes after it.
+        AndroidUtilities.runOnUIThread(() -> {
+            ApplicationLoader.postInitApplication();
+            if (clean) {
+                clean(service, params);
+            } else {
+                checkIn(service, params);
+            }
+        });
+        return true;
+    }
+
+    private static void clean(final ChihuahuaCleanJob service, final JobParameters params) {
+        if (ChihuahuaBackground.visible() || running) {
+            service.jobFinished(params, false);
+            return;
         }
-        ApplicationLoader.postInitApplication();
         if (postponed < 12 && inUse()) {
             postponed++;
-            AndroidUtilities.runOnUIThread(() -> later(5 * MINUTE), SECOND);
-            return false;
+            service.jobFinished(params, false);
+            later(5 * MINUTE);
+            return;
         }
         stop = false;
         due = false;
@@ -252,7 +268,6 @@ public class ChihuahuaCleaner {
             service.jobFinished(params, false);
             plan(result);
         });
-        return true;
     }
 
     /** Android wants the time back: true asks for another turn. */
@@ -269,17 +284,17 @@ public class ChihuahuaCleaner {
         }
     }
 
-    private static boolean checkIn(final ChihuahuaCleanJob service, final JobParameters params) {
+    private static boolean checkInDue() {
         final long now = System.currentTimeMillis();
         final long opened = prefs().getLong(KEY_LAST_OPENED, 0);
         if (ChihuahuaBackground.visible() || opened != 0 && Math.abs(now - opened) < CHECK_IN_AFTER_MS) {
             return false;
         }
         prefs().edit().putLong(KEY_LAST_OPENED, now).apply();
-        if (opened == 0) {
-            return false;
-        }
-        ApplicationLoader.postInitApplication();
+        return opened != 0;
+    }
+
+    private static void checkIn(final ChihuahuaCleanJob service, final JobParameters params) {
         for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
             if (UserConfig.getInstance(a).isClientActivated()) {
                 final TL_account.updateStatus req = new TL_account.updateStatus();
@@ -289,7 +304,6 @@ public class ChihuahuaCleaner {
             }
         }
         AndroidUtilities.runOnUIThread(() -> service.jobFinished(params, false), 45 * SECOND);
-        return true;
     }
 
     /** Something would notice: a call, music or a voice message playing, a transfer, joining groups. */

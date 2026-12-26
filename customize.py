@@ -2415,6 +2415,11 @@ def patch_no_cache():
         ("                    if (downloadMask != 0 && (message.peer_id.channel_id == 0 || message.post) && ",
          "                    if (downloadMask != 0 && ChihuahuaCleaner.mayPrefetch(currentAccount, MessageObject.getDialogId(message)) && (message.peer_id.channel_id == 0 || message.post) && ", 1),
     ])
+    edit(java + "messenger/FilePathDatabase.java", [
+        ('                database.executeFast("DELETE FROM paths_by_dialog_id WHERE 1").stepThis().dispose();\n',
+         '                database.executeFast("DELETE FROM paths_by_dialog_id WHERE 1").stepThis().dispose();\n'
+         '                database.executeFast("VACUUM").stepThis().dispose(); // Chihuahua: and give the space back\n', 1),
+    ])
     edit(java + "messenger/MediaDataController.java", [
         ("        if (reactionsList == null || reactionsCacheGenerated || ",
          "        if (ChihuahuaCleaner.NO_PREFETCH || reactionsList == null || reactionsCacheGenerated || ", 1),
