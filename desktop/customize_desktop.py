@@ -964,6 +964,63 @@ def patch_video_volume():
     ])
 
 
+def patch_no_cache():
+    """No cache from one run to the next (Sean, Dec 2026: "can all our telegram apps not store any
+    cache?"). Stock tdesktop keeps up to 1 GB of images and 1 GB of other media per account, for a
+    month; with many accounts that is tens of GB. Both caches are emptied when an account is loaded
+    at start (clear() right after open(), as tdesktop itself does on Linux after one old version),
+    and while the app runs they hold 100 MB + 100 MB per account, the smallest total its settings
+    screen offers. Accounts whose saved limits are Telegram's defaults get the new ones; limits
+    changed by hand under Settings -> Manage local storage are kept. The files the user saved are
+    in Downloads, which this does not touch."""
+    account = "Telegram/SourceFiles/storage/storage_account.cpp"
+    edit(account, [
+        ("Account::Account(not_null<Main::Account*> owner, const QString &dataName)\n",
+         "// Chihuahua: the smallest limits the settings screen offers, instead of 1 GB + 1 GB and a month.\n"
+         "constexpr auto kChihuahuaCacheSize = int64(100) * 1024 * 1024;\n"
+         "constexpr auto kChihuahuaCacheTime = 7 * 24 * 60 * 60;\n"
+         "\n"
+         "Account::Account(not_null<Main::Account*> owner, const QString &dataName)\n", 1),
+        (", _cacheTotalSizeLimit(Database::Settings().totalSizeLimit)\n"
+         ", _cacheBigFileTotalSizeLimit(Database::Settings().totalSizeLimit)\n"
+         ", _cacheTotalTimeLimit(Database::Settings().totalTimeLimit)\n"
+         ", _cacheBigFileTotalTimeLimit(Database::Settings().totalTimeLimit)\n",
+         ", _cacheTotalSizeLimit(kChihuahuaCacheSize)\n"
+         ", _cacheBigFileTotalSizeLimit(kChihuahuaCacheSize)\n"
+         ", _cacheTotalTimeLimit(kChihuahuaCacheTime)\n"
+         ", _cacheBigFileTotalTimeLimit(kChihuahuaCacheTime)\n", 1),
+        ("\t_cacheTotalSizeLimit = Database::Settings().totalSizeLimit;\n"
+         "\t_cacheTotalTimeLimit = Database::Settings().totalTimeLimit;\n"
+         "\t_cacheBigFileTotalSizeLimit = Database::Settings().totalSizeLimit;\n"
+         "\t_cacheBigFileTotalTimeLimit = Database::Settings().totalTimeLimit;\n",
+         "\t_cacheTotalSizeLimit = kChihuahuaCacheSize;\n"
+         "\t_cacheTotalTimeLimit = kChihuahuaCacheTime;\n"
+         "\t_cacheBigFileTotalSizeLimit = kChihuahuaCacheSize;\n"
+         "\t_cacheBigFileTotalTimeLimit = kChihuahuaCacheTime;\n", 1),
+        ("\t\tconst auto &normal = Database::Settings();\n"
+         "\t\tAssert(_cacheTotalSizeLimit > normal.maxDataSize);\n",
+         "\t\tconst auto &normal = Database::Settings();\n"
+         "\t\tif (_cacheTotalSizeLimit == normal.totalSizeLimit\n"
+         "\t\t\t&& _cacheTotalTimeLimit == normal.totalTimeLimit\n"
+         "\t\t\t&& _cacheBigFileTotalSizeLimit == normal.totalSizeLimit\n"
+         "\t\t\t&& _cacheBigFileTotalTimeLimit == normal.totalTimeLimit) {\n"
+         "\t\t\t// Chihuahua: saved as Telegram's defaults, never changed by hand.\n"
+         "\t\t\t_cacheTotalSizeLimit = _cacheBigFileTotalSizeLimit = kChihuahuaCacheSize;\n"
+         "\t\t\t_cacheTotalTimeLimit = _cacheBigFileTotalTimeLimit = kChihuahuaCacheTime;\n"
+         "\t\t}\n"
+         "\t\tAssert(_cacheTotalSizeLimit > normal.maxDataSize);\n", 1),
+    ])
+    edit("Telegram/SourceFiles/data/data_session.cpp", [
+        ("\t_cache->open(_session->local().cacheKey());\n"
+         "\t_bigFileCache->open(_session->local().cacheBigFileKey());\n",
+         "\t_cache->open(_session->local().cacheKey());\n"
+         "\t_bigFileCache->open(_session->local().cacheBigFileKey());\n"
+         "\t// Chihuahua: every run starts with an empty cache.\n"
+         "\t_cache->clear();\n"
+         "\t_bigFileCache->clear();\n", 1),
+    ])
+
+
 def fail(msg):
     errors.append(msg)
     print(f"  !! {msg}")
@@ -1031,6 +1088,8 @@ def main():
     patch_account_codes()
     # --- louder videos (up to 2x), limited instead of clipped
     patch_video_volume()
+    # --- no cache from one run to the next, 200 MB per account while running
+    patch_no_cache()
     # --- icons
     art = ROOT / "Telegram" / "Resources" / "art"
     copied = 0
