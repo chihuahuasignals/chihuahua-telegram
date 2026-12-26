@@ -177,10 +177,43 @@ def no_crash(when):
             if re.search(rf"(Process: |ANR in |Fatal signal.*|>>> ){re.escape(PKG)}(?![\w.])", l)]
     if bad or ours:
         save_log(f"crash-{when.replace(' ', '-')}")
+    system_log(when)
     adb("logcat", "-c")
     return check(not bad and not ours, f"no crash or freeze {when}",
                  "; ".join([f"{e[1]}: {e[2]}" for e in bad] + [l[-160:] for l in ours][:4])
                  or ("process ended: " + ", ".join(e[1] for e in new) if new else ""))
+
+
+def system_log(when):
+    """What Android did with the app: why it was started, stopped, and its jobs."""
+    lines = [l for l in adb("logcat", "-d", "-v", "threadtime").splitlines()
+             if PKG in l and re.search(r" (ActivityManager|JobScheduler|ActivityTaskManager|am_\w+|BroadcastQueue)\s*:", l)]
+    with open(f"{OUT}/cache-test-system.txt", "a", encoding="utf-8") as f:
+        f.write(f"== {when}\n" + "\n".join(l[:330] for l in lines[-60:]) + "\n")
+    return lines
+
+
+def app_log():
+    """The app writes down what it catches: every kind of error once, with where it came from."""
+    os.makedirs("applogs", exist_ok=True)
+    found = {}
+    for f in sh(f"ls {OWN}/files/logs/*.txt").splitlines():
+        adb("pull", f, f"applogs/{os.path.basename(f)}", timeout=300)
+    for f in sorted(os.listdir("applogs")):
+        lines = open(f"applogs/{f}", encoding="utf-8", errors="replace").read().splitlines()
+        for i, l in enumerate(lines):
+            if re.search(r"(Exception|Error)\b", l) and "\tat " not in l and "Config(" not in l and "Caused by" not in l:
+                what = re.sub(r"^[\d\-: .]+", "", l)[:220]
+                where = [re.sub(r"^.*\tat ", "", x) for x in lines[i + 1:i + 30] if "\tat " in x and "org.telegram" in x][:4]
+                key = re.sub(r"\d+", "#", what) + "|" + (where[0] if where else "")
+                n, _, _ = found.get(key, (0, "", ""))
+                found[key] = (n + 1, what, " < ".join(where))
+    with open(f"{OUT}/cache-test-app-log.txt", "w", encoding="utf-8") as g:
+        for n, what, where in sorted(found.values(), reverse=True):
+            g.write(f"{n:5d}  {what}\n       {where}\n")
+    ours = [(n, what, where) for n, what, where in found.values() if "hihuahua" in where]
+    note("INFO", "errors the app caught itself", f"{len(found)} kinds, {len(ours)} with our own code in them"
+         + "".join(f"; {n}x {what[:120]} at {where[:160]}" for n, what, where in ours[:4]))
 
 
 def save_log(name):
@@ -500,6 +533,20 @@ def plant():
     return sum(f[1] for f in files if f[1])
 
 
+def database_size(account):
+    """With its journal: Android keeps new things there first."""
+    return sum(int(n) for n in re.findall(r"^\d+$", sh(f"stat -c %s {database(account)} {database(account)}-wal 2>/dev/null"), re.M))
+
+
+def asleep():
+    """Whether Android has frozen the app's process: '1', '0', or '' when there is none."""
+    p = pid().split(" ")[0]
+    if not p:
+        return ""
+    m = re.search(r"frozen (\d)", sh(f"cat /sys/fs/cgroup$(sed -n 's/^0:://p' /proc/{p}/cgroup)/cgroup.events"))
+    return m.group(1) if m else "?"
+
+
 def missing(paths):
     listing = set(sh(f"find {OWN} {DATA}/cache '{PUBLIC}' -type f").splitlines())
     return [p for p in paths if p not in listing]
@@ -598,7 +645,7 @@ def main():
     stop_app()
     set_logins()
     note("INFO", "first start with these accounts", f"{open_app()} ms")
-    took = wait_until(lambda: all(number(f"stat -c %s {database(a)} 2>/dev/null") > 100000 for a in (ACCOUNTS - 1, ACCOUNTS // 2, 0)), 240)
+    took = wait_until(lambda: all(database_size(a) > 100000 for a in (ACCOUNTS - 1, ACCOUNTS // 2, 0)), 240)
     check(took is not None, "the app starts with all accounts", f"databases ready after {took} s")
     time.sleep(10)
     no_crash("at the first start")
@@ -634,6 +681,7 @@ def main():
     else:
         check(service() == "foreground", "the connection service runs in the background", service() or "none")
     note("INFO", "clean-up planned", (f"in {job_delay()} s" if job_delay() is not None else "") + (" (job found)" if job() else " NO JOB"))
+    sh("am start -a android.settings.SETTINGS")
     after_leaving("after leaving")
     note("INFO", "seconds since leaving", round(time.time() - left))
     if SILENT:
@@ -646,8 +694,10 @@ def main():
     memory = re.search(r"TOTAL PSS:\s*(\d+)", sh(f"dumpsys meminfo {PKG}"))
     note("INFO", "memory in the background", f"{int(memory.group(1)) // 1024} MB" if memory else "not running")
     if SILENT:
+        took = wait_until(lambda: asleep() != "0", 60)
         rest = busy()
-        check(rest is None or rest < 1, "asleep in the background", "not running" if rest is None else f"{rest}% of one core; frozen: " + (sh(f"dumpsys activity processes | grep -A60 'ProcessRecord.*{PKG}' | grep -m1 -i -o 'isFrozen=[a-z]*'") or "?"))
+        check(rest is None or rest < 1, "asleep in the background", "not running" if rest is None else f"{rest}% of one core; "
+              + {"1": "frozen by Android", "0": "not frozen"}.get(asleep(), "frozen or not: unknown"))
     else:
         note("INFO", "processor time in the background", f"{busy()}% of one core")
         check(service() == "foreground", "the connection service still runs", service() or "none")
@@ -736,7 +786,15 @@ def main():
     push_databases("db", push)
     open_app()
     time.sleep(10)
-    if tap("Settings") and (tap("Chihuahua", tries=1) or [sh("input swipe 540 1900 540 700 300"), time.sleep(2), tap("Chihuahua", tries=2)][-1]):
+    found = tap("Settings")
+    for _ in range(14):                                 # the accounts come first, up to 32 of them
+        if not found or tap("Chihuahua", tries=1):
+            break
+        sh("input swipe 540 1800 540 700 250")
+        time.sleep(2)
+    else:
+        found = False
+    if found:
         time.sleep(3)
         shot("cache-3-settings")
         if tap("Clean up now", exact=False):
@@ -757,13 +815,9 @@ def main():
     time.sleep(12)
 
     # 9. the phone restarts
-    save_log("cache-test-log")
-    for f in sh(f"ls -t {OWN}/files/logs/*.txt").splitlines()[:6]:
-        words = sh(f"grep -n -i -E 'exception|error|chihuahua' '{f}' | grep -v -i 'unable to resolve\\|SocketException' | head -60")
-        if words:
-            with open(f"{OUT}/cache-test-app-log.txt", "a", encoding="utf-8") as g:
-                g.write(f"== {os.path.basename(f)}\n{words}\n")
+    app_log()
     forget_job()                                        # it would start the app for a moment
+    time.sleep(8)                                       # Android writes its list of jobs down a little later
     adb("reboot")
     time.sleep(20)
     adb("wait-for-device", timeout=300)
@@ -776,7 +830,8 @@ def main():
     if SILENT:
         time.sleep(120)
         running = pid()
-        check(running == "", "does not start with the phone", "it is running" if running else "2 minutes after the restart")
+        why = [l[-200:] for l in system_log("after the restart of the phone") if "Start proc" in l]
+        check(running == "" and not why, "does not start with the phone", "; ".join(why) or ("it is running" if running else "2 minutes after the restart"))
     else:
         took = wait_until(lambda: service() == "foreground", 240)
         check(took is not None, "listens again after the phone restarts", f"within {took} s" if took is not None else service() or "none")
