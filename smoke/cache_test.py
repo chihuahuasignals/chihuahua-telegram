@@ -796,6 +796,7 @@ def main():
             break
         sh("input swipe 540 1800 540 700 250")
         time.sleep(2)
+        shot("cache-3-scrolled")
     else:
         found = False
     if found:
