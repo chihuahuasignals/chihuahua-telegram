@@ -547,6 +547,54 @@ def asleep():
     return m.group(1) if m else "?"
 
 
+def why_awake():
+    """What Android itself says about the app's process and about putting apps to sleep."""
+    out = sh("dumpsys activity processes")
+    m = re.search(rf"\*APP\* UID \d+ ProcessRecord\{{[^}}]*{re.escape(PKG)}/[^}}]*\}}.*?(?=\n\s*\*(?:APP|PERS)\*|\Z)", out, re.S)
+    lines = [l.strip() for l in (m.group() if m else "").splitlines()
+             if re.search(r"oom adj|curProcState|cached=|reeze|hasShownUi|curSchedGroup|mConnections|- ConnectionRecord|Services|isolat|curCapability", l)]
+    phone = [l.strip() for l in sh("dumpsys activity settings").splitlines() if "freez" in l.lower()]
+    also = sh("settings get global cached_apps_freezer"), sh("device_config get activity_manager_native_boot use_freezer")
+    return " / ".join(lines)[:900] + " || phone: " + " / ".join(phone)[:500] + f" / global={also[0]} config={also[1]}"
+
+
+def busiest(seconds=30):
+    """Which threads used the processor in the last while: ticks of 10 ms, and how often each was woken."""
+    p = pid().split(" ")[0]
+
+    def look_now():
+        found = {}
+        for l in sh(f"for t in /proc/{p}/task/*; do cat $t/stat; grep voluntary_ctxt $t/status | tr '\\n' ' '; echo; done 2>/dev/null").splitlines():
+            m = re.match(r"(\d+) \((.*)\) \S (.*)", l)
+            if m:
+                tid, rest = m.group(1), m.group(3).split()
+                found[tid] = [m.group(2), int(rest[10]) + int(rest[11]), 0]
+            elif "voluntary" in l and found:
+                found[tid][2] = sum(int(n) for n in re.findall(r"ctxt_switches:\s*(\d+)", l))
+        return found
+
+    first = look_now()
+    time.sleep(seconds)
+    used = {}
+    for tid, (name, ticks, wakes) in look_now().items():
+        was = first.get(tid, [name, 0, 0])
+        name = re.sub(r"[\d_]+$", "#", name)
+        n = used.setdefault(name, [0, 0, 0])
+        n[0] += 1
+        n[1] += ticks - was[1]
+        n[2] += wakes - was[2]
+    top = sorted(used.items(), key=lambda x: (-x[1][1], -x[1][2]))[:12]
+    return f"in {seconds} s: " + ", ".join(f"{name} x{n}: {t} ticks, {w} wake-ups" for name, (n, t, w) in top if t or w)
+
+
+def loaded_accounts():
+    """How many accounts the app has loaded, by the databases its process holds open."""
+    p = pid().split(" ")[0]
+    if not p:
+        return 0
+    return len({l.rsplit(" -> ", 1)[-1] for l in sh(f"ls -l /proc/{p}/fd").splitlines() if l.endswith("cache4.db")})
+
+
 def missing(paths):
     listing = set(sh(f"find {OWN} {DATA}/cache '{PUBLIC}' -type f").splitlines())
     return [p for p in paths if p not in listing]
@@ -702,6 +750,9 @@ def main():
         rest = busy()
         check(rest is None or rest < 1, "asleep in the background", "not running" if rest is None else f"{rest}% of one core; "
               + {"1": "frozen by Android", "0": "not frozen"}.get(asleep(), "frozen or not: unknown"))
+        if asleep() != "1" and rest is not None:
+            note("INFO", "why it is not frozen", why_awake())
+            note("INFO", "its busiest threads", busiest())
     else:
         note("INFO", "processor time in the background", f"{busy()}% of one core")
         check(service() == "foreground", "the connection service still runs", service() or "none")
@@ -836,7 +887,11 @@ def main():
         time.sleep(120)
         running = pid()
         why = [l[-200:] for l in system_log("after the restart of the phone") if "Start proc" in l]
-        check(running == "" and not why, "does not start with the phone", "; ".join(why) or ("it is running" if running else "2 minutes after the restart"))
+        # Android may look in for a moment (its account list, for one); that must not wake the accounts.
+        open_now = loaded_accounts()
+        check(open_now == 0 and service() == "", "nothing is loaded or connected after the phone restarts",
+              "not running" if not running and not why else f"{open_now} accounts loaded, {'running' if running else 'not running'} now"
+              + (f", {busy(15)}% of one core" if running else "") + "; " + "; ".join(w[w.find(" for ") + 1:] for w in why))
     else:
         took = wait_until(lambda: service() == "foreground", 240)
         check(took is not None, "listens again after the phone restarts", f"within {took} s" if took is not None else service() or "none")
