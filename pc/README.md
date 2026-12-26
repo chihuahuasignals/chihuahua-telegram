@@ -1,6 +1,6 @@
 # Run the Chihuahua apps on a Windows PC
 
-All nine Chihuahua apps run on a PC inside Google's free Android emulator, the one that comes
+All the Chihuahua apps run on a PC inside Google's free Android emulator, the one that comes
 with Android Studio — the same idea as BlueStacks, without the ads or a third-party account.
 From build 85 on, every APK is **universal** (`arm64-v8a` + `x86_64`): the same file installs on
 the phone and on the PC, runs natively on both, and updates over the top of either.
@@ -111,22 +111,20 @@ own. Apps and logins are kept — they live on the phone's storage, not in the s
 
 ## Install or update the apps
 
-1. Open the newest **Android** release on the Releases page — the one named
-   *Chihuahua 12.10.1 (build N)*, not a `desktop-v…` one — and click the nine
-   `Chihuahua1` … `Chihuahua9-…apk` files (skip the `SHA256SUMS` ones). If the browser warns,
-   choose **Keep**.
-2. With the phone on and showing its home screen, paste this into PowerShell:
+1. Put the new APK files in your **Downloads** folder. If the browser warns, choose **Keep**.
+2. With the phone (or both phones) on and showing the home screen, paste this into PowerShell:
 
    ```powershell
-   Get-ChildItem "$HOME\Downloads\Chihuahua[1-9]-*.apk" | Group-Object { ($_.Name -split '-')[0] } | ForEach-Object { $_.Group | Sort-Object LastWriteTime | Select-Object -Last 1 } | ForEach-Object { "Installing $($_.Name)"; & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" -e install -r $_.FullName }
+   $adb="$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"; $new=Get-ChildItem "$HOME\Downloads\*-12.10.1-arm64-v8a-x86_64*.apk" | Sort-Object LastWriteTime -Descending | Group-Object { $_.Name -replace '-12\.10\.1.*','' }; foreach($phone in (& $adb devices | Select-String '^emulator-\d+').Matches.Value) { $have=(& $adb -s $phone shell pm list packages com.chihuahua) -replace 'package:','' | ForEach-Object { $_.Trim() }; foreach($app in $new) { $n=$app.Name; $id=switch -Regex ($n) { '^Chihuahua1$' {'messenger'} '^Chihuahua$' {'clean'} '^Chihuahua([2-9])$' {"messenger$($Matches[1])"} '^44-2$' {'c44n2'} default {"c$n"} }; if($have -contains "com.chihuahua.$id") { "$phone  $n"; & $adb -s $phone install -r $app.Group[0].FullName } } }
    ```
 
-   Each app prints `Success`. If a Play Protect pop-up appears on the phone, tap
-   **Install anyway**.
+   It prints the phone and the app, and each one ends with `Success`. If a Play Protect pop-up
+   appears on the phone, tap **Install anyway**.
 
-Run the same line after every new release. It installs only the **newest** download of each app
-(old copies and `(1)` duplicates in Downloads are ignored), only onto the **emulator** (`-e`, so
-never onto a phone plugged in by USB), and over the top (`-r`), so accounts stay logged in.
+It updates only the apps that are **already on** each virtual phone, with the **newest** download of
+each (old copies and `(1)` duplicates are ignored), never a real phone plugged in by USB, and over the
+top (`-r`), so accounts stay logged in. To put an app on a phone for the first time, drag its APK file
+onto the phone's window.
 
 ## A second phone
 

@@ -24,7 +24,7 @@ permissions:
 
 concurrency:
   group: build-android
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
