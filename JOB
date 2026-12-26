@@ -1,0 +1,5 @@
+job=success
+run=1
+commit=fc68739a75711a89477761134d9194c3cf27f082
+old=desktop-v7.1.5-build30
+new=desktop-v7.1.5-build32
