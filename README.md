@@ -2,11 +2,11 @@
 
 Your own build of Telegram for Android with the account limit raised (32 accounts instead of 3) plus:
 
-- A row at the top of the Setup tab for a group of your choice — 🇸🇬 **@MassageInSG** here. Tapping it
+- Optionally, a row at the top of the Setup tab for a group of your choice (off in every app now). Tapping it
   opens the group; joining is Telegram's own button at the bottom of the chat, so nobody is signed up
   to anything without pressing it. `config.env` sets the username and the label shown
   (`PROMO_GROUP`, `PROMO_TITLE` — the label is used as written, so it stays one tidy line whatever
-  the group's real title is); clear `PROMO_GROUP` and the row is gone.
+  the group's real title is); empty, there is no row.
 - **Add to Group**, **Copy ID** and **Ban from all my groups** in every user's profile menu (⋮).
 - **Admins** in a group or channel's ⋮ menu — the full admin list in one tap, in any group you are in, not just ones you manage (Telegram only offers this through Manage Group, which needs admin rights).
 - The estimated month the account was created shown next to their online status in profiles (worked out from the ID), and the user's ID on its own row below — tap it to copy. Both switchable.
@@ -82,7 +82,7 @@ flag (`flags/<code>/`, made by `flags/make_flag_icons.py` from the flag-icons 7.
 code in the code box (`APP<n>_DIAL_CODE`, plus `APP<n>_DIAL_COUNTRY` for codes several countries share).
 
 There is also a plain **Chihuahua** (`com.chihuahua.clean`, `Chihuahua-….apk`): Chihuahua 1 with no group or
-channel anywhere in it — no promo row on the Setup tab and no auto-join. It is the `APP38_` block in
+channel anywhere in it, and no auto-join. It is the `APP38_` block in
 `config.env`; `APP<n>_PROMO_GROUP` / `APP<n>_PROMO_TITLE` override the plain promo settings per app, and left
 empty they remove the row.
 

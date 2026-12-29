@@ -782,6 +782,17 @@ def main():
     names = [t for t, _, _ in screen() if t]
     note("INFO", "on the screen", " | ".join(names)[:500])
     check(logged_in() == ACCOUNTS and not any("Start Messaging" in t for t in names), "opens logged in after the clean-up", f"{logged_in()} accounts")
+    if tap("Setup"):
+        time.sleep(2)
+        shot("cache-2-setup")
+        rows = [t for t, _, _ in screen() if t]
+        wanted = os.environ.get("PROMO_TITLE", "").strip() or os.environ.get("PROMO_GROUP", "").strip()
+        there = [t for t in rows if "massageinsg" in t.lower().replace(" ", "")]
+        check(any("Two-Step" in t for t in rows) and bool(there) == bool(wanted), "Setup tab: " + ("the group's row is there" if wanted else "no group's row"),
+              ", ".join(there) or "first rows: " + " | ".join(rows[:8])[:260])
+        tap("Chats")
+    else:
+        note("INFO", "the Setup tab was not found", " | ".join(names)[:300])
     no_crash("opening it again")
 
     # 4. quick looks
