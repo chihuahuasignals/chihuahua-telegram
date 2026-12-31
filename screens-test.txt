@@ -1,0 +1,18 @@
+18:23:37 INFO com.chihuahua.messenger: Android 16, the new code, the account that notifies is in slot 1
+18:25:08 PASS Few commands: 3 of its 3 commands can be seen at once: 3: /start@1853-1906 /today@1952-2005 /help@2051-2104; distance [99, 99]
+18:25:29 PASS Long lines: 7 of its 9 commands can be seen at once: 7: /command1@1108-1161 /command2@1256-1309 /command3@1404-1457 /command4@1552-1605 /command5@1700-1753 /command6@1848-1901 /command7@1996-2049 /command8@2144-2151; distance [148, 148, 148, 148, 148, 148]
+18:27:01 FAIL Many commands: 7 of its 12 commands can be seen at once: 0: ; distance []
+18:27:01 INFO the phone with the menu open: adb: device 'emulator-5554' not found
+18:27:49 INFO opened a second time
+18:28:39 FAIL there is a field to write in
+18:32:38 INFO adb took too long: logcat -d -v threadtime
+18:32:41 INFO the phone after scrolling the menu: adb: device 'emulator-5554' not found
+18:32:47 FAIL Many commands: the last one is there after scrolling
+18:35:47 INFO adb took too long: logcat -d -v threadtime
+18:38:47 INFO adb took too long: logcat -d -v threadtime
+18:41:47 INFO adb took too long: logcat -c
+18:41:47 PASS no crash or freeze at the end
+18:41:47 INFO calls the stand-in did not know: 0x57f17692 59x, 0xfbfca18f 57x, 0xe470bcfd 7x, 0x3d6ce850 6x, 0xc0977421 4x, 0x2ca51fd1 4x, 0xb81b93d4 3x, 0xefd9a6a2 3x, 0x998ab009 3x, 0x1bbcf300 3x, 0x29ee847a 3x, 0xf516760b 3x, 0x8bba90e6 3x, 0xe306d3a 3x, 0xd5a5d3a1 2x
+18:41:47 INFO result: 3 failed
+18:41:47 INFO errors the app caught itself: 0 kinds, 0 with our own code in them
+18:44:47 INFO adb took too long: logcat -d -v threadtime
