@@ -20,8 +20,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: smoke-notify
-  cancel-in-progress: true
+  group: smoke-notify-${{ github.sha }}
 
 jobs:
   notify:
@@ -43,7 +42,7 @@ jobs:
       - name: Load config.env
         run: grep -E '^[A-Z0-9_]+=' config.env >> "$GITHUB_ENV"
 
-      # A new version of the app is waited for: smoke-test.yml, started by the same push, builds it.
+      # Fails if smoke-test.yml has not built this version of the app yet: start this one again then.
       - name: Take the app smoke-test.yml built
         id: apk
         uses: actions/cache/restore@v4

@@ -80,6 +80,22 @@ def patched_copy(source, pem):
 
 # ---- Telegram ------------------------------------------------------------------------------------------
 
+NOTHING_NEW = {                         # "not modified", or an empty list. Refused, the app asks again every second,
+    0x64780B14: u32(0xC6DC0C66) + u32(0),       # which keeps it busier in the background than it is with Telegram
+    0x0ECF6736: u32(0xC6DC0C66) + u32(0),       # featured stickers and emoji
+    0x61E3F854: u32(0x7CDE641D),                # help.getAppConfig
+    0xE2750328: u32(0x481EADFA),                # account.getDefaultProfilePhotoEmojis
+    0x7206E458: u32(0xF41EB622),                # account.getThemes
+    0xE1902288: u32(0xFBF6E8B1),                # account.getSavedRingtones
+    0x39461DB2: u32(0xB06FDBDF),                # recent and top reactions
+    0xBB8125BA: u32(0xB06FDBDF),
+    0xDA80F42F: u32(0x2BA1F5CE),                # colours for names and profiles
+    0xABCFA9FD: u32(0x2BA1F5CE),
+    0x5DD69E12: u32(0xB74BA9D2),                # contacts.getContacts
+    0xEFD48C89: u32(0x2AD93719) + u32(0) + vector([]),      # messages.getDialogFilters
+}
+
+
 class Server(MockTelegram):
     """The stand-in, with the few more answers the whole app wants to hear."""
 
@@ -93,7 +109,9 @@ class Server(MockTelegram):
             return u32(0x99622C0C) + u32(0)
         if what == 0x84BE5B93:                                          # account.updateNotifySettings
             return u32(TRUE)
-        return None
+        if what == 0xC8A0EC74:                                          # messages.getStickerSet: one without stickers
+            return u32(0x6E153F16) + u32(0x2DD14EDC) + u32(0) + u64(1) + u64(1) + blob("None") + blob("none") + u32(0) + u32(0) + vector([]) * 3
+        return NOTHING_NEW.get(what)
 
 
 class Telegram:
