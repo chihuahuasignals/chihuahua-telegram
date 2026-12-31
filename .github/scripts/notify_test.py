@@ -344,6 +344,7 @@ def without_signals(tg, a, new):
     notice and stay connected."""
     tg.server.signals = False
     for n in range(1, 4):
+        time.sleep(30)                  # the main connection of the message before has to be closed again
         took = expect(tg, a, f"No signal {n}: found by the 3-minute check", within=200, wait=260)
         until = pref("chihuahua", f"signal_stay_until_{a.uid}")
         if took is None or until:
