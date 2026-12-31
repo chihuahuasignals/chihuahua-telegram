@@ -220,10 +220,11 @@ You can also press **Actions → Build Android APK → Run workflow** to rebuild
 ## After installing
 
 - **Notifications (Chihuahua 1 and the plain Chihuahua; the other apps never notify, see above).**
-  These apps cannot use Google push (Telegram's push servers only deliver to tokens from Telegram's
-  own Firebase project), so notifications come from Telegram's own background ("push") connection,
-  one per account. Only the accounts switched on under Settings → Chihuahua → Notifications are
-  kept connected. Telegram's keep-alive service is a plain background service that Android 8+ stops
+  These apps do not use Google push (that would take a Firebase project of our own, with its key
+  registered at my.telegram.org), so notifications come from Telegram's own background ("push")
+  connection, one per account. Only the accounts switched on under Settings → Chihuahua →
+  Notifications are kept connected, whichever slot they are in, and also when the app is started by
+  the phone (Telegram asks the first account's setting for all of them). Telegram's keep-alive service is a plain background service that Android 8+ stops
   a minute after the app leaves the screen; here it is a real foreground service, declared
   `specialUse` so Android 15's six-hour daily cap on `dataSync` services does not apply.
   A sleeping phone breaks Telegram's chain in two places: tgnet's 3-minute check-ins stop with the
@@ -232,14 +233,24 @@ You can also press **Actions → Build Android APK → Run workflow** to rebuild
   with an exact alarm allowed while dozing (`USE_EXACT_ALARM`), has every notifying account check
   in and waits for Telegram's answer (starting a connection again when there is none), restarts
   the connections at once when the network changes, keeps the phone awake 20 s when Telegram
-  signals news, and starts again after a restart or an update. tgnet asks Telegram to keep a quiet
-  push connection 15 minutes instead of 7 (Android may space the wake-ups 9 minutes apart in deep
-  sleep). The service's ongoing notification is a status line read from tgnet itself —
+  signals news, and starts again after a restart or an update. The same check also opens the
+  account's main connection for a moment and asks Telegram what is new, so a signal that never came
+  costs minutes and not the message; a message found that way has the account registered for signals
+  again and its main connection held open in the background for a while, which brings messages at
+  once without them (12 hours, longer each time it happens again). tgnet asks Telegram to keep a
+  quiet push connection 15 minutes instead of 7 (Android may space the wake-ups 9 minutes apart in
+  deep sleep), starts it as soon as the daily key has changed, and goes back to the registered
+  session if it left it. The service's ongoing notification is a status line read from tgnet itself —
   "Connected — notifications are working" or "Not connected to Telegram — reconnecting" — and
   Settings → Chihuahua → **Notification check** shows every link: service, permission, battery,
   exact wake-ups, last and next check, network, and per account the connection, Telegram's last
   answer, the last news, the last notification shown and the reconnects. It has a test
   notification button. When a notification is late, a screenshot of that page says which link broke.
+  Opening the app says so when a switch keeps notifications from showing (the phone's own, no
+  account switched on, Telegram's "all accounts" or "private chats" switch, a restricted battery),
+  and **Fix it** puts it right or opens the phone's screen for it. `.github/scripts/notify_test.py`
+  checks all of this in an emulator against a stand-in for Telegram's servers, without any account
+  (results on the branches `smoke-notify-36` and `smoke-notify-35`).
 - Android must also be told not to sleep the app. Settings → Chihuahua → Notifications offers
   **Stop Android sleeping the app** (the battery-optimisation exemption). On Samsung also check
   Settings → Battery → **Background usage limits** and remove the app from Sleeping/Deep sleeping

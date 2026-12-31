@@ -748,16 +748,27 @@ def patch_foreground_connection():
 
 
 
-CHIHUAHUA_PUSH_FUNCS = """void ConnectionsManager::chihuahuaPushStatus(int64_t *out) {
+CHIHUAHUA_PUSH_FUNCS = """#define CHIHUAHUA_REGISTER_AGAIN (12 * 60 * 60 * 1000LL)
+
+void ConnectionsManager::chihuahuaPushStatus(int64_t *out) {
     int64_t now = getCurrentTimeMonotonicMillis();
+    auto since = [now](int64_t time) -> int64_t { return time != 0 ? llabs(now - time) : -1; };
     out[0] = (pushConnectionEnabled && currentUserId != 0) ? 1 : 0;
     out[1] = chihuahuaPushUp ? 1 : 0;
-    out[2] = (sendingPushPing && sendingPushPingTime != 0) ? llabs(now - sendingPushPingTime) : -1;
-    out[3] = chihuahuaPushPongTime != 0 ? llabs(now - chihuahuaPushPongTime) : -1;
-    out[4] = chihuahuaPushNewsTime != 0 ? llabs(now - chihuahuaPushNewsTime) : -1;
+    out[2] = sendingPushPing ? since(sendingPushPingTime) : -1;
+    out[3] = since(chihuahuaPushPongTime);
+    out[4] = since(chihuahuaPushNewsTime);
     out[5] = chihuahuaPushDrops;
     out[6] = networkAvailable ? 1 : 0;
-    out[7] = (chihuahuaPushUp && chihuahuaPushUpTime != 0) ? llabs(now - chihuahuaPushUpTime) : -1;
+    out[7] = chihuahuaPushUp ? since(chihuahuaPushUpTime) : -1;
+    out[8] = registeredForInternalPush ? 1 : 0;
+    out[9] = since(chihuahuaRegisteredTime);
+    out[10] = chihuahuaRegisterError;
+    out[11] = chihuahuaMainUp ? 1 : 0;
+    out[12] = since(chihuahuaMainDataTime);
+    out[13] = chihuahuaStay ? 1 : 0;
+    out[14] = networkPaused ? 1 : 0;
+    out[15] = lastPauseTime != 0 ? 1 : 0;
 }
 
 void ConnectionsManager::chihuahuaCheckPush(bool reconnect) {
@@ -770,12 +781,19 @@ void ConnectionsManager::chihuahuaCheckPush(bool reconnect) {
             return;
         }
         int64_t now = getCurrentTimeMonotonicMillis();
-        if (reconnect) {
-            if (LOGS_ENABLED) DEBUG_D("chihuahua: account%u starts its push connection again", instanceNum);
-            Connection *connection = datacenter->getPushConnection(false);
-            if (connection != nullptr) {
-                connection->suspendConnection();
-            }
+        // Telegram wants the registration repeated now and then; a connection that never drops
+        // would otherwise never do it.
+        if (registeredForInternalPush && (chihuahuaRegisteredTime == 0 || llabs(now - chihuahuaRegisteredTime) >= CHIHUAHUA_REGISTER_AGAIN)) {
+            registerForInternalPushUpdates();
+        }
+        // Telegram signals on the session that was registered. After an answer too old to be placed,
+        // tgnet goes on with a new session, and pings are answered there while the signals are lost.
+        Connection *connection = datacenter->createPushConnection();
+        bool lostSession = connection->getSessionId() != pushSessionId;
+        if (reconnect || lostSession) {
+            if (LOGS_ENABLED) DEBUG_D("chihuahua: account%u starts its push connection again%s", instanceNum, lostSession ? ", on the registered session" : "");
+            connection->suspendConnection();
+            connection->setSessionId(pushSessionId);
             sendingPushPing = false;
             lastPushPingTime = now;
             sendPing(datacenter, true);
@@ -787,19 +805,68 @@ void ConnectionsManager::chihuahuaCheckPush(bool reconnect) {
     });
 }
 
+void ConnectionsManager::chihuahuaFetch(bool reconnect) {
+    scheduleTask([&, reconnect] {
+        if (currentUserId == 0) {
+            return;
+        }
+        Datacenter *datacenter = getDatacenterWithId(currentDatacenterId);
+        if (datacenter == nullptr) {
+            return;
+        }
+        int64_t now = getCurrentTimeMonotonicMillis();
+        if (lastPauseTime != 0) {
+            lastPauseTime = now;        // in the background: awake for the next ten seconds
+        }
+        if (LOGS_ENABLED) DEBUG_D("chihuahua: account%u fetches%s", instanceNum, reconnect ? " on a new main connection" : "");
+        if (reconnect) {
+            Connection *connection = datacenter->getGenericConnection(false, 1);
+            if (connection != nullptr) {
+                connection->suspendConnection();
+            }
+            sendingPing = false;
+        }
+        lastPingTime = now;
+        sendPing(datacenter, false);    // connects first if need be; the ping then follows by itself
+    });
+}
+
+void ConnectionsManager::chihuahuaStayConnected(bool value) {
+    scheduleTask([&, value] {
+        if (chihuahuaStay == value) {
+            return;
+        }
+        if (LOGS_ENABLED) DEBUG_D("chihuahua: account%u main connection %s in the background", instanceNum, value ? "stays open" : "closes again");
+        chihuahuaStay = value;
+        Datacenter *datacenter = getDatacenterWithId(currentDatacenterId);
+        if (value && currentUserId != 0 && datacenter != nullptr) {
+            lastPingTime = getCurrentTimeMonotonicMillis();
+            sendPing(datacenter, false);
+        }
+    });
+}
+
+void ConnectionsManager::chihuahuaRegisterAgain() {
+    scheduleTask([&] {
+        registerForInternalPushUpdates();
+    });
+}
+
 """
 
 CHIHUAHUA_PUSH_JNI = """
+#define CHIHUAHUA_STATUS_VALUES 16
+
 jlongArray chihuahuaJniPushStatus(JNIEnv *env, jclass c, jint instanceNum) {
-    int64_t values[8];
+    int64_t values[CHIHUAHUA_STATUS_VALUES];
     ConnectionsManager::getInstance(instanceNum).chihuahuaPushStatus(values);
-    jlong out[8];
-    for (int i = 0; i < 8; i++) {
+    jlong out[CHIHUAHUA_STATUS_VALUES];
+    for (int i = 0; i < CHIHUAHUA_STATUS_VALUES; i++) {
         out[i] = (jlong) values[i];
     }
-    jlongArray result = env->NewLongArray(8);
+    jlongArray result = env->NewLongArray(CHIHUAHUA_STATUS_VALUES);
     if (result != nullptr) {
-        env->SetLongArrayRegion(result, 0, 8, out);
+        env->SetLongArrayRegion(result, 0, CHIHUAHUA_STATUS_VALUES, out);
     }
     return result;
 }
@@ -808,10 +875,25 @@ void chihuahuaJniCheckPush(JNIEnv *env, jclass c, jint instanceNum, jboolean rec
     ConnectionsManager::getInstance(instanceNum).chihuahuaCheckPush(reconnect);
 }
 
+void chihuahuaJniFetch(JNIEnv *env, jclass c, jint instanceNum, jboolean reconnect) {
+    ConnectionsManager::getInstance(instanceNum).chihuahuaFetch(reconnect);
+}
+
+void chihuahuaJniStayConnected(JNIEnv *env, jclass c, jint instanceNum, jboolean value) {
+    ConnectionsManager::getInstance(instanceNum).chihuahuaStayConnected(value);
+}
+
+void chihuahuaJniRegisterAgain(JNIEnv *env, jclass c, jint instanceNum) {
+    ConnectionsManager::getInstance(instanceNum).chihuahuaRegisterAgain();
+}
+
 static const char *ChihuahuaKeepAliveClassPathName = "org/telegram/messenger/ChihuahuaKeepAlive";
 static JNINativeMethod ChihuahuaKeepAliveMethods[] = {
         {"native_pushStatus", "(I)[J", (void *) chihuahuaJniPushStatus},
         {"native_checkPush", "(IZ)V", (void *) chihuahuaJniCheckPush},
+        {"native_fetch", "(IZ)V", (void *) chihuahuaJniFetch},
+        {"native_stayConnected", "(IZ)V", (void *) chihuahuaJniStayConnected},
+        {"native_registerAgain", "(I)V", (void *) chihuahuaJniRegisterAgain},
 };
 """
 
@@ -835,8 +917,17 @@ def patch_reliable_notifications():
         restarts connections when the network changes, keeps the phone awake 20 s when news comes,
         and keeps the keep-alive service's notification true ("Connected — notifications are
         working" / "Not connected to Telegram — reconnecting");
-      * the service starts again after an update (MY_PACKAGE_REPLACED) as well as after a restart;
-      * Settings → Chihuahua → Notification check shows every link of the chain."""
+      * that check also fetches: it opens each notifying account's main connection and asks Telegram
+        what is new, so a signal that never comes costs minutes and not the message. A message found
+        that way although the connection for signals was up has the account registered again and its
+        main connection held open in the background for a while (chihuahuaStay);
+      * the connection for signals is started as soon as the daily key has changed, moved back to the
+        session that was registered if tgnet left it, and registered again every 12 hours;
+      * the service starts again after an update (MY_PACKAGE_REPLACED) as well as after a restart,
+        and every account asks for its own setting then (ConnectionsManager.isPushConnectionEnabled);
+      * Settings → Chihuahua → Notification check shows every link of the chain, and opening the app
+        says so when a switch on the phone or in the app keeps notifications from showing
+        (ChihuahuaNotifyBlockers, ChihuahuaNotifyPrompt)."""
     if not NOTIFICATIONS:
         print("  --  reliable notifications: not in this app (notifications are off)")
         return
@@ -845,14 +936,23 @@ def patch_reliable_notifications():
         ("    void setPushConnectionEnabled(bool value);\n",
          "    void setPushConnectionEnabled(bool value);\n"
          "    void chihuahuaPushStatus(int64_t *out);\n"
-         "    void chihuahuaCheckPush(bool reconnect);\n", 1),
+         "    void chihuahuaCheckPush(bool reconnect);\n"
+         "    void chihuahuaFetch(bool reconnect);\n"
+         "    void chihuahuaStayConnected(bool value);\n"
+         "    void chihuahuaRegisterAgain();\n", 1),
         ("    bool sendingPushPing = false;\n",
          "    bool sendingPushPing = false;\n"
          "    bool chihuahuaPushUp = false;\n"
          "    int64_t chihuahuaPushUpTime = 0;\n"
          "    int64_t chihuahuaPushPongTime = 0;\n"
          "    int64_t chihuahuaPushNewsTime = 0;\n"
-         "    int32_t chihuahuaPushDrops = 0;\n", 1),
+         "    int32_t chihuahuaPushDrops = 0;\n"
+         "    int64_t chihuahuaRegisteredTime = 0;\n"
+         "    int32_t chihuahuaRegisterError = 0;\n"
+         "    bool chihuahuaMainUp = false;\n"
+         "    int64_t chihuahuaMainDataTime = 0;\n"
+         "    int32_t chihuahuaMainPingId = 0;\n"
+         "    bool chihuahuaStay = false;\n", 1),
     ])
     closed = ('        if (LOGS_ENABLED) DEBUG_D("connection(%p) push connection closed", connection);\n'
               "        sendingPushPing = false;\n"
@@ -867,6 +967,28 @@ def patch_reliable_notifications():
             "        if (connection->connectionType == ConnectionTypePush) {\n")
     stale = ("        if ((sendingPushPing && llabs(now - lastPushPingTime) >= 30000) || "
              "llabs(now - lastPushPingTime) >= nextPingTimeOffset + 10000) {\n")
+    main_closed = ("    if (connection->getConnectionType() == ConnectionTypeGeneric) {\n"
+                   "        if (datacenter->getDatacenterId() == currentDatacenterId) {\n"
+                   "            sendingPing = false;\n")
+    main_connected = ("            if (connectionType == ConnectionTypeGeneric && datacenter->getDatacenterId() == currentDatacenterId) {\n"
+                      "                sendingPing = false;\n")
+    decrypted = ("        data->position(mark + 24);\n"
+                 "\n"
+                 "        int64_t messageServerSalt = data->readInt64(&error);\n")
+    paused = ("void ConnectionsManager::pauseNetwork() {\n"
+              "    if (lastPauseTime != 0) {\n"
+              "        return;\n"
+              "    }\n"
+              "    lastMonotonicPauseTime = lastPauseTime = getCurrentTimeMonotonicMillis();\n"
+              "    lastSystemPauseTime = getCurrentTime();\n"
+              "    saveConfig();\n"
+              "}\n")
+    new_key = ("        clearRequestsForDatacenter(datacenter, type);\n"
+               "    }\n"
+               "    processRequestQueue(AllConnectionTypes, datacenterId);\n")
+    registered = ("        if (error == nullptr) {\n"
+                  "            registeredForInternalPush = true;\n"
+                  "            if (LOGS_ENABLED) DEBUG_D(\"registered for internal push\");\n")
     edit(tg + "ConnectionsManager.cpp", [
         (closed, closed +
          "        if (chihuahuaPushUp) {\n"
@@ -883,10 +1005,60 @@ def patch_reliable_notifications():
         (pong, pong + "            chihuahuaPushPongTime = getCurrentTimeMonotonicMillis();\n", 1),
         (news, news + "            chihuahuaPushNewsTime = getCurrentTimeMonotonicMillis();\n", 1),
         ("        request->disconnect_delay = 60 * 7;\n", "        request->disconnect_delay = 60 * 15;\n", 1),
+        # The main connection: whether it is up, when Telegram last said anything on it, and staying
+        # connected in the background (chihuahuaStay) with a check-in every 3 minutes, not every 19 s.
+        (main_closed, main_closed + "            chihuahuaMainUp = false;\n", 1),
+        (main_connected, main_connected + "                chihuahuaMainUp = true;\n", 1),
+        (decrypted, "        data->position(mark + 24);\n"
+                    "        if (connection->getConnectionType() == ConnectionTypeGeneric && datacenter->getDatacenterId() == currentDatacenterId) {\n"
+                    "            chihuahuaMainDataTime = getCurrentTimeMonotonicMillis();\n"
+                    "        }\n"
+                    "\n"
+                    "        int64_t messageServerSalt = data->readInt64(&error);\n", 1),
+        ("            } else if (response->ping_id == lastPingId) {\n",
+         "            } else if (response->ping_id == lastPingId || response->ping_id == chihuahuaMainPingId) {\n", 1),
+        ("        request->disconnect_delay = testBackend ? 10 : 35;\n",
+         "        request->disconnect_delay = chihuahuaStay && lastPauseTime != 0 ? 60 * 15 : (testBackend ? 10 : 35);\n"
+         "        chihuahuaMainPingId = lastPingId;\n", 1),
+        ("            if (llabs(now - lastPingTime) >= (testBackend ? 2000 : 19000)) {\n",
+         "            bool chihuahuaBackground = chihuahuaStay && lastPauseTime != 0 && llabs(now - lastPauseTime) >= nextSleepTimeout;\n"
+         "            if (llabs(now - lastPingTime) >= (chihuahuaBackground ? 60000 * 3 : (testBackend ? 2000 : 19000))) {\n", 1),
+        ("    if (lastPauseTime != 0 && llabs(now - lastPauseTime) >= nextSleepTimeout) {\n",
+         "    if (!chihuahuaStay && lastPauseTime != 0 && llabs(now - lastPauseTime) >= nextSleepTimeout) {\n", 1),
+        ("    if (!networkPaused) {\n        return 1000;\n    }\n",
+         "    if (!networkPaused) {\n        return chihuahuaStay && lastPauseTime != 0 ? 5000 : 1000;\n    }\n", 1),
+        (paused, paused[:-2] +
+         "    if (chihuahuaStay) {\n"
+         "        chihuahuaFetch(false);  // tells Telegram to expect the next check-in in minutes, not seconds\n"
+         "    }\n"
+         "}\n", 1),
+        # A new key for the day also means a new main session, which Telegram must hear from before
+        # it sends anything there; and the push connection has been waiting for the key, and would
+        # otherwise only be tried again at its next check-in, up to 3 minutes later.
+        (new_key, new_key +
+         "    if (type == HandshakeTypeTemp && datacenterId == currentDatacenterId && pushConnectionEnabled && currentUserId != 0) {\n"
+         "        lastPingTime = getCurrentTimeMonotonicMillis();\n"
+         "        sendPing(datacenter, false);\n"
+         "        datacenter->createPushConnection()->setSessionId(pushSessionId);\n"
+         "        lastPushPingTime = getCurrentTimeMonotonicMillis();\n"
+         "        sendPing(datacenter, true);\n"
+         "    }\n", 1),
+        # When Telegram confirmed that it will signal news on the push connection, or why not.
+        (registered,
+         "        chihuahuaRegisterError = error != nullptr ? (error->code != 0 ? error->code : -1) : (dynamic_cast<TL_boolFalse *>(response) != nullptr ? -2 : 0);\n"
+         "        if (chihuahuaRegisterError == 0) {\n"
+         "            registeredForInternalPush = true;\n"
+         "            chihuahuaRegisteredTime = getCurrentTimeMonotonicMillis();\n"
+         "            if (LOGS_ENABLED) DEBUG_D(\"registered for internal push\");\n", 1),
         (stale, stale.replace("nextPingTimeOffset + 10000", "60000 * 14"), 1),
         ("void ConnectionsManager::setPushConnectionEnabled(bool value) {\n",
          CHIHUAHUA_PUSH_FUNCS + "void ConnectionsManager::setPushConnectionEnabled(bool value) {\n", 1),
     ])
+    shown = ("            if (notifyOverride == -1) {\n"
+             "                value = isGlobalNotificationsEnabled(dialog_id, isChannel, lastMessageObject.isReactionPush, lastMessageObject.isReactionPush);\n"
+             "            } else {\n"
+             "                value = notifyOverride != 2;\n"
+             "            }\n")
     set_push = ("void setPushConnectionEnabled(JNIEnv *env, jclass c, jint instanceNum, jboolean value) {\n"
                 "    ConnectionsManager::getInstance(instanceNum).setPushConnectionEnabled(value);\n"
                 "}\n")
@@ -916,8 +1088,14 @@ def patch_reliable_notifications():
          "        org.telegram.messenger.ChihuahuaKeepAlive.onNews(currentAccount);\n"
          "        KeepAliveJob.startJob();\n"
          "    }\n", 1),
+        ("            if (message instanceof TLRPC.Updates) {\n",
+         "            if (message instanceof TLRPC.Updates) {\n"
+         "                org.telegram.messenger.ChihuahuaKeepAlive.onUpdates(currentAccount);\n", 1),
     ])
     edit("TMessagesProj/src/main/java/org/telegram/messenger/NotificationsController.java", [
+        # Whether this message was signalled, or only found by a check (then signals are broken).
+        (shown, shown +
+         "            ChihuahuaKeepAlive.onNotify(currentAccount, lastMessageObject.messageOwner.date, notifyAboutLast && value);\n", 1),
         ("                    notificationManager.notify(id, notification.build());\n",
          "                    notificationManager.notify(id, notification.build());\n"
          "                    ChihuahuaKeepAlive.notePosted(currentAccount);\n", 1),
@@ -941,6 +1119,12 @@ def patch_reliable_notifications():
          "            }\n"
          "        } else {\n"
          "            applicationContext.stopService(new Intent(applicationContext, NotificationsService.class));\n", 1),
+        # Telegram keeps this switch with the first account, and forgets it when that one logs out.
+        ("            enabled = MessagesController.getMainSettings(UserConfig.selectedAccount).getBoolean(\"keepAliveService\", false);\n"
+         "        }\n",
+         "            enabled = MessagesController.getMainSettings(UserConfig.selectedAccount).getBoolean(\"keepAliveService\", false);\n"
+         "        }\n"
+         "        enabled = true; // Chihuahua: this app notifies, so it stays connected\n", 1),
     ])
     edit("TMessagesProj/src/main/AndroidManifest.xml", [
         ('    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n',
@@ -959,7 +1143,15 @@ def patch_reliable_notifications():
          '\n'
          '        <receiver android:name=".ChihuahuaWakeReceiver" android:exported="false" />\n', 1),
     ])
-    print("  ok  reliable notifications: 3-minute wake-up, truthful status line, notification check page")
+    # Telegram's own "Keep-Alive Service" and "Background Connection" switches: here they would end
+    # all notifications as soon as the app is left, and come back on when it is opened again.
+    edit("TMessagesProj/src/main/java/org/telegram/ui/NotificationsSettingsActivity.java", [
+        ("        notificationsServiceRow = rowCount++;\n"
+         "        notificationsServiceConnectionRow = rowCount++;\n",
+         "        notificationsServiceRow = -1; // Chihuahua: always on, see Settings > Chihuahua > Notification check\n"
+         "        notificationsServiceConnectionRow = -1;\n", 1),
+    ])
+    print("  ok  reliable notifications: 3-minute wake-up that fetches, truthful status line, notification check page")
 
 
 def patch_quick_ban():
@@ -1083,7 +1275,8 @@ def patch_settings_and_toggles():
                       ("ChihuahuaKeepAlive.java", "messenger"), ("ChihuahuaWakeReceiver.java", "messenger"),
                       ("ChihuahuaBackground.java", "messenger"), ("ChihuahuaCleaner.java", "messenger"),
                       ("ChihuahuaCleanJob.java", "messenger"), ("ChihuahuaUpdatedReceiver.java", "messenger"),
-                      ("ChihuahuaNotifyCheckActivity.java", "ui")):
+                      ("ChihuahuaNotifyCheckActivity.java", "ui"), ("ChihuahuaNotifyBlockers.java", "messenger"),
+                      ("ChihuahuaNotifyPrompt.java", "ui")):
         p = HERE / "patches" / name
         if not p.exists():
             fail(f"missing {p}")
@@ -2432,11 +2625,21 @@ def patch_no_cache():
          "        }\n", 1),
     ])
     edit(java + "tgnet/ConnectionsManager.java", [
-        ("    public boolean isPushConnectionEnabled() {\n",
+        ("    public boolean isPushConnectionEnabled() {\n"
+         "        SharedPreferences preferences = MessagesController.getGlobalNotificationsSettings();\n"
+         "        if (preferences.contains(\"pushConnection\")) {\n"
+         "            return preferences.getBoolean(\"pushConnection\", true);\n"
+         "        } else {\n"
+         "            return MessagesController.getMainSettings(UserConfig.selectedAccount).getBoolean(\"backgroundConnection\", false);\n"
+         "        }\n"
+         "    }\n",
          "    public boolean isPushConnectionEnabled() {\n"
-         "        if (!org.telegram.messenger.ChihuahuaConfig.NOTIFICATIONS) {\n"
-         "            return org.telegram.messenger.ChihuahuaBackground.wantsConnection();\n"
-         "        }\n", 1),
+         "        // Chihuahua: per account. Telegram answers with the first account's setting for all of them.\n"
+         "        if (org.telegram.messenger.ChihuahuaConfig.NOTIFICATIONS) {\n"
+         "            return org.telegram.messenger.ChihuahuaConfig.startsConnected(currentAccount);\n"
+         "        }\n"
+         "        return org.telegram.messenger.ChihuahuaBackground.wantsConnection();\n"
+         "    }\n", 1),
     ])
     edit(java + "messenger/SendMessagesHelper.java", [
         ("    protected void putToSendingMessages(TLRPC.Message message, boolean scheduled) {\n",

@@ -34,6 +34,7 @@ public class ChihuahuaOnboarding {
     public static void checkPrompts(Activity activity) {
         checkTwoStepPrompt(activity, UserConfig.selectedAccount);
         checkChannelPrompt(activity, UserConfig.selectedAccount);
+        ChihuahuaNotifyPrompt.check(activity);
     }
 
     /**

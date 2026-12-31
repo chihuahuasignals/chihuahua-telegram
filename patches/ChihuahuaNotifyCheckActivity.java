@@ -13,6 +13,7 @@ import android.widget.FrameLayout;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChihuahuaKeepAlive;
+import org.telegram.messenger.ChihuahuaNotifyBlockers;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.ActionBar;
 import org.telegram.ui.ActionBar.BackDrawable;
@@ -28,7 +29,8 @@ import java.util.ArrayList;
 
 /**
  * Settings → Chihuahua → Notification check: every link between Telegram and the notification
- * shade, refreshed every two seconds while the page is open. When a notification is late, a
+ * shade, refreshed every two seconds while the page is open, and first of all the switches that
+ * keep notifications from showing (tap one to put it right). When a notification is late, a
  * screenshot of this page says which link broke.
  */
 public class ChihuahuaNotifyCheckActivity extends BaseFragment {
@@ -45,10 +47,12 @@ public class ChihuahuaNotifyCheckActivity extends BaseFragment {
     private static final int ID_NETWORK = 10;
     private static final int ID_TEST = 11;
     private static final int ID_CHECK = 12;
+    private static final int ID_BLOCKER_BASE = 50;
     private static final int ID_ACCOUNT_BASE = 100;
 
     private UniversalRecyclerView listView;
     private boolean askedPermission;
+    private ArrayList<ChihuahuaNotifyBlockers.Blocker> blockers = new ArrayList<>();
 
     private final Runnable tick = new Runnable() {
         @Override
@@ -116,6 +120,11 @@ public class ChihuahuaNotifyCheckActivity extends BaseFragment {
             lineItem.red();
         }
         items.add(lineItem);
+        blockers = ChihuahuaNotifyBlockers.find(ctx);
+        for (int i = 0; i < blockers.size(); i++) {
+            items.add(UItem.asButton(ID_BLOCKER_BASE + i, blockers.get(i).text).red());
+        }
+        items.add(UItem.asShadow(blockers.isEmpty() ? "Nothing on this phone or in this app blocks them." : "Tap a red line to put it right."));
 
         items.add(UItem.asHeader("This phone"));
         final boolean running = ChihuahuaKeepAlive.serviceRunning && ChihuahuaKeepAlive.foreground;
@@ -154,6 +163,10 @@ public class ChihuahuaNotifyCheckActivity extends BaseFragment {
             items.add(exactItem);
         }
 
+        if (ChihuahuaNotifyBlockers.doNotDisturb(ctx)) {
+            items.add(UItem.asButton(ID_TYPE, "Do Not Disturb", "on: no sound"));
+        }
+
         final long lastWake = ChihuahuaKeepAlive.lastWakeAt;
         items.add(UItem.asButton(ID_WAKE, "Last 3-minute check",
                 lastWake == 0 ? "not yet" : ChihuahuaKeepAlive.clock(lastWake) + " · " + ChihuahuaKeepAlive.wakeCount + " so far"));
@@ -186,11 +199,21 @@ public class ChihuahuaNotifyCheckActivity extends BaseFragment {
                 details.append("\n\n");
             }
             details.append(name).append(": ").append(ChihuahuaKeepAlive.accountLine(s));
-            if (s.known && s.sinceNewsMs >= 0) {
-                details.append("\nLast news from Telegram ").append(ChihuahuaKeepAlive.clockAgo(s.sinceNewsMs));
+            final long fetched = ChihuahuaKeepAlive.lastFetchedAt(a);
+            details.append("\nMessages last fetched ").append(fetched == 0 ? "not yet" : ChihuahuaKeepAlive.clock(fetched));
+            if (s.known) {
+                details.append("\nSignal for new messages ").append(s.registered ? "confirmed by Telegram"
+                        + (s.sinceRegisteredMs >= 0 ? " " + ChihuahuaKeepAlive.clockAgo(s.sinceRegisteredMs) : "")
+                        : "NOT confirmed" + (s.registerError != 0 ? " (error " + s.registerError + ")" : ""));
+                details.append(s.sinceNewsMs >= 0 ? ", last one " + ChihuahuaKeepAlive.clockAgo(s.sinceNewsMs) : ", none yet");
             }
             final long posted = ChihuahuaKeepAlive.lastPostedAt(a);
             details.append("\nLast notification shown ").append(posted == 0 ? "not since the app started" : ChihuahuaKeepAlive.clock(posted));
+            details.append("\n").append(ChihuahuaNotifyBlockers.chatKinds(a));
+            final long stay = ChihuahuaKeepAlive.stayUntil(a);
+            if (stay != 0) {
+                details.append("\nA message came without its signal, so this account stays fully connected until ").append(ChihuahuaKeepAlive.clockWithDay(stay));
+            }
             if (s.known) {
                 details.append("\nReconnected ").append(s.drops).append(s.drops == 1 ? " time" : " times");
                 final long since = ChihuahuaKeepAlive.serviceSince;
@@ -215,6 +238,21 @@ public class ChihuahuaNotifyCheckActivity extends BaseFragment {
     private void onClick(UItem item, View view, int position, float x, float y) {
         final Context ctx = getContext();
         if (ctx == null) {
+            return;
+        }
+        if (item.id >= ID_BLOCKER_BASE && item.id < ID_ACCOUNT_BASE) {
+            final int index = item.id - ID_BLOCKER_BASE;
+            if (index < blockers.size()) {
+                final ChihuahuaNotifyBlockers.Blocker blocker = blockers.get(index);
+                if (!blocker.onPhone()) {
+                    ChihuahuaNotifyBlockers.fix(blocker);
+                } else if (blocker.kind == ChihuahuaNotifyBlockers.PHONE) {
+                    openNotificationPermission(ctx);
+                } else if (getParentActivity() != null) {
+                    ChihuahuaNotifyBlockers.openPhoneSettings(getParentActivity(), blocker);
+                }
+                listView.adapter.update(true);
+            }
             return;
         }
         if (item.id == ID_LINE || item.id == ID_CHECK || item.id >= ID_ACCOUNT_BASE) {

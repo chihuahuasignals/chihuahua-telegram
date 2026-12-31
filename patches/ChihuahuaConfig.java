@@ -54,7 +54,7 @@ public class ChihuahuaConfig {
     private static boolean accountDefaults = true;
     private static int flagMonths = 3;
 
-    private static SharedPreferences prefs() {
+    static SharedPreferences prefs() {
         return ApplicationLoader.applicationContext.getSharedPreferences("chihuahua", Context.MODE_PRIVATE);
     }
 
@@ -348,7 +348,9 @@ public class ChihuahuaConfig {
     //     silently does nothing;
     //   * "Background Connection" is per account, so with many accounts logged in most of them have
     //     no persistent connection and only deliver when the app is opened.
-    // applyKeepConnected() sets both, for every logged-in account, and is called on every start.
+    // applyKeepConnected() sets both, for every logged-in account, whenever the app is opened. When
+    // it starts without being opened (the phone restarted, an update was installed), each account
+    // asks startsConnected(), and ChihuahuaKeepAlive's first check puts right what is missing.
     // The apps without notifications have nothing to stay connected for: ChihuahuaBackground
     // connects their accounts while the app is open and lets go when it is left.
 
@@ -382,12 +384,27 @@ public class ChihuahuaConfig {
                         .putBoolean("pushService", true)
                         .apply();
                 org.telegram.tgnet.ConnectionsManager.getInstance(a).setPushConnectionEnabled(on);
+                ChihuahuaKeepAlive.applyStay(a, on);
             }
             ApplicationLoader.startPushService();
             ChihuahuaKeepAlive.refreshSoon();
         } catch (Throwable e) {
             FileLog.e(e);
         }
+    }
+
+    /**
+     * Whether an account has its background connection from the moment it is read. Telegram answers
+     * this with the first account's setting for all of them: with that one silent, the account that
+     * does notify had no connection after a restart of the phone or an update, until the app was
+     * opened. Asked while the accounts are still being read, so it only repeats what is stored.
+     */
+    public static boolean startsConnected(int account) {
+        if (!NOTIFICATIONS || ApplicationLoader.applicationContext == null) {
+            return false;
+        }
+        final long userId = UserConfig.getInstance(account).getClientUserId();
+        return userId != 0 && prefs().getBoolean(notifyKey(userId), false);
     }
 
     /** One line for the settings screen: what the app is actually relying on right now. */
@@ -478,6 +495,9 @@ public class ChihuahuaConfig {
     public static void onAccountLoggedIn(int account) {
         load();
         ChihuahuaBackground.onLogin(account);
+        if (NOTIFICATIONS) {
+            applyKeepConnected();       // connects the new account now if it is to notify
+        }
         if (!accountDefaults || ApplicationLoader.applicationContext == null) {
             return;
         }
