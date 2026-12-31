@@ -3,8 +3,7 @@ name: Screens
 # How do the screens look that Chihuahua changes? .github/scripts/screens_test.py opens them in an
 # emulator, checks them and takes pictures, against a stand-in for Telegram's servers
 # (mock_telegram.py) on the same machine: no account anywhere, no contact with Telegram.
-# Uses the app that smoke-test.yml built from the same code; after a change of the app's code run
-# that first. Result: branch screens-status.
+# Uses the app that smoke-test.yml builds from the same code. Result: branch screens-status.
 
 on:
   workflow_dispatch:
@@ -32,9 +31,58 @@ jobs:
       - name: Load config.env
         run: grep -E '^[A-Z0-9_]+=' config.env >> "$GITHUB_ENV"
 
-      # Fails if smoke-test.yml has not built this version of the app yet: start this one again then.
-      - name: Take the app smoke-test.yml built
-        id: apk
+      # smoke-test.yml, started by the same push, builds the app when its code changed; that takes a
+      # quarter of an hour, so look again every five minutes.
+      - name: Take the app smoke-test.yml built (1)
+        id: apk1
+        uses: actions/cache/restore@v4
+        with:
+          path: smoke-apk.enc
+          key: smoke-apk-one-${{ env.TELEGRAM_COMMIT }}-${{ hashFiles('config.env', 'customize.py', 'patches/**', 'icons/**', 'icons2/**') }}
+
+      - name: Not built yet, wait (1)
+        if: steps.apk1.outputs.cache-hit != 'true'
+        run: sleep 300
+
+      - name: Take the app smoke-test.yml built (2)
+        id: apk2
+        if: steps.apk1.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: smoke-apk.enc
+          key: smoke-apk-one-${{ env.TELEGRAM_COMMIT }}-${{ hashFiles('config.env', 'customize.py', 'patches/**', 'icons/**', 'icons2/**') }}
+
+      - name: Not built yet, wait (2)
+        if: steps.apk1.outputs.cache-hit != 'true' && steps.apk2.outputs.cache-hit != 'true'
+        run: sleep 300
+
+      - name: Take the app smoke-test.yml built (3)
+        id: apk3
+        if: steps.apk1.outputs.cache-hit != 'true' && steps.apk2.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: smoke-apk.enc
+          key: smoke-apk-one-${{ env.TELEGRAM_COMMIT }}-${{ hashFiles('config.env', 'customize.py', 'patches/**', 'icons/**', 'icons2/**') }}
+
+      - name: Not built yet, wait (3)
+        if: steps.apk1.outputs.cache-hit != 'true' && steps.apk2.outputs.cache-hit != 'true' && steps.apk3.outputs.cache-hit != 'true'
+        run: sleep 300
+
+      - name: Take the app smoke-test.yml built (4)
+        id: apk4
+        if: steps.apk1.outputs.cache-hit != 'true' && steps.apk2.outputs.cache-hit != 'true' && steps.apk3.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: smoke-apk.enc
+          key: smoke-apk-one-${{ env.TELEGRAM_COMMIT }}-${{ hashFiles('config.env', 'customize.py', 'patches/**', 'icons/**', 'icons2/**') }}
+
+      - name: Not built yet, wait (4)
+        if: steps.apk1.outputs.cache-hit != 'true' && steps.apk2.outputs.cache-hit != 'true' && steps.apk3.outputs.cache-hit != 'true' && steps.apk4.outputs.cache-hit != 'true'
+        run: sleep 300
+
+      - name: Take the app smoke-test.yml built (5)
+        id: apk5
+        if: steps.apk1.outputs.cache-hit != 'true' && steps.apk2.outputs.cache-hit != 'true' && steps.apk3.outputs.cache-hit != 'true' && steps.apk4.outputs.cache-hit != 'true'
         uses: actions/cache/restore@v4
         with:
           path: smoke-apk.enc
@@ -88,7 +136,6 @@ jobs:
             echo "run=${{ github.run_number }}"
             echo "run_url=${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo "commit=${{ github.sha }}"
-            echo "apk=${{ steps.apk.outputs.cache-hit }}"
           } > JOB
           git add -A
           git -c user.name=build-bot -c user.email=build-bot@users.noreply.github.com commit -q -m "screens ${{ github.run_number }}: ${{ job.status }}"
