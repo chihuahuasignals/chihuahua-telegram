@@ -1,0 +1,52 @@
+06:34:33 INFO com.chihuahua.messenger: Android 16, the new code, the account that notifies is in slot 1
+06:35:38 PASS both accounts are logged in, and registered for signals: 3 registrations; on the screen: Welcome to Telegram | Start messaging by tapping the pencil button in the bottom right corner. | Chihuahua 1 | More options | Search Chats | New Message | Post Story | Chats | Setup | Settings | Profi
+06:35:38 PASS the connection service runs: foreground
+06:35:40 PASS nothing blocked: the app says nothing on opening
+06:35:40 PASS no crash or freeze at the start: process ended: USER REQUESTED
+06:35:47 PASS Just left: 5 s after leaving the app: shown after 1.1 s (sent down the open main connection)
+06:35:48 PASS Second message: right after the first: shown after 1.2 s (sent down the open main connection)
+06:37:30 PASS Left long ago: 2 minutes after leaving: shown after 2.1 s (signalled)
+06:38:20 INFO 2-check-page: the page says: Go back | Notification check | Right now | Connected — notifications are working | Connected — notifications are working | Nothing on this phone or in this app blocks them. | Nothing on this phone or in this app blocks them. | This phone | Background service: running | running | Background service | Service type Android read: specialUse | specialUse | Service type Android read | Notifications allowed: yes | yes | Notifications allowed | Line in the notification bar: shown | shown | Line in the notification bar | Battery unrestricted: yes | yes | Battery unrestricted | Exact wake-ups allowed: yes | yes | Exact wake-ups allowed | Last 3-minute check: not yet | not yet | Last 3-minute check | Next check: 06:40 | 06:40 | Next check | Network: Wi-Fi · changed 06:35 | Wi-Fi · changed 06:35 | Network | Accounts that notify | Receiver: connected | connected | Receiver | Receiver: connected since 06:37 · last answer 06:37 Messages last fetched 06:37 Signal for new messages confirmed by Telegram 06:35, last one 06:37 Last notification shown 06:37 Private chats on · Groups on · Channels on Reconnected 2 times since 06:35  1 account has notifications off and is not kept connected in the background. | Receiver: connected since 06:37 · last answer 06:37 Messages last fetched 06:37 Signal for new messages confirmed by Telegram 06:35, last one 06:37 Last notification shown 06:37 Private chats on · Groups on · Channels on Reconnected 2 times since 06:35  1 account has notifications off and is not kept connected in the background. | Web tabs  | Test | Send a test notification | Send a test notification | Check the connection now | Check the connection now
+06:38:23 PASS the check page: nothing blocked, signals confirmed
+06:38:43 INFO the phone goes to sleep: Now forced in to deep idle mode
+06:39:45 PASS Phone asleep: one minute into deep sleep: shown after 2.1 s (signalled)
+06:46:25 INFO still asleep: state IDLE
+06:46:27 PASS Phone asleep long: 8 minutes into deep sleep: shown after 2.0 s (signalled)
+06:47:16 PASS Network back: the message sent in between: shown 4.1 s after switching it on again
+06:47:38 PASS Network back a while: signalled as before: shown after 2.1 s (signalled)
+06:49:33 PASS No signal 1: found by the 3-minute check: shown after 84.4 s (not signalled)
+06:51:25 PASS No signal 2: found by the 3-minute check: shown after 82.4 s (not signalled)
+06:52:33 PASS No signal 3: found by the 3-minute check: shown after 37.6 s (not signalled)
+06:55:25 PASS No signal 4: found by the 3-minute check: shown after 142.4 s (not signalled)
+06:58:33 PASS No signal 5: found by the 3-minute check: shown after 157.5 s (not signalled)
+06:58:33 PASS the app noticed that signals are missing and stays connected: for 12.0 hours
+06:58:54 PASS No signal, noticed: straight down the main connection: shown after 1.0 s (sent down the open main connection)
+07:02:15 PASS No signal, later: still at once: shown after 1.0 s (sent down the open main connection)
+07:03:35 PASS Killed: 30 s after Android ended the app: shown after 2.1 s (signalled)
+07:03:36 PASS update installed: Serving...
+Performing Incremental Install
+Success
+Install command complete in 802 ms
+07:04:08 PASS Updated: 30 s after an update, app not opened: shown after 2.1 s (signalled)
+07:05:09 PASS Updated a while ago: app still not opened: shown after 1.0 s (signalled)
+07:05:42 INFO firewall up again: 2 s after the restart, before the phone was ready
+07:05:54 PASS phone restarted: the connection service runs again: after 11 s
+07:06:26 PASS Restarted: phone restarted, app not opened: shown after 2.1 s (signalled)
+07:07:28 PASS Restarted a while ago: app still not opened: shown after 2.1 s (signalled)
+07:07:29 PASS no crash or freeze so far: process ended: PACKAGE UPDATED, SIGNALED, USER REQUESTED
+07:07:49 PASS 5-private-chats-off: the app says so on opening: Notifications are blocked | Private chats are switched off for Receiver.
+07:07:57 PASS Fix it switches private chats on: EnableAll2 = 0
+07:08:06 PASS Private chats on again: shown: shown after 1.0 s (sent down the open main connection)
+07:08:17 PASS 6-no-account: the app says so on opening: Notifications are blocked | Notifications are switched off for every account in this app.
+07:08:35 PASS Not now: it does not ask again the same day
+07:08:52 PASS 7-phone-switch-off: the app says so on opening: Notifications are blocked | This phone has notifications switched off for Chihuahua 1.
+07:09:01 PASS Fix it opens the phone's settings for it: topResumedActivity=ActivityRecord{138718377 u0 com.android.settings/.Settings$AppNotificationSettingsActivity t14}
+07:09:09 PASS switched on there: nothing left to say
+07:09:19 PASS Phone's switch on again: shown: shown after 2.2 s (signalled)
+07:09:19 PASS no crash or freeze with notifications switched off: process ended: USER REQUESTED, USER REQUESTED, USER REQUESTED
+07:10:08 INFO 8-check-page-end: the page says: Go back | Chihuahua | New accounts in groups | Flag new accounts on their messages | Flag new accounts on their messages | Show age for everyone, not just new | Show age for everyone, not just new | Count as new when younger than: | Count as new when younger than: | 1 month | 3 months | 6 months | 1 year | In group chats the sender's estimated account age appears next to their name, where Telegram shows the admin label. Accounts under the threshold are red. Handy for spotting throwaway accounts posting promos — the estimate comes from the user ID, so it works even when the profile is empty. | In group chats the sender's estimated account age appears next to their name, where Telegram shows the admin label. Accounts under the threshold are red. Handy for spotting throwaway accounts posting promos — the estimate comes from the user ID, so it works even when the profile is empty. | New accounts | Apply defaults on login | Apply defaults on login | Each account that logs in from now on is set once to sessions 1 year, account 24 months and birthday visible to everybody — against Telegram's 6 months, 18 months and contacts only. All of these are on that account's Setup tab; change one by hand and it stays changed, because the app only ever sets an account once. Otherwise, accounts already logged in are untouched until you press the button. | Each account that logs in from now on is set once to sessions 1 year, account 24 months and birthday visible to everybody — against Telegram's 6 months, 18 months and contacts only. All of these are on that account's Setup tab; change one by hand and it stays changed, because the app only ever sets an account once. Otherwise, accounts already logged in are untouched until you press the button. | Notifications | Notification check: Working | Notification check | Web tabs  | Working | This app gets no Google push, so it keeps its own conn
+07:10:11 INFO calls the stand-in did not know: 0xb81b93d4 21x, 0x56655768 16x, 0xc4a353ee 16x, 0xc0977421 14x, 0xeeb0d625 12x, 0x6a3f8d65 12x, 0x800fd57d 8x, 0xd5a5d3a1 7x, 0xe470bcfd 7x, 0x4d392343 6x, 0xeb2b4cf6 6x, 0xdaeda864 6x, 0x16fcc2cb 6x, 0xb60f5918 6x, 0x18dea0ac 6x
+07:10:11 INFO contact with the real Telegram: none: the phone's firewall refused 1522 packets
+07:10:11 INFO seconds until shown: Just left: 1.1; Second message: 1.2; Left long ago: 2.1; Phone asleep: 2.1; Phone asleep long: 2.0; While offline: 4.1; Network back a while: 2.1; No signal 1: 84.4; No signal 2: 82.4; No signal 3: 37.6; No signal 4: 142.4; No signal 5: 157.5; No signal, noticed: 1.0; No signal, later: 1.0; Killed: 2.1; Updated: 2.1; Updated a while ago: 1.0; Restarted: 2.1; Restarted a while ago: 2.1; Private chats on again: 1.0; Phone's switch on again: 2.2
+07:10:11 INFO result: all checks passed
+07:10:15 INFO errors the app caught itself: 4 kinds, 0 with our own code in them
