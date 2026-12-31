@@ -3,8 +3,7 @@ name: Screens
 # How do the screens look that Chihuahua changes? .github/scripts/screens_test.py opens them in an
 # emulator, checks them and takes pictures, against a stand-in for Telegram's servers
 # (mock_telegram.py) on the same machine: no account anywhere, no contact with Telegram.
-# Uses the app that smoke-test.yml builds from the same code (branch screens-now), and an earlier
-# one to compare with (BEFORE below, branch screens-before).
+# Uses the app that smoke-test.yml builds from the same code. Results: branches screens-<part>.
 
 on:
   workflow_dispatch:
@@ -20,29 +19,18 @@ permissions:
 concurrency:
   group: smoke-screens-${{ github.sha }}
 
-env:
-  BEFORE: 3ba3783882d186ced81a268d077016112e6aa6c8
-
 jobs:
   screens:
-    name: The app ${{ matrix.app }}, on Android 16
+    name: ${{ matrix.part }}, on Android 16
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        app: [now, before]
+        part: [many, others, keyboard, scroll]
     steps:
       - name: Check out this repository
         uses: actions/checkout@v4
-
-      - name: Go back to the earlier app, with today's tests
-        if: matrix.app == 'before'
-        run: |
-          git fetch -q --depth 1 origin "$BEFORE"
-          git checkout -q FETCH_HEAD
-          git fetch -q --depth 1 origin "$GITHUB_SHA"
-          git checkout -q FETCH_HEAD -- .github smoke
 
       - name: Load config.env
         run: grep -E '^[A-Z0-9_]+=' config.env >> "$GITHUB_ENV"
@@ -127,6 +115,8 @@ jobs:
 
       - name: Open the screens
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          PART: ${{ matrix.part }}
         with:
           api-level: 36
           arch: x86_64
@@ -138,14 +128,20 @@ jobs:
           disable-animations: true
           script: timeout 1500 python3 .github/scripts/screens_test.py
 
-      - name: Record result (branch screens-${{ matrix.app }})
+      - name: What became of the emulator
+        if: always()
+        run: |
+          mkdir -p screens-result
+          { free -m; sudo dmesg -T | grep -i -E 'qemu|emulator|oom|killed|segfault|trap' | tail -20; } > screens-result/host.txt 2>&1 || true
+
+      - name: Record result (branch screens-${{ matrix.part }})
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set +e
           mkdir -p status && cd status
-          git init -q && git checkout -q -b screens-${{ matrix.app }}
+          git init -q && git checkout -q -b screens-${{ matrix.part }}
           cp -r ../screens-result/. . 2>/dev/null
           {
             echo "job=${{ job.status }}"
@@ -155,4 +151,4 @@ jobs:
           } > JOB
           git add -A
           git -c user.name=build-bot -c user.email=build-bot@users.noreply.github.com commit -q -m "screens ${{ github.run_number }}: ${{ job.status }}"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" screens-${{ matrix.app }}
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" screens-${{ matrix.part }}

@@ -4,6 +4,9 @@
 Runs inside the emulator step of smoke-screens.yml. Like notify_test.py it needs no Telegram account
 and has no contact with Telegram: mock_telegram.py plays Telegram, with two made-up accounts and
 three made-up bots. For now: the list behind a bot's Menu button.
+
+The emulator's graphics on GitHub's machines die a minute or two after a chat is opened (any chat, in
+Telegram's own screens too), so each PART runs in an emulator of its own and is over by then.
 Results: screens-result/screens-test.txt, with screenshots.
 """
 import os
@@ -18,6 +21,7 @@ from notify_test import adb, c, check, note, open_app, sh, shot, tap            
 from mock_telegram import blob, u32, u64, vector                                        # noqa: E402
 
 OUT = n.OUT = c.OUT = "screens-result"
+PART = os.environ.get("PART", "many")
 ROWS = 7                                        # commands to be seen when the menu opens
 BOTS = {
     6000000001: ("Many commands", [
@@ -121,21 +125,19 @@ def close():
     time.sleep(3)
 
 
-def how_is_the_phone(when):
-    """What it is busy with, in case a screen hangs."""
-    out = sh("cat /proc/loadavg; grep -E 'MemTotal|MemAvailable' /proc/meminfo; top -b -n 1 -m 5 -q -o PID,%CPU,RES,ARGS", timeout=40)
-    note("INFO", f"the phone {when}", " | ".join(re.sub(r"\s+", " ", l).strip() for l in out.splitlines() if l.strip())[:600])
+def alive():
+    return "device" in adb("get-state", timeout=20)
 
 
 def main():
     n.Server = Server
     tg = n.Telegram()
     n.prepare(tg)
-    # Without blur and glass effects: the emulator's graphics die of them after a chat or two.
+    # Without blur and glass effects, and in fewer pixels: less for the emulator to draw.
     n.set_pref("mainconfig", "int", "lite_mode6", 0)
     account = tg.server.accounts[0]
     # A phone 360 dp wide, as his is.
-    sh("wm density 480; settings put secure show_ime_with_hard_keyboard 1")
+    sh("wm size 720x1600; wm density 320; settings put secure show_ime_with_hard_keyboard 1")
     open_app()
     time.sleep(20)
     for uid, (name, _) in BOTS.items():
@@ -143,40 +145,44 @@ def main():
             tg.on_loop(lambda: tg.server.message(account, words, (uid, name)))
             time.sleep(0.5)
     time.sleep(8)
-    shot("1-chats")
-    menu(6000000002, "2-few-commands")
-    close()
-    menu(6000000003, "3-long-lines")
-    close()
-    menu(6000000001, "4-many-commands")
-    how_is_the_phone("with the menu open")
-    tap("Bot menu")                                                     # closes it
-    tap("Bot menu")                                                     # and once more
-    again = rows(BOTS[6000000001][1])
-    note("INFO", "opened a second time", " ".join(f"{t}@{top}-{bottom}" for t, top, bottom in again))
-    close()
-    # with the keyboard open
-    open_chat(6000000001)
-    field = next((x for x in nodes() if x[0] == "Message"), None)
-    if check(field is not None, "there is a field to write in", "" if field else " | ".join(t for t, *_ in nodes() if t)[:400]):
-        sh(f"input tap {(field[1] + field[3]) // 2} {(field[2] + field[4]) // 2}")
-        time.sleep(3)
-        shot("5-keyboard")
+    many = 6000000001
+    if PART == "many":
+        menu(many, "menu")
+        first = rows(BOTS[many][1])
+        tap("Bot menu")                                                 # closes it
+        tap("Bot menu")                                                 # and opens it once more
+        shot("menu-second-time")
+        second = rows(BOTS[many][1])
+        check(first == second and second, "opened a second time it looks the same", " ".join(f"{t}@{top}-{bottom}" for t, top, bottom in second))
+    elif PART == "others":
+        menu(6000000002, "menu-few")
+        close()
+        menu(6000000003, "menu-long-lines")
+    elif PART == "keyboard":
+        open_chat(many)
+        field = next((x for x in nodes() if x[0] == "Message"), None)
+        if check(field is not None, "there is a field to write in", "" if field else " | ".join(t for t, *_ in nodes() if t)[:400]):
+            sh(f"input tap {(field[1] + field[3]) // 2} {(field[2] + field[4]) // 2}")
+            time.sleep(3)
+            shot("keyboard")
+            tap("Bot menu")
+            shot("keyboard-menu")
+            seen = rows(BOTS[many][1])
+            check(len(seen) >= 4, "with the keyboard open the menu opens too", " ".join(f"{t}@{top}-{bottom}" for t, top, bottom in seen))
+    elif PART == "scroll":
+        open_chat(many)
         tap("Bot menu")
+        sh("input swipe 360 1250 360 850 500", timeout=60)
         time.sleep(2)
-        shot("6-keyboard-menu")
-        note("INFO", "with the keyboard open", " ".join(f"{t}@{top}-{bottom}" for t, top, bottom in rows(BOTS[6000000001][1])))
-    close()
-    # the rest of the list
-    open_chat(6000000001)
-    tap("Bot menu")
-    c.save_log("system-log")
-    sh("input swipe 540 1900 540 1300 600", timeout=60)
-    time.sleep(3)
-    how_is_the_phone("after scrolling the menu")
-    shot("7-scrolled")
-    check(any(t == "/help" for t, *_ in rows(BOTS[6000000001][1])), "Many commands: the last one is there after scrolling")
-    c.no_crash("at the end")
+        shot("scrolled")
+        seen = rows(BOTS[many][1])
+        check(any(t == "/help" for t, *_ in seen), "the last command is there after scrolling", " ".join(f"{t}@{top}-{bottom}" for t, top, bottom in seen))
+        sh("input swipe 360 700 360 1300 500", timeout=60)              # and back
+        time.sleep(2)
+        shot("scrolled-back")
+        note("INFO", "scrolled back", " ".join(f"{t}@{top}-{bottom}" for t, top, bottom in rows(BOTS[many][1])))
+    if check(alive(), "the emulator survived"):
+        c.no_crash("at the end")
     note("INFO", "calls the stand-in did not know", ", ".join(f"{k:#x} {v}x" for k, v in sorted(tg.server.unknown.items(), key=lambda x: -x[1])[:15]))
 
 
@@ -190,10 +196,11 @@ if __name__ == "__main__":
         note("FAIL", "the test itself broke off", traceback.format_exc()[-1500:].replace("\n", " / "))
     note("INFO", "result", "all checks passed" if not c.failures else f"{c.failures} failed")
     failed = c.failures
-    try:
-        c.app_log()
-        c.save_log("system-log")
-    except Exception as e:
-        note("INFO", "logs", str(e))
+    if alive():
+        try:
+            c.app_log()
+            c.save_log("system-log")
+        except Exception as e:
+            note("INFO", "logs", str(e))
     os.replace(f"{OUT}/cache-test.txt", f"{OUT}/screens-test.txt")
     sys.exit(1 if failed else 0)
