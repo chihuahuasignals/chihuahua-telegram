@@ -1,0 +1,44 @@
+12-31 19:10:17.161  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@42b972f with token = 177
+12-31 19:10:17.161  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@bf9e13c with token = 178
+12-31 19:10:17.164  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@42b972f got error 400 NOT_IN_THIS_TEST
+12-31 19:10:17.164  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@c6d5ec5 messageId = 0x6b36a89929374c00
+12-31 19:10:17.164  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@bf9e13c got error 400 NOT_IN_THIS_TEST
+12-31 19:10:17.164  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@ecf901a messageId = 0x6b36a89929374c04
+12-31 19:10:17.434  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@a64774b with token = 179
+12-31 19:10:17.434  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@821d528 with token = 180
+12-31 19:10:17.437  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@a64774b got error 400 NOT_IN_THIS_TEST
+12-31 19:10:17.437  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@a4a2241 messageId = 0x6b36a8996f5c2800
+12-31 19:10:17.438  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@821d528 got error 400 NOT_IN_THIS_TEST
+12-31 19:10:17.438  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@74693e6 messageId = 0x6b36a8996f5c2804
+12-31 19:10:17.441  6699  6699 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-31 19:10:17.444  6699  6699 I AndroidRuntime: Using default boot image
+12-31 19:10:17.444  6699  6699 I AndroidRuntime: Leaving lock profiling enabled
+12-31 19:10:17.510  6699  6699 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-31 19:10:18.164  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@115a3a5 with token = 181
+12-31 19:10:18.165  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@4b1237a with token = 182
+12-31 19:10:18.168  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@115a3a5 got error 400 NOT_IN_THIS_TEST
+12-31 19:10:18.168  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@297772b messageId = 0x6b36a89a2a3d7000
+12-31 19:10:18.168  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@4b1237a got error 400 NOT_IN_THIS_TEST
+12-31 19:10:18.168  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@70f0788 messageId = 0x6b36a89a2a3d7004
+12-31 19:10:18.438  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@e1d521 with token = 183
+12-31 19:10:18.438  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@79dfd46 with token = 184
+12-31 19:10:18.441  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@e1d521 got error 400 NOT_IN_THIS_TEST
+12-31 19:10:18.441  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@b945b07 messageId = 0x6b36a89a70625000
+12-31 19:10:18.442  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@79dfd46 got error 400 NOT_IN_THIS_TEST
+12-31 19:10:18.442  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@511434 messageId = 0x6b36a89a70625004
+12-31 19:10:18.528  6699  6699 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@633f5; boundsInParent: Rect(0, 0 - 0, 88); boundsInScreen: Rect(530, 1398 - 530, 1486); packageName: com.chihuahua.messenger; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: false; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-31 19:10:18.529  6699  6699 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@57843; boundsInParent: Rect(0, 0 - 82, 82); boundsInScreen: Rect(121, 63 - 203, 145); packageName: com.chihuahua.messenger; className: android.view.View; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: Profile picture; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_FOCUS - null, AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_CLICK - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-31 19:10:18.531  6699  6699 I AccessibilityNodeInfoDumper: Null child 12/14, parent: android.view.accessibility.AccessibilityNodeInfo@4cf56; boundsInParent: Rect(0, 0 - 720, 1600); boundsInScreen: Rect(0, 0 - 720, 1600); packageName: com.chihuahua.messenger; className: android.widget.FrameLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: true; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-31 19:10:18.537  6699  6699 D AndroidRuntime: Shutting down VM
+12-31 19:10:19.169  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@c2ca7d2 with token = 185
+12-31 19:10:19.169  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@891a0a3 with token = 186
+12-31 19:10:19.171  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@c2ca7d2 got error 400 NOT_IN_THIS_TEST
+12-31 19:10:19.171  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@6053fa0 messageId = 0x6b36a89b2b439800
+12-31 19:10:19.172  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@891a0a3 got error 400 NOT_IN_THIS_TEST
+12-31 19:10:19.172  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@f5f0759 messageId = 0x6b36a89b2b439804
+12-31 19:10:19.442  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@7896f1e with token = 187
+12-31 19:10:19.442  5327  5382 D tmessages: send request org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@493a3ff with token = 188
+12-31 19:10:19.445  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getArchivedStickers@7896f1e got error 400 NOT_IN_THIS_TEST
+12-31 19:10:19.445  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@50eb5cc messageId = 0x6b36a89b7126ec00
+12-31 19:10:19.445  5327  5588 E tmessages: org.telegram.tgnet.TLRPC$TL_messages_getEmojiStickers@493a3ff got error 400 NOT_IN_THIS_TEST
+12-31 19:10:19.445  5327  5588 D tmessages: java received null error = org.telegram.tgnet.TLRPC$TL_error@a6fc015 messageId = 0x6b36a89b71687400

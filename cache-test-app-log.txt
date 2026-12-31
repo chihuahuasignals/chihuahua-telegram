@@ -1,0 +1,6 @@
+    2  _12_2026_19_09_12.663 E/tmessages: java.lang.NullPointerException: Attempt to read from field 'int org.telegram.tgnet.TLRPC$Message.id' on a null object reference
+       org.telegram.messenger.MessagesController.$r8$lambda$onRNGn65tTNSUGsA5rOjQ61iiZw(SourceFile:13146) < org.telegram.messenger.MessagesController$$ExternalSyntheticLambda332.run(SourceFile:0) < org.telegram.messenger.DispatchQueue.run(SourceFile:141)
+    1  _12_2026_19_09_20.103 E/tmessages: java.net.ConnectException: Failed to connect to mozilla.cloudflare-dns.com/2803:f800:53::4:443
+       org.telegram.tgnet.ConnectionsManager$MozillaDnsLoadTask.doInBackground(SourceFile:1389) < org.telegram.tgnet.ConnectionsManager$MozillaDnsLoadTask.doInBackground(SourceFile:1361)
+    1  _12_2026_19_09_15.978 E/tmessages: java.net.ConnectException: Failed to connect to dns.google.com/2001:4860:4860::8844:443
+       org.telegram.tgnet.ConnectionsManager$GoogleDnsLoadTask.doInBackground(SourceFile:1268) < org.telegram.tgnet.ConnectionsManager$GoogleDnsLoadTask.doInBackground(SourceFile:1241)
