@@ -131,6 +131,8 @@ def main():
     n.Server = Server
     tg = n.Telegram()
     n.prepare(tg)
+    # Without blur and glass effects: the emulator's graphics die of them after a chat or two.
+    n.set_pref("mainconfig", "int", "lite_mode6", 0)
     account = tg.server.accounts[0]
     # A phone 360 dp wide, as his is.
     sh("wm density 480; settings put secure show_ime_with_hard_keyboard 1")
