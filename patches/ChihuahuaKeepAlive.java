@@ -58,8 +58,9 @@ import java.util.concurrent.atomic.AtomicLongArray;
  *   - when Telegram signals news the phone is kept awake 20 seconds, long enough to fetch it, and
  *     the fetching is watched: asked for again, then on a new connection, if nothing arrives;
  *   - when a message turns out to have come without its signal, the account is registered for
- *     signals again and its main connection stays open in the background for a while (twelve
- *     hours, longer each time it happens again), which brings messages at once without them;
+ *     signals again; when the next one does too, its main connection stays open in the background
+ *     for a while (twelve hours, longer each time it goes on), which brings messages at once
+ *     without them, but costs battery on a busy account;
  *   - the service's ongoing notification says what is true right now, read from tgnet itself:
  *     "Connected — notifications are working", "Not connected to Telegram — reconnecting", ...
  * Settings → Chihuahua → Notification check shows every link of that chain, and everything on the
@@ -84,6 +85,8 @@ public class ChihuahuaKeepAlive {
     private static final long CHECK_MAX_MS = 30000;
     /** After a signal, how long the answer to "what is new" may take before the next try. */
     private static final long FOLLOW_MS = 8000;
+    /** Telegram holds a signal back half a minute while the account is in use on another device. */
+    private static final long SIGNAL_LATE_MS = 45000;
 
     public static volatile boolean serviceRunning;
     public static volatile boolean foreground;
@@ -99,6 +102,7 @@ public class ChihuahuaKeepAlive {
     private static final long[] lastPostedAt = new long[UserConfig.MAX_ACCOUNT_COUNT];
     private static final long[] lastNewsAt = new long[UserConfig.MAX_ACCOUNT_COUNT];
     private static final long[] lastFetchedAt = new long[UserConfig.MAX_ACCOUNT_COUNT];
+    private static final long[] missedAt = new long[UserConfig.MAX_ACCOUNT_COUNT];
     /** Written on tgnet's threads, on the clock that runs on while the phone sleeps. */
     private static final AtomicLongArray signalAt = new AtomicLongArray(UserConfig.MAX_ACCOUNT_COUNT);
     private static final AtomicLongArray updatesAt = new AtomicLongArray(UserConfig.MAX_ACCOUNT_COUNT);
@@ -561,8 +565,8 @@ public class ChihuahuaKeepAlive {
 
     /**
      * NotificationsController is about to show the newest message (fresh: it was not shown before).
-     * A message that is found by a check, although the connection for signals was up when it was
-     * sent, means that Telegram's signals do not reach this account.
+     * A message that is found by a check means that Telegram's signals do not reach this account,
+     * if the connection for them was up when it was sent, and has answered since.
      */
     public static void onNotify(int account, int date, boolean fresh) {
         if (!ChihuahuaConfig.NOTIFICATIONS || !fresh || account < 0 || account >= signalAt.length()) {
@@ -581,7 +585,8 @@ public class ChihuahuaKeepAlive {
                 return;
             }
             final PushState s = pushState(account);
-            if (ageMs >= 20000 && ageMs <= 30 * 60000L && s.known && s.enabled && !s.stay && s.upForMs >= ageMs + 10000) {
+            if (ageMs >= SIGNAL_LATE_MS && ageMs <= 30 * 60000L && s.known && s.enabled && !s.stay
+                    && s.upForMs >= ageMs + 10000 && s.sincePongMs >= 0 && s.sincePongMs < ageMs) {
                 signalMissed(account);
             }
         } catch (Throwable e) {
@@ -618,13 +623,21 @@ public class ChihuahuaKeepAlive {
     }
 
     private static void signalMissed(int account) {
+        final long now = SystemClock.elapsedRealtime();
+        if (missedAt[account] != 0 && now - missedAt[account] < 60000) {
+            return;             // more messages found by the same check
+        }
+        missedAt[account] = now;
         final SharedPreferences prefs = ChihuahuaConfig.prefs();
-        final int missed = prefs.getInt(missedKey(account), 0) + 1;
-        final long hours = Math.min(12L << Math.min(missed - 1, 4), 7 * 24);
-        prefs.edit().putInt(missedKey(account), missed)
-                .putLong(stayKey(account), System.currentTimeMillis() + hours * 60 * 60 * 1000L).apply();
+        final int missed = prefs.getInt(missedKey(account), 0) + 1;     // in a row: signalWorked() ends it
+        final long hours = missed < 2 ? 0 : Math.min(12L << Math.min(missed - 2, 4), 7 * 24);
+        final SharedPreferences.Editor editor = prefs.edit().putInt(missedKey(account), missed);
+        if (hours != 0) {
+            editor.putLong(stayKey(account), System.currentTimeMillis() + hours * 60 * 60 * 1000L);
+        }
+        editor.apply();
         if (BuildVars.LOGS_ENABLED) {
-            FileLog.d("chihuahua: a message came without its signal, account " + account + " stays connected for " + hours + " hours");
+            FileLog.d("chihuahua: a message came without its signal, account " + account + ", " + missed + " in a row, stays connected for " + hours + " hours");
         }
         try {
             native_registerAgain(account);

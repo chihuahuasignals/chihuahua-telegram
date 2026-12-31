@@ -919,8 +919,9 @@ def patch_reliable_notifications():
         working" / "Not connected to Telegram — reconnecting");
       * that check also fetches: it opens each notifying account's main connection and asks Telegram
         what is new, so a signal that never comes costs minutes and not the message. A message found
-        that way although the connection for signals was up has the account registered again and its
-        main connection held open in the background for a while (chihuahuaStay);
+        that way although Telegram answers on the connection for signals has the account registered
+        again; the second in a row holds its main connection open in the background for a while too
+        (chihuahuaStay);
       * the connection for signals is started as soon as the daily key has changed, moved back to the
         session that was registered if tgnet left it, and registered again every 12 hours;
       * the service starts again after an update (MY_PACKAGE_REPLACED) as well as after a restart,

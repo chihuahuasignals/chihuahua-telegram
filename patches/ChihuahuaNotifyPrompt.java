@@ -133,22 +133,31 @@ public class ChihuahuaNotifyPrompt {
         }
     }
 
-    private static String signature(ArrayList<ChihuahuaNotifyBlockers.Blocker> found) {
-        final StringBuilder sb = new StringBuilder();
-        for (ChihuahuaNotifyBlockers.Blocker b : found) {
-            sb.append(b.kind).append(':').append(b.account).append(' ');
-        }
-        return sb.toString();
+    private static String mark(ChihuahuaNotifyBlockers.Blocker b) {
+        return " " + b.kind + ":" + b.account + " ";
     }
 
+    /** Whether he said so within the week, and everything found now was there then. */
     private static boolean saidNotNow(ArrayList<ChihuahuaNotifyBlockers.Blocker> found) {
         final SharedPreferences prefs = ApplicationLoader.applicationContext.getSharedPreferences("chihuahua", Activity.MODE_PRIVATE);
-        final long asked = prefs.getLong(KEY_LATER, 0);
-        return Math.abs(System.currentTimeMillis() - asked) < QUIET_MS && signature(found).equals(prefs.getString(KEY_WHAT, ""));
+        if (Math.abs(System.currentTimeMillis() - prefs.getLong(KEY_LATER, 0)) >= QUIET_MS) {
+            return false;
+        }
+        final String then = prefs.getString(KEY_WHAT, "");
+        for (ChihuahuaNotifyBlockers.Blocker b : found) {
+            if (!then.contains(mark(b))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static void notNow(ArrayList<ChihuahuaNotifyBlockers.Blocker> found) {
+        final StringBuilder what = new StringBuilder();
+        for (ChihuahuaNotifyBlockers.Blocker b : found) {
+            what.append(mark(b));
+        }
         ApplicationLoader.applicationContext.getSharedPreferences("chihuahua", Activity.MODE_PRIVATE).edit()
-                .putLong(KEY_LATER, System.currentTimeMillis()).putString(KEY_WHAT, signature(found)).apply();
+                .putLong(KEY_LATER, System.currentTimeMillis()).putString(KEY_WHAT, what.toString()).apply();
     }
 }

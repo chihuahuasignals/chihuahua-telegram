@@ -235,9 +235,10 @@ You can also press **Actions → Build Android APK → Run workflow** to rebuild
   the connections at once when the network changes, keeps the phone awake 20 s when Telegram
   signals news, and starts again after a restart or an update. The same check also opens the
   account's main connection for a moment and asks Telegram what is new, so a signal that never came
-  costs minutes and not the message; a message found that way has the account registered for signals
-  again and its main connection held open in the background for a while, which brings messages at
-  once without them (12 hours, longer each time it happens again). tgnet asks Telegram to keep a
+  costs minutes and not the message. A message found that way, although Telegram answers on the
+  connection for signals, has the account registered for them again; the second in a row also holds
+  its main connection open in the background, which brings messages at once without signals but costs
+  battery on a busy account (12 hours, longer each time it goes on). tgnet asks Telegram to keep a
   quiet push connection 15 minutes instead of 7 (Android may space the wake-ups 9 minutes apart in
   deep sleep), starts it as soon as the daily key has changed, and goes back to the registered
   session if it left it. The service's ongoing notification is a status line read from tgnet itself —
