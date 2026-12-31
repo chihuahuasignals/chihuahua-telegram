@@ -1,0 +1,14 @@
+17:30:45 INFO com.chihuahua.messenger: Android 16, the new code, the account that notifies is in slot 1
+17:32:21 FAIL Many commands: 7 of its 12 commands can be seen at once: 10: /start@1064-1117 /closest@1163-1216 /screen@1262-1315 /rooms@1361-1414 /gardens@1484-1537 /today@1608-1661 /week@1707-1760 /quiet@1806-1859 /status@1905-1958 /limits@2004-2057 /export@2103-2151; distance [99, 99, 99, 123, 124, 99, 99, 99, 99]
+17:33:28 FAIL Many commands: the last one is there after scrolling
+17:34:33 FAIL Few commands: there is a Menu button: on the screen: 
+17:35:38 FAIL Long lines: there is a Menu button: on the screen: 
+17:36:28 FAIL there is a field to write in
+17:39:28 INFO adb took too long: logcat -d -v threadtime
+17:42:28 INFO adb took too long: logcat -d -v threadtime
+17:45:28 INFO adb took too long: logcat -c
+17:45:28 PASS no crash or freeze at the end
+17:45:28 INFO calls the stand-in did not know: 0x57f17692 16x, 0xfbfca18f 15x, 0xe470bcfd 5x, 0xc0977421 4x, 0x2ca51fd1 4x, 0xb81b93d4 3x, 0xd5a5d3a1 2x, 0x56da0b3f 2x, 0x56655768 2x, 0xeeb0d625 2x, 0x6a3f8d65 2x, 0xc4a353ee 2x, 0x3d6ce850 2x, 0x9f07c728 1x, 0x4d392343 1x
+17:45:28 INFO result: 5 failed
+17:45:28 INFO errors the app caught itself: 0 kinds, 0 with our own code in them
+17:48:28 INFO adb took too long: logcat -d -v threadtime

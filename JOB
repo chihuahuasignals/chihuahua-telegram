@@ -1,0 +1,4 @@
+job=failure
+run=3
+run_url=https://github.com/chihuahuasignals/chihuahua-telegram/actions/runs/53007767853
+commit=e57ca0a46067cb0116db2adc764d5fd5a7a50373
