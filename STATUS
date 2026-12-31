@@ -1,0 +1,9 @@
+result=success
+run=119
+run_url=https://github.com/chihuahuasignals/chihuahua-telegram/actions/runs/53011921333
+commit=9dfa85eb4edda97490041d6723a78ddce808d9c7
+app=one
+apk=Chihuahua1-12.10.1-arm64-v8a-x86_64.apk
+version=12.10.1
+finished=2026-12-31T18:15:33Z
+steps=checkout:success config:success secrets:success disk:success java:success sdk:success source:success customize:success key:success gradle:success collect:success artifact:success release:success
