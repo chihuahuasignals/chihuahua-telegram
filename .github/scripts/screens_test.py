@@ -5,8 +5,9 @@ Runs inside the emulator step of smoke-screens.yml. Like notify_test.py it needs
 and has no contact with Telegram: mock_telegram.py plays Telegram, with two made-up accounts and
 three made-up bots. For now: the list behind a bot's Menu button.
 
-The emulator's graphics on GitHub's machines die a minute or two after a chat is opened (any chat, in
-Telegram's own screens too), so each PART runs in an emulator of its own and is over by then.
+On GitHub's machines the emulator itself dies soon after a chat is opened, with Telegram's own menu
+too: from Android 12 on the app blurs what is behind its panels. So this runs on Android 11, and each
+PART in an emulator of its own.
 Results: screens-result/screens-test.txt, with screenshots.
 """
 import os
@@ -126,7 +127,7 @@ def close():
 
 
 def alive():
-    return "device" in adb("get-state", timeout=20)
+    return adb("get-state", timeout=20).strip() == "device"
 
 
 def main():
