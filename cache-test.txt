@@ -1,0 +1,54 @@
+18:08:48 INFO com.chihuahua.messenger2, no notifications, 32 accounts: Android 15, smoke-x86_64.apk
+18:09:07 INFO first start with these accounts: 2727 ms
+18:09:07 PASS the app starts with all accounts: databases ready after 0 s
+18:09:18 PASS no crash or freeze at the first start: process ended: USER REQUESTED, PACKAGE UPDATED
+18:09:31 INFO filled: 211 MB of files, 100650 group posts in 32 accounts; the app now uses 353 MB
+18:09:33 INFO started again: 2137 ms
+18:09:55 INFO on the screen: Waiting for network... | More options | Search Chats | New Message | Post Story | Chats | Setup | Settings | Profile | Web tabs 
+18:09:55 PASS opens logged in
+18:09:55 PASS no service while it is open and nothing is under way
+18:10:07 PASS no service 12 s after leaving
+18:10:07 INFO clean-up planned: in 60 s (job found)
+18:11:18 PASS after leaving: downloaded files gone: all 406 after 70 s
+18:11:18 PASS after leaving: drafts, files being shared, gallery kept
+18:11:18 PASS after leaving: still logged in: 32 of 32 accounts
+18:11:18 INFO seconds since leaving: 82
+18:11:24 PASS saved group posts cleared, private chats, unsent posts and newest posts intact: 100650 -> 1353 posts, 150 -> 36.4 MB
+18:11:24 PASS nothing missing from the app's own folder
+18:11:24 INFO the app now uses: 48 MB (was 353 MB)
+18:11:24 INFO memory in the background: 135 MB
+18:12:06 PASS asleep in the background: 0.0% of one core; frozen by Android
+18:12:06 INFO who holds it: no service; 1 open questions: ServiceInfo: AuthenticatorDescription {type=com.chihuahua.messenger2}, ComponentInfo{com.chihuahua.messenger2/org.telegram.messenger.AuthenticatorService}, uid 10209
+18:12:07 PASS no crash or freeze while cleaning up: process ended: USER REQUESTED
+18:12:08 INFO opened again: 1380 ms
+18:12:22 INFO on the screen: Waiting for network... | More options | Search Chats | New Message | Post Story | Chats | Setup | Settings | Profile | Web tabs 
+18:12:22 PASS opens logged in after the clean-up: 32 accounts
+18:12:30 PASS Setup tab: no group's row: first rows: Security | Two-Step Verification | Devices | Terminate old sessions | if inactive for | Delete my account | if away for | Your info
+18:12:35 PASS no crash or freeze opening it again
+18:13:14 PASS no crash or freeze after quick looks
+18:13:14 PASS no service after quick looks
+18:13:19 PASS nothing planned before the update
+18:13:27 PASS an update plans a clean-up: in 269 s
+18:13:27 INFO forced now: Running job [FORCED]
+18:13:32 PASS after an update: downloaded files gone: all 406 after 5 s
+18:13:32 PASS after an update: drafts, files being shared, gallery kept
+18:13:32 PASS after an update: still logged in: 32 of 32 accounts
+18:13:40 PASS saved group posts cleared, private chats, unsent posts and newest posts intact: 50820 -> 198 posts, 65 -> 6.8 MB
+18:13:40 PASS the update did not open the app
+18:13:40 PASS no service after the update
+18:13:40 PASS no crash or freeze after an update: process ended: SIGNALED
+18:13:50 INFO after an update of an app Android calls rare: now bucket 30; Minimum latency: +4m59s655ms / Required constraints: TIMING_DELAY FLEXIBILITY [0x80200000] / Dynamic constraints: / Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000] / Unsatisfied constraints: TIMING_DELAY [0x80000000] / Num Required Flexible constraints: 0 / Num Dropped Flexible constraints: 0 / Implicit constraints: / Standby bucket: FREQUENT / Run time: earliest=+4m51s803ms, latest=none, original latest=none / Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+18:14:00 INFO after an update of an app Android calls restricted: now bucket 30; Minimum latency: +19m23s775ms / Required constraints: TIMING_DELAY FLEXIBILITY [0x80200000] / Dynamic constraints: / Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000] / Unsatisfied constraints: TIMING_DELAY [0x80000000] / Num Required Flexible constraints: 0 / Num Dropped Flexible constraints: 0 / Implicit constraints: / Standby bucket: FREQUENT / Run time: earliest=+19m15s944ms, latest=none, original latest=none / Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+18:14:14 PASS joining groups: the service runs while the app is open: foreground
+18:14:26 PASS joining groups: goes on after leaving: foreground
+18:17:16 PASS joining groups: the service ends when nothing moves any more: after 170 s
+18:18:16 PASS after joining stopped: downloaded files gone: all 406 after 60 s
+18:18:16 PASS after joining stopped: drafts, files being shared, gallery kept
+18:18:16 PASS after joining stopped: still logged in: 32 of 32 accounts
+18:18:17 PASS no crash or freeze while joining groups: process ended: USER REQUESTED, SIGNALED, SIGNALED
+18:19:17 INFO Clean up now was not found on the screen: Account 1 | +1 (555) 010-0000 | Accounts | Account 2 | &#127477;&#127479; +1 (555) 010-0001 | 33 | Account 3 | &#127477;&#127479; +1 (555) 010-0002 | 33 | Account 4 | &#127477;&#127479; +1 (555) 010-0003 | 33 | Account 5 | &#127477;&#127479; +1 (555) 010-0004 | 33 | Account 6 | &#127477;&#127479; +1 (555) 010-0005 | 33 | Account 7 | &#127477;&#127479; +1 (555) 010-0006 | 33 | Account 8 | &#127477;&#127479; +1 (555) 010-0007 | 33 | Account 9 | &#127477;&#127479; +1 (555) 010-0008 | 33 | Account 1
+18:19:17 PASS no crash or freeze in Settings: process ended: USER REQUESTED
+18:19:29 INFO errors the app caught itself: 0 kinds, 0 with our own code in them
+18:22:22 PASS stays asleep after the phone restarts: started once by Android, 0 of 32 accounts loaded, frozen; for service {com.chihuahua.messenger2/org.telegram.messenger.AuthenticatorService}; held by: no service; 1 open questions: ServiceInfo: AuthenticatorDescription {type=com.chihuahua.messenger2}, ComponentInfo{com.chihuahua.messenger2/org.telegram.messenger.AuthenticatorService}, uid 10209
+18:22:22 INFO clean-up still planned after the restart: no
+18:22:22 INFO result: all checks passed

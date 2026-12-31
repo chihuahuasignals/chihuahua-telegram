@@ -1,0 +1,2 @@
+    topResumedActivity=ActivityRecord{c304f8b u0 com.chihuahua.messenger2/org.telegram.messenger.DefaultIcon t8}
+  ResumedActivity: ActivityRecord{c304f8b u0 com.chihuahua.messenger2/org.telegram.messenger.DefaultIcon t8}
