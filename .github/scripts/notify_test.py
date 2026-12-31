@@ -343,7 +343,7 @@ def without_signals(tg, a, new):
     """Telegram stops signalling: the 3-minute check has to find the messages, and the app has to
     notice and stay connected."""
     tg.server.signals = False
-    for n in range(1, 4):
+    for n in range(1, 6):               # two in a row make it stay connected; one found too early does not count
         time.sleep(30)                  # the main connection of the message before has to be closed again
         took = expect(tg, a, f"No signal {n}: found by the 3-minute check", within=200, wait=260)
         until = pref("chihuahua", f"signal_stay_until_{a.uid}")
