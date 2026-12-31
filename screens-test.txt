@@ -1,0 +1,8 @@
+19:08:32 INFO com.chihuahua.messenger: Android 11, the new code, the account that notifies is in slot 1
+19:09:51 PASS there is a field to write in
+19:10:00 PASS with the keyboard open the menu opens too: /start@372-408 /closest@438-474 /screen@504-540 /rooms@570-606 /gardens@652-688 /today@735-771 /week@801-837 /quiet@867-888
+19:10:00 PASS the emulator survived
+19:10:01 PASS no crash or freeze at the end: process ended: USER REQUESTED
+19:10:01 INFO calls the stand-in did not know: 0x57f17692 18x, 0xfbfca18f 17x, 0xe470bcfd 5x, 0xc0977421 4x, 0x2ca51fd1 4x, 0xb81b93d4 3x, 0xd5a5d3a1 2x, 0x56da0b3f 2x, 0xeeb0d625 2x, 0x56655768 2x, 0x6a3f8d65 2x, 0xc4a353ee 2x, 0x3d6ce850 2x, 0x9f07c728 1x, 0x4d392343 1x
+19:10:01 INFO result: all checks passed
+19:10:01 INFO errors the app caught itself: 3 kinds, 0 with our own code in them
