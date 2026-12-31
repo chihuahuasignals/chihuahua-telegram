@@ -87,11 +87,15 @@ def rows(commands):
     return [(t, top, bottom) for t, _, top, _, bottom in nodes() if t in names and bottom > top]
 
 
+def open_chat(uid):
+    """By link: the cells of the chat list do not tell uiautomator what is in them."""
+    sh(f"am start -W -a android.intent.action.VIEW -d 'tg://openmessage?user_id={uid}' {n.PKG}", timeout=60)
+    time.sleep(6)
+
+
 def menu(uid, picture):
     name, commands = BOTS[uid]
-    if not tap(name, exact=False):
-        return check(False, f"{name}: its chat opens", "on the screen: " + " | ".join(t for t, *_ in nodes() if t)[:400])
-    time.sleep(4)
+    open_chat(uid)
     if not tap("Bot menu"):
         shot(picture)
         return check(False, f"{name}: there is a Menu button", "on the screen: " + " | ".join(t for t, *_ in nodes() if t)[:400])
@@ -143,18 +147,17 @@ def main():
     menu(6000000003, "5-long-lines")
     close()
     # with the keyboard open
-    if tap("Many commands", exact=False):
+    open_chat(6000000001)
+    field = next((x for x in nodes() if x[0] == "Message"), None)
+    if check(field is not None, "there is a field to write in", "" if field else " | ".join(t for t, *_ in nodes() if t)[:400]):
+        sh(f"input tap {(field[1] + field[3]) // 2} {(field[2] + field[4]) // 2}")
         time.sleep(3)
-        field = next((x for x in nodes() if x[0] == "Message"), None)
-        if field:
-            sh(f"input tap {(field[1] + field[3]) // 2} {(field[2] + field[4]) // 2}")
-            time.sleep(3)
-            shot("6-keyboard")
-            tap("Bot menu")
-            time.sleep(2)
-            shot("7-keyboard-menu")
-            seen = rows(BOTS[6000000001][1])
-            note("INFO", "with the keyboard open", " ".join(f"{t}@{top}-{bottom}" for t, top, bottom in seen))
+        shot("6-keyboard")
+        tap("Bot menu")
+        time.sleep(2)
+        shot("7-keyboard-menu")
+        seen = rows(BOTS[6000000001][1])
+        note("INFO", "with the keyboard open", " ".join(f"{t}@{top}-{bottom}" for t, top, bottom in seen))
     c.no_crash("at the end")
     note("INFO", "calls the stand-in did not know", ", ".join(f"{k:#x} {v}x" for k, v in sorted(tg.server.unknown.items(), key=lambda x: -x[1])[:15]))
 
