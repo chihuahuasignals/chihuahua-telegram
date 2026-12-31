@@ -1,0 +1,18 @@
+18:23:50 INFO com.chihuahua.messenger: Android 16, the new code, the account that notifies is in slot 1
+18:26:15 FAIL Few commands: there is a Menu button: on the screen: 
+18:27:20 FAIL Long lines: there is a Menu button: on the screen: 
+18:28:25 FAIL Many commands: there is a Menu button: on the screen: 
+18:28:25 INFO the phone with the menu open: adb: device 'emulator-5554' not found
+18:29:13 INFO opened a second time
+18:30:03 FAIL there is a field to write in
+18:34:02 INFO adb took too long: logcat -d -v threadtime
+18:34:05 INFO the phone after scrolling the menu: adb: device 'emulator-5554' not found
+18:34:11 FAIL Many commands: the last one is there after scrolling
+18:37:11 INFO adb took too long: logcat -d -v threadtime
+18:40:11 INFO adb took too long: logcat -d -v threadtime
+18:43:11 INFO adb took too long: logcat -c
+18:43:11 PASS no crash or freeze at the end
+18:43:11 INFO calls the stand-in did not know: 0xe470bcfd 5x, 0xc0977421 4x, 0x2ca51fd1 4x, 0xb81b93d4 3x, 0xd5a5d3a1 2x, 0x56da0b3f 2x, 0xeeb0d625 2x, 0x56655768 2x, 0x6a3f8d65 2x, 0xc4a353ee 2x, 0x9f07c728 1x, 0x4d392343 1x, 0x16fcc2cb 1x, 0xdea20a39 1x, 0xeb2b4cf6 1x
+18:43:11 INFO result: 5 failed
+18:43:11 INFO errors the app caught itself: 0 kinds, 0 with our own code in them
+18:46:11 INFO adb took too long: logcat -d -v threadtime
