@@ -1,0 +1,46 @@
+18:10:26 INFO com.chihuahua.messenger, with notifications, 4 accounts: Android 16, smoke-x86_64.apk
+18:11:01 INFO first start with these accounts: 4078 ms
+18:11:01 PASS the app starts with all accounts: databases ready after 0 s
+18:11:12 PASS no crash or freeze at the first start: process ended: USER REQUESTED, PACKAGE UPDATED
+18:11:19 INFO filled: 211 MB of files, 45210 group posts in 4 accounts; the app now uses 332 MB
+18:11:21 INFO started again: 2289 ms
+18:11:44 INFO on the screen: Waiting for network... | More options | Search Chats | New Message | Post Story | Chats | Setup | Settings | Profile | Web tabs 
+18:11:44 PASS opens logged in
+18:11:56 PASS the connection service runs in the background: foreground
+18:11:56 INFO clean-up planned: in 60 s (job found)
+18:13:01 PASS after leaving: downloaded files gone: all 405 after 65 s
+18:13:01 PASS after leaving: drafts, files being shared, gallery, small profile pictures kept
+18:13:01 PASS after leaving: still logged in: 4 of 4 accounts
+18:13:01 INFO seconds since leaving: 78
+18:13:02 PASS saved group posts left alone, private chats, unsent posts and newest posts intact: 45210 -> 45210 posts, 56 -> 56.1 MB
+18:13:02 PASS nothing missing from the app's own folder
+18:13:02 INFO the app now uses: 132 MB (was 332 MB)
+18:13:02 INFO memory in the background: 93 MB
+18:13:32 INFO processor time in the background: 0.7% of one core
+18:13:32 PASS the connection service still runs: foreground
+18:13:32 PASS no crash or freeze while cleaning up: process ended: USER REQUESTED
+18:13:33 INFO opened again: 384 ms
+18:13:47 INFO on the screen: Waiting for network... | More options | Search Chats | New Message | Post Story | Chats | Setup | Settings | Profile | Web tabs 
+18:13:47 PASS opens logged in after the clean-up: 4 accounts
+18:13:56 PASS Setup tab: no group's row: first rows: Security | Two-Step Verification | Devices | Terminate old sessions | if inactive for | Delete my account | if away for | Your info
+18:14:00 PASS no crash or freeze opening it again
+18:14:39 PASS no crash or freeze after quick looks
+18:14:43 PASS nothing planned before the update
+18:14:51 PASS an update plans a clean-up: in 130 s
+18:14:51 INFO forced now: Running job [FORCED]
+18:14:56 PASS after an update: downloaded files gone: all 405 after 5 s
+18:14:56 PASS after an update: drafts, files being shared, gallery, small profile pictures kept
+18:14:56 PASS after an update: still logged in: 4 of 4 accounts
+18:15:05 PASS saved group posts left alone, private chats, unsent posts and newest posts intact: 44880 -> 44880 posts, 55 -> 54.7 MB
+18:15:05 PASS the update did not open the app
+18:15:05 INFO service after the update: foreground
+18:15:05 PASS no crash or freeze after an update: process ended: PACKAGE UPDATED, SIGNALED
+18:15:15 INFO after an update of an app Android calls rare: now bucket 5; Minimum latency: +4m15s100ms / Required constraints: TIMING_DELAY FLEXIBILITY [0x80200000] / Dynamic constraints: / Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000] / Unsatisfied constraints: TIMING_DELAY [0x80000000] / Num Required Flexible constraints: 0 / Num Dropped Flexible constraints: 0 / Implicit constraints: / Standby bucket: EXEMPTED / Run time: earliest=+4m7s351ms, latest=none, original latest=none / Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+18:15:26 INFO after an update of an app Android calls restricted: now bucket 5; Minimum latency: +15m25s856ms / Required constraints: TIMING_DELAY FLEXIBILITY [0x80200000] / Dynamic constraints: / Satisfied constraints: FLEXIBILITY DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED WITHIN_QUOTA [0x3600000] / Unsatisfied constraints: TIMING_DELAY [0x80000000] / Num Required Flexible constraints: 0 / Num Dropped Flexible constraints: 0 / Implicit constraints: / Standby bucket: EXEMPTED / Run time: earliest=+15m18s185ms, latest=none, original latest=none / Ready: false (job=false user=true !restricted=true !pending=true !active=true !backingup=true comp=true)
+18:16:07 PASS Clean up now deletes the files: after 0 s
+18:16:17 PASS saved group posts cleared, private chats, unsent posts and newest posts intact: 43230 -> 396 posts, 53 -> 3.7 MB
+18:16:18 PASS no crash or freeze in Settings: process ended: USER REQUESTED, PACKAGE UPDATED, SIGNALED, PACKAGE UPDATED, SIGNALED
+18:16:30 INFO errors the app caught itself: 0 kinds, 0 with our own code in them
+18:17:20 PASS listens again after the phone restarts: within 11 s
+18:17:21 INFO clean-up still planned after the restart: no
+18:17:21 INFO result: all checks passed

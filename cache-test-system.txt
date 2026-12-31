@@ -1,0 +1,91 @@
+== at the first start
+12-31 18:09:36.869   583  1943 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.chihuahua.messenger/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-31 18:09:36.933   583   678 I ActivityManager: Start proc 2671:com.chihuahua.messenger/u0a216 for next-top-activity {com.chihuahua.messenger/org.telegram.messenger.DefaultIcon}
+12-31 18:09:38.404   583  1472 I ActivityManager: Background started FGS: Allowed [callingPackage: com.chihuahua.messenger; callingUid: 10216; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.NotificationsService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; allo
+12-31 18:09:47.716   583   649 I ActivityTaskManager: Displayed com.chihuahua.messenger/org.telegram.messenger.DefaultIcon for user 0: +10s905ms
+12-31 18:10:54.450   583   677 I ActivityManager: Force stopping com.chihuahua.messenger appid=10216 user=-1: installPackageLI
+12-31 18:10:54.468   583   677 I ActivityManager: Killing 2671:com.chihuahua.messenger/u0a216 (adj 0): stop com.chihuahua.messenger due to installPackageLI
+12-31 18:10:54.484   583   677 W ActivityTaskManager: Force removing ActivityRecord{9253835 u0 com.chihuahua.messenger/org.telegram.messenger.DefaultIcon t8 f}}: app died, no saved state
+12-31 18:10:54.536   583  2014 V ActivityManager: Got obituary of 2671:com.chihuahua.messenger
+12-31 18:10:54.569   583   654 W ActivityTaskManager: Unable to send transaction to client proc com.chihuahua.messenger: no app thread
+12-31 18:10:54.626   583   706 I ActivityManager: Force stopping com.chihuahua.messenger appid=10216 user=0: pkg removed
+12-31 18:10:54.785   583   678 I ActivityManager: Start proc 4347:com.chihuahua.messenger/u0a216 for broadcast {com.chihuahua.messenger/org.telegram.messenger.ChihuahuaUpdatedReceiver}
+12-31 18:10:55.012   583  1843 I ActivityManager: Force stopping com.chihuahua.messenger appid=10216 user=0: from pid 4365
+12-31 18:10:55.033   583  1843 I ActivityManager: Killing 4347:com.chihuahua.messenger/u0a216 (adj 0): stop com.chihuahua.messenger due to from pid 4365
+12-31 18:10:55.111   583  1115 V ActivityManager: Got obituary of 4347:com.chihuahua.messenger
+12-31 18:10:56.372   583  1952 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-31 18:10:56.494   583   678 I ActivityManager: Start proc 4407:com.chihuahua.messenger/u0a216 for next-top-activity {com.chihuahua.messenger/org.telegram.messenger.DefaultIcon}
+12-31 18:10:57.331   583  2024 I ActivityManager: Background started FGS: Allowed [callingPackage: com.chihuahua.messenger; callingUid: 10216; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.NotificationsService }; code:PROC_STATE_TOP; tempAllowListReason:<,reasonCode
+12-31 18:11:00.369   583   649 I ActivityTaskManager: Displayed com.chihuahua.messenger/org.telegram.messenger.DefaultIcon for user 0: +4s78ms
+== while cleaning up
+12-31 18:11:14.752   583  1947 I ActivityManager: Force stopping com.chihuahua.messenger appid=10216 user=0: from pid 4786
+12-31 18:11:14.755   583  1947 I ActivityManager: Killing 4407:com.chihuahua.messenger/u0a216 (adj 50): stop com.chihuahua.messenger due to from pid 4786
+12-31 18:11:14.763   583  1947 W ActivityTaskManager: Force removing ActivityRecord{261427100 u0 com.chihuahua.messenger/org.telegram.messenger.DefaultIcon t9 f}}: app died, no saved state
+12-31 18:11:14.822   583   734 V ActivityManager: Got obituary of 4407:com.chihuahua.messenger
+12-31 18:11:18.667   583  1115 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-31 18:11:18.700   583   678 I ActivityManager: Start proc 4936:com.chihuahua.messenger/u0a216 for next-top-activity {com.chihuahua.messenger/org.telegram.messenger.DefaultIcon}
+12-31 18:11:19.275   583  2014 I ActivityManager: Background started FGS: Allowed [callingPackage: com.chihuahua.messenger; callingUid: 10216; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.NotificationsService }; code:PROC_STATE_TOP; tempAllowListReason:<,reasonCode
+12-31 18:11:20.950   583   649 I ActivityTaskManager: Displayed com.chihuahua.messenger/org.telegram.messenger.DefaultIcon for user 0: +2s289ms
+12-31 18:12:56.937   583  1952 W JobScheduler: Job didn't exist in JobStore: 896f8b #u0a216/38161 com.chihuahua.messenger/org.telegram.messenger.ChihuahuaCleanJob
+== opening it again
+12-31 18:13:32.019   583  1952 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+== after quick looks
+12-31 18:14:00.583   583  2015 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-31 18:14:03.970   583   995 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-31 18:14:09.469   583  1070 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-31 18:14:18.748   583   995 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-31 18:14:21.109   583   734 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-31 18:14:25.515   583  1938 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+== after an update
+12-31 18:14:39.142   583  2015 I ActivityManager: Process com.chihuahua.messenger (pid 4936) has died: fg +50 FGS 
+12-31 18:14:39.145   583  2015 W ActivityManager: Scheduling restart of crashed service com.chihuahua.messenger/org.telegram.messenger.NotificationsService in 1000ms for start-requested
+12-31 18:14:40.153   583   678 I ActivityManager: Start proc 5784:com.chihuahua.messenger/u0a216 for service {com.chihuahua.messenger/org.telegram.messenger.NotificationsService}
+12-31 18:14:44.781   583   677 I ActivityManager: Force stopping com.chihuahua.messenger appid=10216 user=-1: installPackageLI
+12-31 18:14:44.784   583   677 I ActivityManager: Killing 5784:com.chihuahua.messenger/u0a216 (adj 200): stop com.chihuahua.messenger due to installPackageLI
+12-31 18:14:44.818   583  2027 V ActivityManager: Got obituary of 5784:com.chihuahua.messenger
+12-31 18:14:44.819   583   706 I ActivityManager: Force stopping com.chihuahua.messenger appid=10216 user=0: pkg removed
+12-31 18:14:44.912   583   678 I ActivityManager: Start proc 5964:com.chihuahua.messenger/u0a216 for broadcast {com.chihuahua.messenger/org.telegram.messenger.ChihuahuaUpdatedReceiver}
+12-31 18:14:45.225   583  1843 I ActivityManager: Background started FGS: Allowed [callingPackage: com.chihuahua.messenger; callingUid: 10216; uidState: RCVR; uidBFSL: n/a; intent: Intent { xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.NotificationsService }; code:SYSTEM_ALLOW_LISTED; tempAllowListReason:<,reasonCo
+12-31 18:14:45.754   583  1472 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:14:45.757   583  1472 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:14:45.864   583  1939 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:14:50.909   583  1945 D JobScheduler: executeRunCommand(): com.chihuahua.messenger/null/0 38161 s=false f=true
+12-31 18:14:51.058   583  1945 W JobScheduler: Job didn't exist in JobStore: a99861f #u0a216/38161 com.chihuahua.messenger/org.telegram.messenger.ChihuahuaCleanJob
+== in Settings
+12-31 18:15:04.761   583  1115 I ActivityManager: Process com.chihuahua.messenger (pid 5964) has died: prcp FGS 
+12-31 18:15:04.764   583  1115 W ActivityManager: Scheduling restart of crashed service com.chihuahua.messenger/org.telegram.messenger.NotificationsService in 1000ms for start-requested
+12-31 18:15:05.772   583   678 I ActivityManager: Start proc 6223:com.chihuahua.messenger/u0a216 for service {com.chihuahua.messenger/org.telegram.messenger.NotificationsService}
+12-31 18:15:06.332   583  2014 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:06.333   583  1342 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:06.338   583  1115 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:06.893   583   677 I ActivityManager: Force stopping com.chihuahua.messenger appid=10216 user=-1: installPackageLI
+12-31 18:15:06.895   583   677 I ActivityManager: Killing 6223:com.chihuahua.messenger/u0a216 (adj 200): stop com.chihuahua.messenger due to installPackageLI
+12-31 18:15:06.908   583   706 I ActivityManager: Force stopping com.chihuahua.messenger appid=10216 user=0: pkg removed
+12-31 18:15:06.945   583   995 V ActivityManager: Got obituary of 6223:com.chihuahua.messenger
+12-31 18:15:07.134   583   678 I ActivityManager: Start proc 6336:com.chihuahua.messenger/u0a216 for broadcast {com.chihuahua.messenger/org.telegram.messenger.ChihuahuaUpdatedReceiver}
+12-31 18:15:07.370   583  1952 I ActivityManager: Background started FGS: Allowed [callingPackage: com.chihuahua.messenger; callingUid: 10216; uidState: RCVR; uidBFSL: n/a; intent: Intent { xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.NotificationsService }; code:SYSTEM_ALLOW_LISTED; tempAllowListReason:<,reasonCo
+12-31 18:15:07.802   583  1952 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:07.806   583  2014 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:07.904   583  1952 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:15.186   583  1472 I ActivityManager: Process com.chihuahua.messenger (pid 6336) has died: prcp FGS 
+12-31 18:15:15.187   583  1472 W ActivityManager: Scheduling restart of crashed service com.chihuahua.messenger/org.telegram.messenger.NotificationsService in 1000ms for start-requested
+12-31 18:15:16.197   583   678 I ActivityManager: Start proc 6522:com.chihuahua.messenger/u0a216 for service {com.chihuahua.messenger/org.telegram.messenger.NotificationsService}
+12-31 18:15:16.824   583  1943 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:16.834   583  1943 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:16.837   583   735 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:17.598   583   677 I ActivityManager: Force stopping com.chihuahua.messenger appid=10216 user=-1: installPackageLI
+12-31 18:15:17.601   583   677 I ActivityManager: Killing 6522:com.chihuahua.messenger/u0a216 (adj 200): stop com.chihuahua.messenger due to installPackageLI
+12-31 18:15:17.620   583  1952 V ActivityManager: Got obituary of 6522:com.chihuahua.messenger
+12-31 18:15:17.628   583   706 I ActivityManager: Force stopping com.chihuahua.messenger appid=10216 user=0: pkg removed
+12-31 18:15:17.732   583   678 I ActivityManager: Start proc 6642:com.chihuahua.messenger/u0a216 for broadcast {com.chihuahua.messenger/org.telegram.messenger.ChihuahuaUpdatedReceiver}
+12-31 18:15:18.018   583  1269 I ActivityManager: Background started FGS: Allowed [callingPackage: com.chihuahua.messenger; callingUid: 10216; uidState: RCVR; uidBFSL: n/a; intent: Intent { xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.NotificationsService }; code:SYSTEM_ALLOW_LISTED; tempAllowListReason:<,reasonCo
+12-31 18:15:18.566   583  1342 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:18.569   583  1342 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:18.650   583  1880 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.chihuahua.messenger/org.telegram.messenger.NotificationsService
+12-31 18:15:26.572   583  1880 I ActivityManager: Force stopping com.chihuahua.messenger appid=10216 user=0: from pid 6839
+12-31 18:15:26.574   583  1880 I ActivityManager: Killing 6642:com.chihuahua.messenger/u0a216 (adj 200): stop com.chihuahua.messenger due to from pid 6839
+12-31 18:15:26.598   583   602 V ActivityManager: Got obituary of 6642:com.chihuahua.messenger
+12-31 18:15:28.815   583  1880 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.DefaultIcon} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-31 18:15:28.840   583   678 I ActivityManager: Start proc 6909:com.chihuahua.messenger/u0a216 for next-top-activity {com.chihuahua.messenger/org.telegram.messenger.DefaultIcon}
+12-31 18:15:29.398   583  1941 I ActivityManager: Background started FGS: Allowed [callingPackage: com.chihuahua.messenger; callingUid: 10216; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { xflg=0x4 cmp=com.chihuahua.messenger/org.telegram.messenger.NotificationsService }; code:PROC_STATE_TOP; tempAllowListReason:<,reasonCode
+12-31 18:15:31.066   583   649 I ActivityTaskManager: Displayed com.chihuahua.messenger/org.telegram.messenger.DefaultIcon for user 0: +2s251ms
