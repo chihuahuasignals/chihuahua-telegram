@@ -1,0 +1,8 @@
+19:08:34 INFO com.chihuahua.messenger: Android 11, the new code, the account that notifies is in slot 1
+19:09:57 PASS Many commands: 7 of its 12 commands can be seen at once: 7: /start@870-906 /closest@936-972 /screen@1002-1038 /rooms@1068-1104 /gardens@1150-1186 /today@1233-1269 /week@1299-1335 /quiet@1365-1386; distance [66, 66, 66, 82, 83, 66]
+19:10:09 PASS opened a second time it looks the same: /start@870-906 /closest@936-972 /screen@1002-1038 /rooms@1068-1104 /gardens@1150-1186 /today@1233-1269 /week@1299-1335 /quiet@1365-1386
+19:10:09 PASS the emulator survived
+19:10:09 PASS no crash or freeze at the end: process ended: USER REQUESTED
+19:10:09 INFO calls the stand-in did not know: 0x57f17692 27x, 0xfbfca18f 26x, 0xe470bcfd 5x, 0xc0977421 4x, 0x2ca51fd1 4x, 0xb81b93d4 3x, 0xd5a5d3a1 2x, 0x56da0b3f 2x, 0xeeb0d625 2x, 0x56655768 2x, 0x6a3f8d65 2x, 0xc4a353ee 2x, 0x3d6ce850 2x, 0x8bba90e6 2x, 0x9f07c728 1x
+19:10:09 INFO result: all checks passed
+19:10:09 INFO errors the app caught itself: 3 kinds, 0 with our own code in them
