@@ -1485,6 +1485,7 @@ def patch_theme98():
     patch_dial_code()
     patch_no_fullscreen_prompt()
     patch_no_autodownload_silent()
+    patch_bot_menu()
 
 
 def patch_forward_flow():
@@ -2852,6 +2853,58 @@ def patch_no_autodownload_silent():
          "            getNotificationCenter().addObserver(DownloadController.this, NotificationCenter.fileLoadFailed);\n", 1),
     ])
     print("  ok  auto-download: off for every account (silent app)")
+
+
+def patch_bot_menu():
+    """The list behind a bot's Menu button opens with seven commands instead of four, and the top of
+    the eighth so it is clear that there are more. Its text is smaller (14 and 13 instead of 16 and
+    14) and its rows a little tighter, so the seven take about the room six had.
+
+    Telegram measures the first four rows that are laid out; before there are any it assumes 36 dp
+    each, which is too little to lay out seven when some descriptions take two lines. So before the
+    first layout there is room for two lines in each, and rows not laid out yet count as average."""
+    edit("TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java", [
+        ("""        final int viewsCount = botCommandsMenuContainer.listView.getChildCount();
+        int measuredFourViewsHeight = 0;
+        for (int i = 0; i < viewsCount; i++) {
+            final View child = botCommandsMenuContainer.listView.getChildAt(i);
+            if (i < 4) {
+                measuredFourViewsHeight += child.getMeasuredHeight();
+            }
+        }
+
+        if (measuredFourViewsHeight > 0) {
+            padding = Math.max(0, sizeNotifierLayout.getMeasuredHeight() - measuredFourViewsHeight - dp(8) - dp(viewsCount > 4 ? 12 : 0));
+        } else {
+            if (botCommandsAdapter.getItemCount() > 4) {
+                padding = Math.max(0, sizeNotifierLayout.getMeasuredHeight() - dp(8 + 36 * 4.3f));
+            } else {
+                padding = Math.max(0, sizeNotifierLayout.getMeasuredHeight() - dp(8 + 36 * Math.max(1, Math.min(4, botCommandsAdapter.getItemCount()))));
+            }
+        }
+""", """        // Chihuahua: seven commands (Telegram: four) and the top of the next one
+        final int rows = Math.min(7, botCommandsAdapter.getItemCount());
+        final int laidOut = Math.min(rows, botCommandsMenuContainer.listView.getChildCount());
+        int rowsHeight = 0;
+        for (int i = 0; i < laidOut; i++) {
+            rowsHeight += botCommandsMenuContainer.listView.getChildAt(i).getMeasuredHeight();
+        }
+        if (rowsHeight > 0) {
+            rowsHeight = rowsHeight * rows / laidOut;
+        } else {
+            rowsHeight = dp(50) * Math.max(1, rows);
+        }
+        padding = Math.max(0, sizeNotifierLayout.getMeasuredHeight() - rowsHeight - dp(8) - dp(botCommandsAdapter.getItemCount() > rows ? 12 : 0));
+""", 1),
+    ])
+    edit("TMessagesProj/src/main/java/org/telegram/ui/bots/BotCommandsMenuView.java", [
+        ("            setPadding(AndroidUtilities.dp(16), AndroidUtilities.dp(8), AndroidUtilities.dp(16), AndroidUtilities.dp(8));\n",
+         "            setPadding(AndroidUtilities.dp(16), AndroidUtilities.dp(7), AndroidUtilities.dp(16), AndroidUtilities.dp(7));\n", 1),
+        ("            description.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);\n",
+         "            description.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);\n", 1),
+        ("            command.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);\n",
+         "            command.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);\n", 1),
+    ])
 
 
 def install_icons():
