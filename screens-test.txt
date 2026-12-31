@@ -1,0 +1,8 @@
+19:08:55 INFO com.chihuahua.messenger: Android 11, the new code, the account that notifies is in slot 1
+19:10:21 PASS the last command is there after scrolling: /start@560-596 /closest@626-662 /screen@692-728 /rooms@758-794 /gardens@840-876 /today@923-959 /week@989-1025 /quiet@1055-1091 /status@1121-1157 /limits@1187-1223 /export@1253-1289 /help@1319-1355
+19:10:26 INFO scrolled back
+19:10:26 PASS the emulator survived
+19:10:26 PASS no crash or freeze at the end: process ended: USER REQUESTED
+19:10:26 INFO calls the stand-in did not know: 0x57f17692 21x, 0xfbfca18f 20x, 0xe470bcfd 5x, 0xc0977421 4x, 0x2ca51fd1 4x, 0xb81b93d4 3x, 0xd5a5d3a1 2x, 0x56da0b3f 2x, 0xeeb0d625 2x, 0x56655768 2x, 0x6a3f8d65 2x, 0xc4a353ee 2x, 0x3d6ce850 2x, 0x8bba90e6 2x, 0x9f07c728 1x
+19:10:26 INFO result: all checks passed
+19:10:26 INFO errors the app caught itself: 3 kinds, 0 with our own code in them
