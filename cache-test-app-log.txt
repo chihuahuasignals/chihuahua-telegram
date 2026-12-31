@@ -1,0 +1,14 @@
+   83  _12_2026_07_08_32.604 E/tmessages: java.net.ConnectException: Failed to connect to dns.google.com/[2001:4860:4860::8888]:443
+       org.telegram.tgnet.ConnectionsManager$GoogleDnsLoadTask.doInBackground(SourceFile:1268) < org.telegram.tgnet.ConnectionsManager$GoogleDnsLoadTask.doInBackground(SourceFile:1241)
+   53  _12_2026_07_08_34.834 E/tmessages: java.net.ConnectException: Failed to connect to mozilla.cloudflare-dns.com/[2a06:98c1:52::4]:443
+       org.telegram.tgnet.ConnectionsManager$MozillaDnsLoadTask.doInBackground(SourceFile:1389) < org.telegram.tgnet.ConnectionsManager$MozillaDnsLoadTask.doInBackground(SourceFile:1361)
+   28  _12_2026_07_05_43.734 E/tmessages: java.net.ConnectException: Failed to connect to mozilla.cloudflare-dns.com/[2803:f800:53::4]:443
+       org.telegram.tgnet.ConnectionsManager$MozillaDnsLoadTask.doInBackground(SourceFile:1389) < org.telegram.tgnet.ConnectionsManager$MozillaDnsLoadTask.doInBackground(SourceFile:1361)
+   11  _12_2026_07_08_29.375 E/tmessages: java.lang.NullPointerException: Attempt to read from field 'int org.telegram.tgnet.TLRPC$Message.id' on a null object reference in method 'void org.telegram.messenger.MessagesController
+       org.telegram.messenger.MessagesController.$r8$lambda$onRNGn65tTNSUGsA5rOjQ61iiZw(SourceFile:13146) < org.telegram.messenger.MessagesController$$ExternalSyntheticLambda332.run(SourceFile:0) < org.telegram.messenger.DispatchQueue.run(SourceFile:141)
+    2  _12_2026_06_47_19.228 E/tmessages: java.net.ConnectException: Failed to connect to mozilla.cloudflare-dns.com/162.159.61.4:443
+       org.telegram.tgnet.ConnectionsManager$MozillaDnsLoadTask.doInBackground(SourceFile:1389) < org.telegram.tgnet.ConnectionsManager$MozillaDnsLoadTask.doInBackground(SourceFile:1361)
+    1  _12_2026_07_04_59.343 E/tmessages: java.net.UnknownHostException: Unable to resolve host "mozilla.cloudflare-dns.com": No address associated with hostname
+       org.telegram.tgnet.ConnectionsManager$MozillaDnsLoadTask.doInBackground(SourceFile:1389) < org.telegram.tgnet.ConnectionsManager$MozillaDnsLoadTask.doInBackground(SourceFile:1361)
+    1  _12_2026_07_04_59.330 E/tmessages: java.net.UnknownHostException: Unable to resolve host "dns.google.com": No address associated with hostname
+       org.telegram.tgnet.ConnectionsManager$GoogleDnsLoadTask.doInBackground(SourceFile:1268) < org.telegram.tgnet.ConnectionsManager$GoogleDnsLoadTask.doInBackground(SourceFile:1241)

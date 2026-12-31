@@ -1,0 +1,5 @@
+job=success
+run=4
+run_url=https://github.com/chihuahuasignals/chihuahua-telegram/actions/runs/52916556009
+commit=3ba3783882d186ced81a268d077016112e6aa6c8
+api=35 slot=0 apk=true

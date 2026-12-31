@@ -1,0 +1,900 @@
+12-31 06:34:55.805 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:55.904 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:55.916 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:55.936 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:55.961 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:55.981 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.024 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.050 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.065 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.114 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.117 debug: connection(0x7e62f7e57d30, account0, dc2, type 1) new session created (first message id: 0x6b35f7901cac0800, server salt: 0xc676939901447e1, unique id: 0xf9d36b3f4eb669e1)
+12-31 06:34:56.140 debug: connection(0x7e62f7e57d30, account0, dc2, type 1) new session created (first message id: 0x6b35f790220c4c10, server salt: 0xc676939901447e1, unique id: 0x44cd330a3e0992eb)
+12-31 06:34:56.148 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.163 debug: registered for internal push
+12-31 06:34:56.176 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.208 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.226 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.256 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.274 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.289 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.304 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.319 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.335 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.351 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.364 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.376 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.395 debug: registered for internal push
+12-31 06:34:56.398 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.411 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.426 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.435 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.445 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.453 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.460 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.465 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.473 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 06:34:56.884 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 06:34:56.885 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f790e28f5c00): 24TL_ping_delay_disconnect(0x7e6467e7e870)
+12-31 06:34:56.885 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) suspend
+12-31 06:34:56.885 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected with reason 0
+12-31 06:34:56.885 debug: push ping timeout
+12-31 06:34:58.936 debug: chihuahua: account0 push ping on wake-up
+12-31 06:34:58.937 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 06:34:58.938 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f792f020c400): 24TL_ping_delay_disconnect(0x7e6467e84330)
+12-31 06:34:58.950 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 06:34:58.950 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f792f3333408): 24TL_ping_delay_disconnect(0x7e6467e84330)
+12-31 06:34:58.956 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 104 but packet larger 282
+12-31 06:34:58.956 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 22TL_new_session_created
+12-31 06:34:58.956 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) new session created (first message id: 0x6b35f792f020c400, server salt: 0xc676939901447e1, unique id: 0xb878b2d741dbd3ab)
+12-31 06:34:58.958 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f792f53f7c00): 11TL_msgs_ack(0x7e6457e71d80)
+12-31 06:34:58.958 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 06:34:58.958 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:34:58.958 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:34:58.958 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 06:34:58.958 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:34:58.958 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:34:58.961 debug: registered for internal push
+12-31 06:35:00.523 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) suspend
+12-31 06:35:00.523 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected with reason 0
+12-31 06:35:00.523 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 06:35:00.523 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f79485e35400): 24TL_ping_delay_disconnect(0x7e6467e8e590)
+12-31 06:35:00.580 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 06:35:00.580 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f794947ae000): 24TL_ping_delay_disconnect(0x7e6467e8e590)
+12-31 06:35:00.702 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 06:35:00.702 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:35:00.702 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:35:00.702 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 06:35:00.702 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:35:00.702 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:35:06.198 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.200 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.210 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.213 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.213 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.243 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.308 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.315 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.375 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.376 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.377 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.378 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.378 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.475 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.476 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.525 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.525 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.527 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.527 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.528 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.528 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.534 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.535 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.535 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.535 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.570 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.606 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.607 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.607 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:06.607 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:12.285 debug: registered for internal push
+12-31 06:35:12.288 debug: registered for internal push
+12-31 06:35:30.537 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:32.976 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 72 equal to packet size
+12-31 06:35:32.976 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 17TL_updatesTooLong
+12-31 06:35:32.976 debug: received internal push: wakeup network in background
+12-31 06:35:32.977 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f7b4fa1cac00): 11TL_msgs_ack(0x7e6457e6f070)
+12-31 06:35:38.553 debug: pausing network and timers by sleep time = 10000
+12-31 06:35:47.603 debug: pausing network and timers by sleep time = 10000
+12-31 06:36:46.070 debug: pausing network and timers by sleep time = 10000
+12-31 06:36:46.070 debug: pausing network and timers by sleep time = 10000
+12-31 06:37:18.340 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 72 equal to packet size
+12-31 06:37:18.340 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 17TL_updatesTooLong
+12-31 06:37:18.340 debug: received internal push: wakeup network in background
+12-31 06:37:18.341 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f81e574bc800): 11TL_msgs_ack(0x7e6457e49b40)
+12-31 06:37:19.431 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f81f6e560400): 24TL_ping_delay_disconnect(0x7e6467e92970)
+12-31 06:37:19.431 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) suspend
+12-31 06:37:19.433 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected with reason 0
+12-31 06:37:19.433 debug: push ping timeout
+12-31 06:37:19.688 debug: chihuahua: account0 push ping on wake-up
+12-31 06:37:19.688 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 06:37:19.701 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f81fb374bc00): 24TL_ping_delay_disconnect(0x7e6467e931b0)
+12-31 06:37:19.701 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 06:37:19.701 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f81fb374bc08): 24TL_ping_delay_disconnect(0x7e6467e931b0)
+12-31 06:37:19.740 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 06:37:19.740 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:37:19.740 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:37:19.740 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 06:37:19.741 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:37:19.741 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:37:30.687 debug: pausing network and timers by sleep time = 10000
+12-31 06:38:21.246 debug: pausing network and timers by sleep time = 10000
+12-31 06:39:22.323 debug: pausing network and timers by sleep time = 10000
+12-31 06:39:22.826 debug: pausing network and timers by sleep time = 10000
+12-31 06:39:31.682 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 72 equal to packet size
+12-31 06:39:31.682 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 17TL_updatesTooLong
+12-31 06:39:31.682 debug: received internal push: wakeup network in background
+12-31 06:39:31.683 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f8a3aed91800): 11TL_msgs_ack(0x7e6457e7edc0)
+12-31 06:39:43.204 debug: pausing network and timers by sleep time = 10000
+12-31 06:40:19.633 debug: chihuahua: account0 push ping on wake-up
+12-31 06:40:19.634 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f8d3a24dd400): 24TL_ping_delay_disconnect(0x7e6467e989d0)
+12-31 06:40:19.636 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 06:40:19.636 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:40:19.636 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:40:29.646 debug: pausing network and timers by sleep time = 10000
+12-31 06:43:19.634 debug: time for push ping
+12-31 06:43:19.634 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35f987a24dd400): 24TL_ping_delay_disconnect(0x7e6467e97cb0)
+12-31 06:43:19.636 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 06:43:19.636 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:43:19.636 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:43:23.339 debug: pausing network and timers by sleep time = 10000
+12-31 06:43:29.648 debug: pausing network and timers by sleep time = 10000
+12-31 06:46:13.753 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 72 equal to packet size
+12-31 06:46:13.753 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 17TL_updatesTooLong
+12-31 06:46:13.753 debug: received internal push: wakeup network in background
+12-31 06:46:13.755 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa35c147b000): 11TL_msgs_ack(0x7e6457ea5f60)
+12-31 06:46:16.408 debug: chihuahua: account0 push ping on wake-up
+12-31 06:46:16.408 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa386872b000): 24TL_ping_delay_disconnect(0x7e6467e95d30)
+12-31 06:46:16.418 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 06:46:16.418 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:46:16.418 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:46:21.064 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected with reason 1
+12-31 06:46:22.564 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) suspend
+12-31 06:46:22.564 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected with reason 0
+12-31 06:46:22.564 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa3e90625000): 24TL_ping_delay_disconnect(0x7e6467e92610)
+12-31 06:46:22.564 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected, don't send data
+12-31 06:46:26.569 debug: time for push ping
+12-31 06:46:26.569 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa4291a9fc00): 24TL_ping_delay_disconnect(0x7e6467e92610)
+12-31 06:46:26.569 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected, don't send data
+12-31 06:46:30.573 debug: time for push ping
+12-31 06:46:30.573 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa4692b02000): 24TL_ping_delay_disconnect(0x7e6467e92610)
+12-31 06:46:30.573 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected, don't send data
+12-31 06:46:32.575 debug: pausing network and timers by sleep time = 10000
+12-31 06:46:34.575 debug: time for push ping
+12-31 06:46:34.575 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa4a93333400): 24TL_ping_delay_disconnect(0x7e6467e92610)
+12-31 06:46:34.575 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected, don't send data
+12-31 06:46:38.577 debug: time for push ping
+12-31 06:46:38.578 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa4e93f7d000): 24TL_ping_delay_disconnect(0x7e6467e92610)
+12-31 06:46:38.578 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected, don't send data
+12-31 06:46:42.582 debug: time for push ping
+12-31 06:46:42.582 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa5294fdf400): 24TL_ping_delay_disconnect(0x7e6467e92610)
+12-31 06:46:42.582 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected, don't send data
+12-31 06:46:46.586 debug: time for push ping
+12-31 06:46:46.586 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa5696041800): 24TL_ping_delay_disconnect(0x7e6467e92610)
+12-31 06:46:46.586 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected, don't send data
+12-31 06:46:50.590 debug: time for push ping
+12-31 06:46:50.590 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa5a970a4000): 24TL_ping_delay_disconnect(0x7e6467e92610)
+12-31 06:46:50.590 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected, don't send data
+12-31 06:46:54.592 debug: time for push ping
+12-31 06:46:54.592 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa5e978d5000): 24TL_ping_delay_disconnect(0x7e6467e92610)
+12-31 06:46:54.592 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected, don't send data
+12-31 06:46:58.596 debug: time for push ping
+12-31 06:46:58.596 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa6298937400): 24TL_ping_delay_disconnect(0x7e6467e92610)
+12-31 06:46:58.596 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected, don't send data
+12-31 06:47:02.596 debug: time for push ping
+12-31 06:47:02.597 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connecting (10.0.2.2:5222)
+12-31 06:47:02.597 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa6698d50000): 24TL_ping_delay_disconnect(0x7e6467e98fd0)
+12-31 06:47:02.598 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected with reason 1
+12-31 06:47:03.513 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) suspend
+12-31 06:47:03.513 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected with reason 0
+12-31 06:47:03.513 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connecting (10.0.2.2:5222)
+12-31 06:47:03.515 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa6783d70c00): 24TL_ping_delay_disconnect(0x7e6467e97cb0)
+12-31 06:47:03.515 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected with reason 1
+12-31 06:47:06.976 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) suspend
+12-31 06:47:06.976 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected with reason 0
+12-31 06:47:06.976 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 06:47:06.976 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa6af9db2400): 24TL_ping_delay_disconnect(0x7e6467e996f0)
+12-31 06:47:06.978 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 06:47:06.978 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa6afa5e3404): 24TL_ping_delay_disconnect(0x7e6467e996f0)
+12-31 06:47:07.479 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 06:47:07.479 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:47:07.480 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:47:07.480 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 06:47:07.480 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:47:07.480 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:47:17.842 debug: pausing network and timers by sleep time = 10000
+12-31 06:47:23.353 debug: pausing network and timers by sleep time = 10000
+12-31 06:47:25.028 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 72 equal to packet size
+12-31 06:47:25.028 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 17TL_updatesTooLong
+12-31 06:47:25.028 debug: received internal push: wakeup network in background
+12-31 06:47:25.029 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fa7d076c8c00): 11TL_msgs_ack(0x7e6457ea58d0)
+12-31 06:47:36.053 debug: pausing network and timers by sleep time = 10000
+12-31 06:49:19.636 debug: chihuahua: account0 push ping on wake-up
+12-31 06:49:19.636 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35faefa2d0e800): 24TL_ping_delay_disconnect(0x7e6467e4f050)
+12-31 06:49:19.637 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 06:49:19.637 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:49:19.637 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:49:21.144 debug: registered for internal push
+12-31 06:49:31.157 debug: pausing network and timers by sleep time = 10000
+12-31 06:51:23.866 debug: pausing network and timers by sleep time = 10000
+12-31 06:51:24.364 debug: pausing network and timers by sleep time = 10000
+12-31 06:52:19.640 debug: chihuahua: account0 push ping on wake-up
+12-31 06:52:19.640 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fba3a3d70c00): 24TL_ping_delay_disconnect(0x7e6467e4f050)
+12-31 06:52:19.643 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 06:52:19.643 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:52:19.643 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:52:31.159 debug: pausing network and timers by sleep time = 10000
+12-31 06:55:19.639 debug: chihuahua: account0 push ping on wake-up
+12-31 06:55:19.639 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fc57a3958000): 24TL_ping_delay_disconnect(0x7e6467e960f0)
+12-31 06:55:19.641 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 06:55:19.641 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:55:19.641 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:55:24.380 debug: pausing network and timers by sleep time = 10000
+12-31 06:55:29.650 debug: pausing network and timers by sleep time = 10000
+12-31 06:58:19.639 debug: chihuahua: account0 push ping on wake-up
+12-31 06:58:19.639 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fd0ba3958000): 24TL_ping_delay_disconnect(0x7e6467e7db50)
+12-31 06:58:19.641 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 06:58:19.641 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 06:58:19.641 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 06:58:21.155 debug: registered for internal push
+12-31 06:59:24.891 debug: pausing network and timers by sleep time = 10000
+12-31 07:01:19.640 debug: chihuahua: account0 push ping on wake-up
+12-31 07:01:19.640 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fdbfa3d70c00): 24TL_ping_delay_disconnect(0x7e6467e988b0)
+12-31 07:01:19.642 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 07:01:19.642 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 07:01:19.642 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 07:02:06.238 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:02:06.283 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:02:06.289 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.289 debug: connection(0x7e62f7e3b420, account0, dc2, type 1) new session created (first message id: 0x6b35fdee3ef9dc00, server salt: 0xc676939901447e1, unique id: 0x60d3dc0fb659ed80)
+12-31 07:02:06.306 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.311 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.317 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.322 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.326 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.328 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.348 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.353 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.356 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.361 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.365 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.370 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.375 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.379 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.382 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.386 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.391 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.395 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.399 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.404 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.409 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.415 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.420 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.426 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.431 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.435 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.440 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.445 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.449 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:06.649 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:02:06.649 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fdeea624dc00): 24TL_ping_delay_disconnect(0x7e6467e7c1d0)
+12-31 07:02:06.650 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) suspend
+12-31 07:02:06.650 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) disconnected with reason 0
+12-31 07:02:06.650 debug: push ping timeout
+12-31 07:02:08.069 debug: chihuahua: account0 push ping on wake-up
+12-31 07:02:08.069 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:02:08.070 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fdf011eb8400): 24TL_ping_delay_disconnect(0x7e6467e86cd0)
+12-31 07:02:08.073 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 07:02:08.073 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fdf012b02000): 24TL_ping_delay_disconnect(0x7e6467e86cd0)
+12-31 07:02:08.074 debug: registered for internal push
+12-31 07:02:08.189 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 07:02:08.189 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 07:02:08.189 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 07:02:08.189 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 07:02:08.189 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received object 7TL_pong
+12-31 07:02:08.189 debug: connection(0x7e62f7ef0500, account0, dc2, type 8) received push ping
+12-31 07:02:16.423 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.423 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.426 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.456 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.456 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.459 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.487 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.487 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.488 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.489 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.489 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.488 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.489 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.489 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.489 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.494 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.494 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.494 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.494 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.494 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.494 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.495 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.550 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.550 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.590 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.591 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.591 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.591 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.591 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:16.613 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:18.249 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:23.461 debug: registered for internal push
+12-31 07:02:23.462 debug: registered for internal push
+12-31 07:02:33.481 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:33.483 debug: pausing network and timers by sleep time = 10000
+12-31 07:02:53.326 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:02:53.326 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:02:53.327 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fe1d53b64800): 24TL_ping_delay_disconnect(0x7e6467e4e870)
+12-31 07:02:53.328 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) suspend
+12-31 07:02:53.328 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) disconnected with reason 0
+12-31 07:02:53.328 debug: push ping timeout
+12-31 07:02:53.355 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:02:53.361 debug: connection(0x7e62f7e57d30, account0, dc2, type 1) new session created (first message id: 0x6b35fe1d547ae000, server salt: 0xc676939901447e1, unique id: 0x2f2c95d6bed6249f)
+12-31 07:02:53.363 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.370 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.375 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.381 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.393 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.399 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.402 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.406 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.423 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.427 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.430 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.434 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.437 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.441 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.446 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.451 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.454 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.458 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.463 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.467 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.470 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.475 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.479 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.483 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.487 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.492 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.495 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.498 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.504 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.509 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:02:53.572 debug: chihuahua: account0 push ping on wake-up
+12-31 07:02:53.572 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:02:53.574 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fe1d92f1ac00): 24TL_ping_delay_disconnect(0x7e6467e7be70)
+12-31 07:02:53.574 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 07:02:53.574 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fe1d92f1ac0c): 24TL_ping_delay_disconnect(0x7e6467e7bf90)
+12-31 07:02:53.576 debug: registered for internal push
+12-31 07:02:53.580 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 07:02:53.581 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) received object 7TL_pong
+12-31 07:02:53.581 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) received push ping
+12-31 07:02:53.581 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 07:02:53.581 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) received object 7TL_pong
+12-31 07:02:53.581 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) received push ping
+12-31 07:03:03.364 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.459 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.460 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.460 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.460 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.491 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.491 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.491 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.491 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.492 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.523 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.523 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.523 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.524 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.524 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.524 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.524 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.524 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.555 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.555 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.555 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.555 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.555 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.556 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.556 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.556 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.587 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.587 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.587 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.587 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:03.587 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:04.329 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:09.603 debug: registered for internal push
+12-31 07:03:09.606 debug: registered for internal push
+12-31 07:03:19.621 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:19.621 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:22.868 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) received message len 72 equal to packet size
+12-31 07:03:22.868 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) received object 17TL_updatesTooLong
+12-31 07:03:22.868 debug: received internal push: wakeup network in background
+12-31 07:03:22.869 debug: connection(0x7e62f7e576c0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fe3ade76c800): 11TL_msgs_ack(0x7e6457e7b780)
+12-31 07:03:26.504 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:03:26.540 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:03:26.547 debug: connection(0x7e62f7e576c0, account0, dc2, type 1) new session created (first message id: 0x6b35fe3e83958000, server salt: 0xc676939901447e1, unique id: 0x4f384a0a50ef979d)
+12-31 07:03:26.547 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.556 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.565 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.572 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.580 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.585 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.588 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.591 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.610 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.615 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.620 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.623 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.627 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.630 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.634 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.638 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.642 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.647 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.650 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.654 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.658 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.662 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.666 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.671 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.674 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.678 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.682 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.686 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.690 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.694 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:03:26.757 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:03:26.758 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fe3ec20c4c00): 24TL_ping_delay_disconnect(0x7e6467e7bd50)
+12-31 07:03:26.758 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) suspend
+12-31 07:03:26.758 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) disconnected with reason 0
+12-31 07:03:26.758 debug: push ping timeout
+12-31 07:03:26.760 debug: registered for internal push
+12-31 07:03:26.799 debug: chihuahua: account0 push ping on wake-up
+12-31 07:03:26.799 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:03:26.799 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fe3ecc8b4400): 24TL_ping_delay_disconnect(0x7e6467e7bd50)
+12-31 07:03:26.800 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 07:03:26.800 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fe3ecccccc04): 24TL_ping_delay_disconnect(0x7e6467e7bd50)
+12-31 07:03:26.805 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 07:03:26.805 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) received object 7TL_pong
+12-31 07:03:26.805 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) received push ping
+12-31 07:03:26.805 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 07:03:26.805 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) received object 7TL_pong
+12-31 07:03:26.805 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) received push ping
+12-31 07:03:36.550 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.643 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.643 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.643 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.643 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.675 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.675 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.675 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.675 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.708 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.708 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.708 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.708 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.708 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.708 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.708 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.708 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.739 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.739 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.739 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.739 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.739 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.740 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.740 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.740 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.771 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.771 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.771 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.771 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.771 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:36.771 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:37.481 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:42.777 debug: registered for internal push
+12-31 07:03:42.778 debug: registered for internal push
+12-31 07:03:52.793 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:52.794 debug: pausing network and timers by sleep time = 10000
+12-31 07:03:55.776 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) received message len 72 equal to packet size
+12-31 07:03:55.776 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) received object 17TL_updatesTooLong
+12-31 07:03:55.776 debug: received internal push: wakeup network in background
+12-31 07:03:55.777 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fe5bc6e97800): 11TL_msgs_ack(0x7e6457e7b5c0)
+12-31 07:04:07.299 debug: pausing network and timers by sleep time = 10000
+12-31 07:04:58.005 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) received message len 72 equal to packet size
+12-31 07:04:58.005 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) received object 17TL_updatesTooLong
+12-31 07:04:58.005 debug: received internal push: wakeup network in background
+12-31 07:04:58.006 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fe9a01893800): 11TL_msgs_ack(0x7e6457e7b5c0)
+12-31 07:04:59.278 debug: connection(0x7e62f7e569e0, account0, dc2, type 8) disconnected with reason 1
+12-31 07:05:36.358 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:05:36.374 debug: connection(0x75920310f310, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:05:36.383 debug: connection(0x75920310f310, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fec061062400): 24TL_ping_delay_disconnect(0x7591a30fc1d0)
+12-31 07:05:36.385 debug: connection(0x75920310f310, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 07:05:36.385 debug: connection(0x75920310f310, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fec0628f5c00): 24TL_ping_delay_disconnect(0x7591a30fc1d0)
+12-31 07:05:36.405 debug: connection(0x75920310f310, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 07:05:36.407 debug: connection(0x75920310f310, account0, dc2, type 8) received object 7TL_pong
+12-31 07:05:36.407 debug: connection(0x75920310f310, account0, dc2, type 8) received push ping
+12-31 07:05:36.407 debug: connection(0x75920310f310, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 07:05:36.411 debug: connection(0x75920310f310, account0, dc2, type 8) received object 7TL_pong
+12-31 07:05:36.411 debug: connection(0x75920310f310, account0, dc2, type 8) received push ping
+12-31 07:05:36.424 debug: connection(0x759203110cd0, account0, dc2, type 1) new session created (first message id: 0x6b35fec069374c00, server salt: 0xc676939901447e1, unique id: 0x42a1e88c0e29861a)
+12-31 07:05:36.602 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:05:36.642 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:36.695 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:36.830 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.002 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.054 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.111 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.192 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.254 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.372 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.394 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.418 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.439 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.485 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.523 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.556 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.582 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.601 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.624 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.643 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.661 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.683 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.705 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.734 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.789 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.823 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.852 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:37.900 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:38.029 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:38.051 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:38.080 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:05:38.635 debug: registered for internal push
+12-31 07:05:39.217 debug: registered for internal push
+12-31 07:05:39.220 debug: registered for internal push
+12-31 07:05:47.240 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.551 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.579 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.611 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.611 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.612 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.612 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.612 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.729 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.729 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.729 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.730 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.738 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.738 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.739 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.739 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.739 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.739 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.739 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.739 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.765 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.765 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.796 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.825 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.921 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.924 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:47.952 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:48.113 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:48.113 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:48.145 debug: pausing network and timers by sleep time = 10000
+12-31 07:05:48.177 debug: pausing network and timers by sleep time = 10000
+12-31 07:06:07.512 debug: pausing network and timers by sleep time = 10000
+12-31 07:06:07.513 debug: pausing network and timers by sleep time = 10000
+12-31 07:06:10.594 debug: connection(0x75920310f310, account0, dc2, type 8) received message len 72 equal to packet size
+12-31 07:06:10.594 debug: connection(0x75920310f310, account0, dc2, type 8) received object 17TL_updatesTooLong
+12-31 07:06:10.594 debug: received internal push: wakeup network in background
+12-31 07:06:10.595 debug: connection(0x75920310f310, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35fee29851ec00): 11TL_msgs_ack(0x759313125140)
+12-31 07:06:21.769 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:12.650 debug: connection(0x75920310f310, account0, dc2, type 8) received message len 72 equal to packet size
+12-31 07:07:12.650 debug: connection(0x75920310f310, account0, dc2, type 8) received object 17TL_updatesTooLong
+12-31 07:07:12.650 debug: received internal push: wakeup network in background
+12-31 07:07:12.651 debug: connection(0x75920310f310, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff20a6a7f000): 11TL_msgs_ack(0x759313125140)
+12-31 07:07:16.451 debug: connection(0x75920310f310, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff247374bc00): 24TL_ping_delay_disconnect(0x7591a3139730)
+12-31 07:07:16.451 debug: connection(0x75920310f310, account0, dc2, type 8) suspend
+12-31 07:07:16.451 debug: connection(0x75920310f310, account0, dc2, type 8) disconnected with reason 0
+12-31 07:07:16.451 debug: push ping timeout
+12-31 07:07:17.758 debug: chihuahua: account0 push ping on wake-up
+12-31 07:07:17.759 debug: connection(0x75920310f310, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:07:17.772 debug: connection(0x75920310f310, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff25c5a1cc00): 24TL_ping_delay_disconnect(0x7591a3139a30)
+12-31 07:07:17.775 debug: connection(0x75920310f310, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 07:07:17.775 debug: connection(0x75920310f310, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff25c6666800): 24TL_ping_delay_disconnect(0x7591a3139a30)
+12-31 07:07:17.794 debug: connection(0x75920310f310, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 07:07:17.794 debug: connection(0x75920310f310, account0, dc2, type 8) received object 7TL_pong
+12-31 07:07:17.794 debug: connection(0x75920310f310, account0, dc2, type 8) received push ping
+12-31 07:07:17.794 debug: connection(0x75920310f310, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 07:07:17.794 debug: connection(0x75920310f310, account0, dc2, type 8) received object 7TL_pong
+12-31 07:07:17.794 debug: connection(0x75920310f310, account0, dc2, type 8) received push ping
+12-31 07:07:27.585 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:07:27.623 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:07:27.629 debug: connection(0x7592031146c0, account0, dc2, type 1) new session created (first message id: 0x6b35ff2f974bc800, server salt: 0xc676939901447e1, unique id: 0x2eec149f39c96546)
+12-31 07:07:27.629 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.637 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.643 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.648 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.650 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.654 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.660 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.679 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.682 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.684 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.688 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.692 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.697 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.701 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.704 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.709 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.714 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.719 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.723 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.728 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.732 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.736 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.741 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.745 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.749 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.753 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.758 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.763 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.768 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.772 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:27.990 debug: connection(0x7592031a94a0, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:07:27.991 debug: connection(0x7592031a94a0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff2ffdb22c00): 24TL_ping_delay_disconnect(0x7591a312a6d0)
+12-31 07:07:27.991 debug: connection(0x7592031a94a0, account0, dc2, type 8) suspend
+12-31 07:07:27.991 debug: connection(0x7592031a94a0, account0, dc2, type 8) disconnected with reason 0
+12-31 07:07:27.991 debug: push ping timeout
+12-31 07:07:29.593 debug: chihuahua: account0 push ping on wake-up
+12-31 07:07:29.593 debug: connection(0x7592031a94a0, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:07:29.596 debug: connection(0x7592031a94a0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff3198937400): 24TL_ping_delay_disconnect(0x7591a31338b0)
+12-31 07:07:29.598 debug: connection(0x7592031a94a0, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 07:07:29.598 debug: connection(0x7592031a94a0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff3199168800): 24TL_ping_delay_disconnect(0x7591a31338b0)
+12-31 07:07:29.603 debug: registered for internal push
+12-31 07:07:29.615 debug: connection(0x7592031a94a0, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 07:07:29.615 debug: connection(0x7592031a94a0, account0, dc2, type 8) received object 7TL_pong
+12-31 07:07:29.615 debug: connection(0x7592031a94a0, account0, dc2, type 8) received push ping
+12-31 07:07:29.615 debug: connection(0x7592031a94a0, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 07:07:29.615 debug: connection(0x7592031a94a0, account0, dc2, type 8) received object 7TL_pong
+12-31 07:07:29.615 debug: connection(0x7592031a94a0, account0, dc2, type 8) received push ping
+12-31 07:07:31.139 debug: connection(0x7592031a94a0, account0, dc2, type 8) suspend
+12-31 07:07:31.139 debug: connection(0x7592031a94a0, account0, dc2, type 8) disconnected with reason 0
+12-31 07:07:31.139 debug: connection(0x7592031a94a0, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:07:31.146 debug: connection(0x7592031a94a0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff3325604400): 24TL_ping_delay_disconnect(0x7591a3139af0)
+12-31 07:07:31.149 debug: connection(0x7592031a94a0, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 07:07:31.149 debug: connection(0x7592031a94a0, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff332624dc00): 24TL_ping_delay_disconnect(0x7591a3139af0)
+12-31 07:07:31.195 debug: connection(0x7592031a94a0, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 07:07:31.196 debug: connection(0x7592031a94a0, account0, dc2, type 8) received object 7TL_pong
+12-31 07:07:31.196 debug: connection(0x7592031a94a0, account0, dc2, type 8) received push ping
+12-31 07:07:31.196 debug: connection(0x7592031a94a0, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 07:07:31.196 debug: connection(0x7592031a94a0, account0, dc2, type 8) received object 7TL_pong
+12-31 07:07:31.196 debug: connection(0x7592031a94a0, account0, dc2, type 8) received push ping
+12-31 07:07:37.818 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.818 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.818 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.819 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.819 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.841 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.842 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.842 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.842 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.842 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.842 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.842 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.842 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.905 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.905 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.905 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.905 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.905 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.938 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.938 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.939 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.940 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.940 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.940 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.940 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.940 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.940 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.940 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.940 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:37.940 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:41.654 debug: pausing network and timers by sleep time = 10000
+12-31 07:07:44.123 debug: registered for internal push
+12-31 07:07:44.124 debug: registered for internal push
+12-31 07:07:55.673 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:07:55.703 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:07:55.708 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.709 debug: connection(0x7592031146c0, account0, dc2, type 1) new session created (first message id: 0x6b35ff4bae147c00, server salt: 0xc676939901447e1, unique id: 0x130e99bc4b0d210f)
+12-31 07:07:55.716 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.727 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.731 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.736 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.738 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.756 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.759 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.763 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.766 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.770 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.774 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.777 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.781 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.784 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.789 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.793 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.796 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.800 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.804 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.809 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.813 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.817 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.820 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.825 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.829 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.834 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.838 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.842 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:07:55.846 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:05.753 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.840 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.841 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.872 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.904 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.904 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.905 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.905 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.936 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.936 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.937 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.937 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.937 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.937 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.969 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.969 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.969 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.969 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.969 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.969 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.970 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.970 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.970 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.970 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.971 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.971 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.971 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.971 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.971 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.971 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:05.971 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:11.946 debug: registered for internal push
+12-31 07:08:11.953 debug: registered for internal push
+12-31 07:08:22.281 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:27.444 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:08:27.494 debug: current dc id = 2, time difference = 0, registered for push = 1
+12-31 07:08:27.501 debug: connection(0x759203110660, account0, dc2, type 1) new session created (first message id: 0x6b35ff6b75810800, server salt: 0xc676939901447e1, unique id: 0x4e19251956fa8a24)
+12-31 07:08:27.501 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.513 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.520 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.526 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.531 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.536 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.560 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.563 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.569 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.573 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.578 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.583 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.586 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.592 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.596 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.599 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.603 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.607 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.613 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.617 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.622 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.626 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.631 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.635 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.639 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.642 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.647 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.652 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.656 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.660 debug: current dc id = 2, time difference = 0, registered for push = 0
+12-31 07:08:27.863 debug: connection(0x7592031a9b10, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:08:27.863 debug: connection(0x7592031a9b10, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff6bdced9400): 24TL_ping_delay_disconnect(0x7591a312a970)
+12-31 07:08:27.863 debug: connection(0x7592031a9b10, account0, dc2, type 8) suspend
+12-31 07:08:27.864 debug: connection(0x7592031a9b10, account0, dc2, type 8) disconnected with reason 0
+12-31 07:08:27.864 debug: push ping timeout
+12-31 07:08:28.932 debug: chihuahua: account0 push ping on wake-up
+12-31 07:08:28.932 debug: connection(0x7592031a9b10, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:08:28.955 debug: connection(0x7592031a9b10, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff6cf47ae000): 24TL_ping_delay_disconnect(0x7591a3131930)
+12-31 07:08:28.955 debug: connection(0x7592031a9b10, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 07:08:28.955 debug: connection(0x7592031a9b10, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff6cf47ae00c): 24TL_ping_delay_disconnect(0x7591a3131930)
+12-31 07:08:28.963 debug: registered for internal push
+12-31 07:08:28.994 debug: connection(0x7592031a9b10, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 07:08:28.994 debug: connection(0x7592031a9b10, account0, dc2, type 8) received object 7TL_pong
+12-31 07:08:28.994 debug: connection(0x7592031a9b10, account0, dc2, type 8) received push ping
+12-31 07:08:28.994 debug: connection(0x7592031a9b10, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 07:08:28.994 debug: connection(0x7592031a9b10, account0, dc2, type 8) received object 7TL_pong
+12-31 07:08:28.994 debug: connection(0x7592031a9b10, account0, dc2, type 8) received push ping
+12-31 07:08:37.585 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.585 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.679 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.680 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.680 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.680 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.681 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.681 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.681 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.681 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.682 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.808 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.809 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.810 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.810 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.810 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.810 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.810 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.810 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.810 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.810 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.810 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.811 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.812 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.812 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.812 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.840 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.840 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.840 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:37.840 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:39.090 debug: pausing network and timers by sleep time = 10000
+12-31 07:08:43.844 debug: registered for internal push
+12-31 07:08:43.850 debug: registered for internal push
+12-31 07:08:45.304 debug: connection(0x7592031a9b10, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff7d4dd2f400): 24TL_ping_delay_disconnect(0x7591a313e5f0)
+12-31 07:08:45.306 debug: connection(0x7592031a9b10, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 07:08:45.306 debug: connection(0x7592031a9b10, account0, dc2, type 8) received object 7TL_pong
+12-31 07:08:45.306 debug: connection(0x7592031a9b10, account0, dc2, type 8) received push ping
+12-31 07:08:55.524 debug: pausing network and timers by sleep time = 10000
+12-31 07:09:01.045 debug: connection(0x7592031a9b10, account0, dc2, type 8) received message len 72 equal to packet size
+12-31 07:09:01.045 debug: connection(0x7592031a9b10, account0, dc2, type 8) received object 17TL_updatesTooLong
+12-31 07:09:01.045 debug: received internal push: wakeup network in background
+12-31 07:09:01.046 debug: connection(0x7592031a9b10, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff8d0bc6a800): 11TL_msgs_ack(0x759313141a00)
+12-31 07:09:03.346 debug: pausing network and timers by sleep time = 10000
+12-31 07:09:03.644 debug: connection(0x7592031a9b10, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff8fa4dd3000): 24TL_ping_delay_disconnect(0x7591a3139fd0)
+12-31 07:09:03.644 debug: connection(0x7592031a9b10, account0, dc2, type 8) suspend
+12-31 07:09:03.644 debug: connection(0x7592031a9b10, account0, dc2, type 8) disconnected with reason 0
+12-31 07:09:03.644 debug: push ping timeout
+12-31 07:09:03.958 debug: chihuahua: account0 push ping on wake-up
+12-31 07:09:03.958 debug: connection(0x7592031a9b10, account0, dc2, type 8) connecting (10.0.2.2:46545)
+12-31 07:09:03.961 debug: connection(0x7592031a9b10, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff8ff6041800): 24TL_ping_delay_disconnect(0x7591a313eef0)
+12-31 07:09:04.097 debug: connection(0x7592031a9b10, account0, dc2, type 8) connected to 10.0.2.2:46545
+12-31 07:09:04.097 debug: connection(0x7592031a9b10, account0, dc2, type 8) send message (session: 0x2336d678882f2abc, seqno: 0, messageid: 0x6b35ff9018d50000): 24TL_ping_delay_disconnect(0x7591a313e170)
+12-31 07:09:04.480 debug: connection(0x7592031a9b10, account0, dc2, type 8) received message len 88 but packet larger 177
+12-31 07:09:04.480 debug: connection(0x7592031a9b10, account0, dc2, type 8) received object 7TL_pong
+12-31 07:09:04.480 debug: connection(0x7592031a9b10, account0, dc2, type 8) received push ping
+12-31 07:09:04.480 debug: connection(0x7592031a9b10, account0, dc2, type 8) received message len 88 equal to packet size
+12-31 07:09:04.480 debug: connection(0x7592031a9b10, account0, dc2, type 8) received object 7TL_pong
+12-31 07:09:04.480 debug: connection(0x7592031a9b10, account0, dc2, type 8) received push ping
+12-31 07:09:14.917 debug: pausing network and timers by sleep time = 10000

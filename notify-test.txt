@@ -1,0 +1,52 @@
+06:34:27 INFO com.chihuahua.messenger: Android 15, the new code, the account that notifies is in slot 0
+06:35:25 PASS both accounts are logged in, and registered for signals: 4 registrations; on the screen: Welcome to Telegram | Start messaging by tapping the pencil button in the bottom right corner. | Chihuahua 1 | More options | Search Chats | New Message | Post Story | Chats | Setup | Settings | Profi
+06:35:25 PASS the connection service runs: foreground
+06:35:27 PASS nothing blocked: the app says nothing on opening
+06:35:27 PASS no crash or freeze at the start: process ended: USER REQUESTED
+06:35:35 PASS Just left: 5 s after leaving the app: shown after 2.1 s (signalled)
+06:35:38 PASS Second message: right after the first: shown after 3.2 s (sent down the open main connection)
+06:37:19 PASS Left long ago: 2 minutes after leaving: shown after 1.0 s (signalled)
+06:38:08 INFO 2-check-page: the page says: Go back | Notification check | Right now | Connected — notifications are working | Connected — notifications are working | Nothing on this phone or in this app blocks them. | Nothing on this phone or in this app blocks them. | This phone | Background service: running | running | Background service | Service type Android read: specialUse | specialUse | Service type Android read | Notifications allowed: yes | yes | Notifications allowed | Line in the notification bar: shown | shown | Line in the notification bar | Battery unrestricted: yes | yes | Battery unrestricted | Exact wake-ups allowed: yes | yes | Exact wake-ups allowed | Last 3-minute check: not yet | not yet | Last 3-minute check | Next check: 06:40 | 06:40 | Next check | Network: Wi-Fi · changed 06:34 | Wi-Fi · changed 06:34 | Network | Accounts that notify | Receiver: connected | connected | Receiver | Receiver: connected since 06:37 · last answer 06:37 Messages last fetched 06:37 Signal for new messages confirmed by Telegram 06:35, last one 06:37 Last notification shown 06:37 Private chats on · Groups on · Channels on Reconnected 2 times since 06:34  1 account has notifications off and is not kept connected in the background. | Receiver: connected since 06:37 · last answer 06:37 Messages last fetched 06:37 Signal for new messages confirmed by Telegram 06:35, last one 06:37 Last notification shown 06:37 Private chats on · Groups on · Channels on Reconnected 2 times since 06:34  1 account has notifications off and is not kept connected in the background. | Web tabs  | Test | Send a test notification | Send a test notification | Check the connection now | Check the connection now
+06:38:11 PASS the check page: nothing blocked, signals confirmed
+06:38:31 INFO the phone goes to sleep: Now forced in to deep idle mode
+06:39:33 PASS Phone asleep: one minute into deep sleep: shown after 2.1 s (signalled)
+06:46:13 INFO still asleep: state IDLE
+06:46:15 PASS Phone asleep long: 8 minutes into deep sleep: shown after 2.0 s (signalled)
+06:47:04 PASS Network back: the message sent in between: shown 4.1 s after switching it on again
+06:47:26 PASS Network back a while: signalled as before: shown after 1.1 s (signalled)
+06:49:21 PASS No signal 1: found by the 3-minute check: shown after 85.4 s (not signalled)
+06:51:14 PASS No signal 2: found by the 3-minute check: shown after 83.3 s (not signalled)
+06:52:21 PASS No signal 3: found by the 3-minute check: shown after 36.6 s (not signalled)
+06:55:15 PASS No signal 4: found by the 3-minute check: shown after 144.3 s (not signalled)
+06:58:22 PASS No signal 5: found by the 3-minute check: shown after 156.4 s (not signalled)
+06:58:22 PASS the app noticed that signals are missing and stays connected: for 12.0 hours
+06:58:43 PASS No signal, noticed: straight down the main connection: shown after 1.0 s (sent down the open main connection)
+07:02:04 PASS No signal, later: still at once: shown after 1.0 s (sent down the open main connection)
+07:03:24 PASS Killed: 30 s after Android ended the app: shown after 2.1 s (signalled)
+07:03:25 PASS update installed: Serving...
+Performing Incremental Install
+Success
+Install command complete in 717 ms
+07:03:57 PASS Updated: 30 s after an update, app not opened: shown after 2.2 s (signalled)
+07:04:58 PASS Updated a while ago: app still not opened: shown after 1.0 s (signalled)
+07:05:29 INFO firewall up again: 0 s after the restart, before the phone was ready
+07:05:40 PASS phone restarted: the connection service runs again: after 11 s
+07:06:12 PASS Restarted: phone restarted, app not opened: shown after 2.1 s (signalled)
+07:07:15 PASS Restarted a while ago: app still not opened: shown after 2.2 s (signalled)
+07:07:15 PASS no crash or freeze so far: process ended: PACKAGE UPDATED, SIGNALED, USER REQUESTED
+07:07:36 PASS 5-private-chats-off: the app says so on opening: Notifications are blocked | Private chats are switched off for Receiver.
+07:07:45 PASS Fix it switches private chats on: EnableAll2 = 0
+07:07:54 PASS Private chats on again: shown: shown after 1.0 s (sent down the open main connection)
+07:08:04 PASS 6-no-account: the app says so on opening: Notifications are blocked | Notifications are switched off for every account in this app.
+07:08:22 PASS Not now: it does not ask again the same day
+07:08:36 PASS 7-phone-switch-off: the app says so on opening: Notifications are blocked | This phone has notifications switched off for Chihuahua 1.
+07:08:45 PASS Fix it opens the phone's settings for it: topResumedActivity=ActivityRecord{8c93ac6 u0 com.android.settings/.Settings$AppNotificationSettingsActivity t15}
+07:08:53 PASS switched on there: nothing left to say
+07:09:03 PASS Phone's switch on again: shown: shown after 2.1 s (signalled)
+07:09:03 PASS no crash or freeze with notifications switched off: process ended: USER REQUESTED, USER REQUESTED, USER REQUESTED
+07:09:53 INFO 8-check-page-end: the page says: Go back | Notification check | Right now | Connected — notifications are working | Connected — notifications are working | Nothing on this phone or in this app blocks them. | Nothing on this phone or in this app blocks them. | This phone | Background service: running | running | Background service | Service type Android read: specialUse | specialUse | Service type Android read | Notifications allowed: yes | yes | Notifications allowed | Line in the notification bar: shown | shown | Line in the notification bar | Battery unrestricted: yes | yes | Battery unrestricted | Exact wake-ups allowed: yes | yes | Exact wake-ups allowed | Last 3-minute check: not yet | not yet | Last 3-minute check | Next check: 07:12 | 07:12 | Next check | Network: Wi-Fi | Wi-Fi | Network | Accounts that notify | Receiver: connected | connected | Receiver | Receiver: connected since 07:09 · last answer 07:09 Messages last fetched 07:09 Signal for new messages confirmed by Telegram 07:08, last one 07:09 Last notification shown 07:09 Private chats on · Groups on · Channels on Reconnected 1 time since 07:08  1 account has notifications off and is not kept connected in the background. | Receiver: connected since 07:09 · last answer 07:09 Messages last fetched 07:09 Signal for new messages confirmed by Telegram 07:08, last one 07:09 Last notification shown 07:09 Private chats on · Groups on · Channels on Reconnected 1 time since 07:08  1 account has notifications off and is not kept connected in the background. | Web tabs  | Test | Send a test notification | Send a test notification | Check the connection now | Check the connection now
+07:09:56 INFO calls the stand-in did not know: 0xb81b93d4 21x, 0x56655768 16x, 0xc4a353ee 16x, 0xc0977421 15x, 0xeeb0d625 12x, 0x6a3f8d65 12x, 0x800fd57d 8x, 0xd5a5d3a1 7x, 0xe470bcfd 7x, 0x4d392343 6x, 0x16fcc2cb 6x, 0xeb2b4cf6 6x, 0xdaeda864 6x, 0xb60f5918 6x, 0x18dea0ac 6x
+07:09:56 INFO contact with the real Telegram: none: the phone's firewall refused 1465 packets
+07:09:56 INFO seconds until shown: Just left: 2.1; Second message: 3.2; Left long ago: 1.0; Phone asleep: 2.1; Phone asleep long: 2.0; While offline: 4.1; Network back a while: 1.1; No signal 1: 85.4; No signal 2: 83.3; No signal 3: 36.6; No signal 4: 144.3; No signal 5: 156.4; No signal, noticed: 1.0; No signal, later: 1.0; Killed: 2.1; Updated: 2.2; Updated a while ago: 1.0; Restarted: 2.1; Restarted a while ago: 2.2; Private chats on again: 1.0; Phone's switch on again: 2.1
+07:09:56 INFO result: all checks passed
+07:10:00 INFO errors the app caught itself: 7 kinds, 0 with our own code in them
