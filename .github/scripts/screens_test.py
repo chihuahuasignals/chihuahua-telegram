@@ -121,6 +121,12 @@ def close():
     time.sleep(3)
 
 
+def how_is_the_phone(when):
+    """What it is busy with, in case a screen hangs."""
+    out = sh("cat /proc/loadavg; grep -E 'MemTotal|MemAvailable' /proc/meminfo; top -b -n 1 -m 5 -q -o PID,%CPU,RES,ARGS", timeout=40)
+    note("INFO", f"the phone {when}", " | ".join(re.sub(r"\s+", " ", l).strip() for l in out.splitlines() if l.strip())[:600])
+
+
 def main():
     n.Server = Server
     tg = n.Telegram()
@@ -136,15 +142,16 @@ def main():
             time.sleep(0.5)
     time.sleep(8)
     shot("1-chats")
-    menu(6000000001, "2-many-commands")
-    sh("input swipe 540 2000 540 900 400")                              # the rest of the list
-    time.sleep(2)
-    shot("3-many-commands-scrolled")
-    check(any(t == "/help" for t, *_ in rows(BOTS[6000000001][1])), "Many commands: the last one is there after scrolling")
+    menu(6000000002, "2-few-commands")
     close()
-    menu(6000000002, "4-few-commands")
+    menu(6000000003, "3-long-lines")
     close()
-    menu(6000000003, "5-long-lines")
+    menu(6000000001, "4-many-commands")
+    how_is_the_phone("with the menu open")
+    tap("Bot menu")                                                     # closes it
+    tap("Bot menu")                                                     # and once more
+    again = rows(BOTS[6000000001][1])
+    note("INFO", "opened a second time", " ".join(f"{t}@{top}-{bottom}" for t, top, bottom in again))
     close()
     # with the keyboard open
     open_chat(6000000001)
@@ -152,12 +159,21 @@ def main():
     if check(field is not None, "there is a field to write in", "" if field else " | ".join(t for t, *_ in nodes() if t)[:400]):
         sh(f"input tap {(field[1] + field[3]) // 2} {(field[2] + field[4]) // 2}")
         time.sleep(3)
-        shot("6-keyboard")
+        shot("5-keyboard")
         tap("Bot menu")
         time.sleep(2)
-        shot("7-keyboard-menu")
-        seen = rows(BOTS[6000000001][1])
-        note("INFO", "with the keyboard open", " ".join(f"{t}@{top}-{bottom}" for t, top, bottom in seen))
+        shot("6-keyboard-menu")
+        note("INFO", "with the keyboard open", " ".join(f"{t}@{top}-{bottom}" for t, top, bottom in rows(BOTS[6000000001][1])))
+    close()
+    # the rest of the list
+    open_chat(6000000001)
+    tap("Bot menu")
+    c.save_log("system-log")
+    sh("input swipe 540 1900 540 1300 600", timeout=60)
+    time.sleep(3)
+    how_is_the_phone("after scrolling the menu")
+    shot("7-scrolled")
+    check(any(t == "/help" for t, *_ in rows(BOTS[6000000001][1])), "Many commands: the last one is there after scrolling")
     c.no_crash("at the end")
     note("INFO", "calls the stand-in did not know", ", ".join(f"{k:#x} {v}x" for k, v in sorted(tg.server.unknown.items(), key=lambda x: -x[1])[:15]))
 

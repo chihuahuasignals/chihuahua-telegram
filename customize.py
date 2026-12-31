@@ -2860,9 +2860,10 @@ def patch_bot_menu():
     the eighth so it is clear that there are more. Its text is smaller (14 and 13 instead of 16 and
     14) and its rows a little tighter, so the seven take about the room six had.
 
-    Telegram measures the first four rows that are laid out; before there are any it assumes 36 dp
-    each, which is too little to lay out seven when some descriptions take two lines. So before the
-    first layout there is room for two lines in each, and rows not laid out yet count as average."""
+    Telegram first assumes 36 dp for each row and then measures the ones that happen to be laid out,
+    but the list keeps its place when its padding changes, so what it opens with is the assumption.
+    Here the first seven are measured apart, before the list is laid out: a description can take one
+    line or two, and the result no longer depends on what is scrolled into view."""
     edit("TMessagesProj/src/main/java/org/telegram/ui/Components/ChatActivityEnterView.java", [
         ("""        final int viewsCount = botCommandsMenuContainer.listView.getChildCount();
         int measuredFourViewsHeight = 0;
@@ -2884,17 +2885,8 @@ def patch_bot_menu():
         }
 """, """        // Chihuahua: seven commands (Telegram: four) and the top of the next one
         final int rows = Math.min(7, botCommandsAdapter.getItemCount());
-        final int laidOut = Math.min(rows, botCommandsMenuContainer.listView.getChildCount());
-        int rowsHeight = 0;
-        for (int i = 0; i < laidOut; i++) {
-            rowsHeight += botCommandsMenuContainer.listView.getChildAt(i).getMeasuredHeight();
-        }
-        if (rowsHeight > 0) {
-            rowsHeight = rowsHeight * rows / laidOut;
-        } else {
-            rowsHeight = dp(50) * Math.max(1, rows);
-        }
-        padding = Math.max(0, sizeNotifierLayout.getMeasuredHeight() - rowsHeight - dp(8) - dp(botCommandsAdapter.getItemCount() > rows ? 12 : 0));
+        padding = Math.max(0, sizeNotifierLayout.getMeasuredHeight() - botCommandsAdapter.chihuahuaRowsHeight(getContext(), rows, sizeNotifierLayout.getMeasuredWidth())
+                - dp(8) - dp(botCommandsAdapter.getItemCount() > rows ? 10 : 0));
 """, 1),
     ])
     edit("TMessagesProj/src/main/java/org/telegram/ui/bots/BotCommandsMenuView.java", [
@@ -2904,6 +2896,36 @@ def patch_bot_menu():
          "            description.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);\n", 1),
         ("            command.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);\n",
          "            command.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 13);\n", 1),
+        ("""        public void setBotInfo(LongSparseArray<TL_bots.BotInfo> botInfo) {
+            newResult.clear();
+""", """        private RecyclerListView.Holder chihuahuaProbe;
+        private int chihuahuaRows = -1;
+        private int chihuahuaWidth;
+        private int chihuahuaHeight;
+
+        /** How high the first rows are together at this width, whether they are laid out or not. */
+        public int chihuahuaRowsHeight(Context context, int rows, int width) {
+            if (chihuahuaRows != rows || chihuahuaWidth != width) {
+                if (chihuahuaProbe == null) {
+                    chihuahuaProbe = new RecyclerListView.Holder(new BotCommandView(context));
+                }
+                int height = 0;
+                for (int i = 0; i < rows; i++) {
+                    onBindViewHolder(chihuahuaProbe, i);
+                    chihuahuaProbe.itemView.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                    height += chihuahuaProbe.itemView.getMeasuredHeight();
+                }
+                chihuahuaRows = rows;
+                chihuahuaWidth = width;
+                chihuahuaHeight = height;
+            }
+            return chihuahuaHeight;
+        }
+
+        public void setBotInfo(LongSparseArray<TL_bots.BotInfo> botInfo) {
+            chihuahuaRows = -1;
+            newResult.clear();
+""", 1),
     ])
 
 
